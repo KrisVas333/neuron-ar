@@ -82,6 +82,12 @@ section{padding:78px 0}
 .when .d{background:#FFF4CC;border-radius:8px;padding:2px 10px}
 .g .pick{margin-top:12px;font:600 14px var(--body);background:none;border:0;color:var(--sky-2);text-decoration:underline;cursor:pointer;padding:6px 0;min-height:36px}
 .prelim{font-size:14px;color:var(--ink-3);margin-top:14px}
+.notime{margin-top:18px;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;background:#fff;border:2px dashed #B9C4F2;border-radius:var(--r-lg);padding:18px 22px}
+.notime b{display:block;font-family:var(--display);font-size:22px}
+.notime span{color:var(--ink-2)}
+.own{display:none;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;background:#FFF8DB;border:2px solid #F5DE8A;border-radius:12px;padding:12px}
+.own.on{display:grid}.own .full{grid-column:1/-1}
+.own label{font-weight:700;font-size:14px;display:block;margin-bottom:4px}
 /* plan (night) */
 .night{background:linear-gradient(180deg,var(--night),var(--night-2));color:#fff}
 .night .lead{color:var(--tx-2)}
@@ -257,8 +263,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="hero-card">
     <div class="iconcard" aria-hidden="true">
       <div class="t"><img src="assets/fl-robot_prek.png" alt="">Robot Builders<small>Pre-K</small></div>
-      <div class="t"><img src="assets/fl-robot_14.png" alt="">Robot Builders<small>Grades 1–4</small></div>
-      <div class="t"><img src="assets/fl-craft1.png" alt="">World Crafters<small>Grades 1–6</small></div>
+      <div class="t"><img src="assets/fl-robot_14.png" alt="">Robot Builders<small>Grades 1–4 · Wed</small></div>
+      <div class="t"><img src="assets/fl-robot_14.png" alt="">Robot Builders<small>Grades 1–4 · Thu</small></div>
       <div class="t"><img src="assets/fl-craft1.png" alt="">World Crafters<small>Grades 1–6</small></div>
     </div>
     <div class="badge">Early-bird $250</div>
@@ -268,7 +274,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section class="spec" aria-label="The essentials in 10 seconds"><div class="wrap"><div class="cards">
   <div class="c"><div class="k">Who</div><div class="v">Pre-K to Grade 6</div><div class="n">4 groups by age and interest</div></div>
   <div class="c"><div class="k">Where</div><div class="v">Lithuanian World Center</div><div class="n">14911 127th St, Lemont, IL</div></div>
-  <div class="c"><div class="k">When</div><div class="v">Wednesdays &amp; Fridays</div><div class="n">After school, 1 hour per class (preliminary)</div></div>
+  <div class="c"><div class="k">When</div><div class="v">Wednesdays &amp; Thursdays</div><div class="n">After school, 1 hour per class (preliminary)</div></div>
   <div class="c"><div class="k">Length</div><div class="v">10-week session</div><div class="n">Starting in January</div></div>
   <div class="c"><div class="k">Group size</div><div class="v">Max 14 kids</div><div class="n">Lots of hands-on time</div></div>
   <div class="c"><div class="k">Price</div><div class="v">$300 per session</div><div class="n">$250 if you register by December 18</div></div>
@@ -294,29 +300,31 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <article class="g robot" data-min="0" data-max="0" data-group="rb-prek">
       <div class="ic"><img src="assets/fl-robot_prek.png" alt=""></div>
       <div><span class="tag">PRE-K</span><h3>Robot Builders</h3><div class="tool">Using LEGO robotics kits &amp; iPads</div>
-      <div class="when"><span class="d">Wed</span>4:00–5:00 PM</div>
+      <div class="when"><span class="d">Wed</span>4:30–5:30 PM</div>
       <button type="button" class="pick" data-pick="rb-prek">Choose this group →</button></div>
     </article>
     <article class="g robot" data-min="1" data-max="4" data-group="rb-14">
       <div class="ic"><img src="assets/fl-robot_14.png" alt=""></div>
       <div><span class="tag">GRADES 1–4</span><h3>Robot Builders</h3><div class="tool">Using LEGO robotics kits &amp; iPads</div>
-      <div class="when"><span class="d">Wed</span>5:15–6:15 PM</div>
+      <div class="when"><span class="d">Wed</span>5:45–6:45 PM</div>
       <button type="button" class="pick" data-pick="rb-14">Choose this group →</button></div>
     </article>
-    <article class="g craft" data-min="1" data-max="6" data-group="wc-wed">
-      <div class="ic"><img src="assets/fl-craft1.png" alt=""></div>
-      <div><span class="tag">GRADES 1–6</span><h3>World Crafters</h3><div class="tool">Using iPads &amp; Minecraft</div>
-      <div class="when"><span class="d">Wed</span>6:30–7:30 PM</div>
-      <button type="button" class="pick" data-pick="wc-wed">Choose this group →</button></div>
+    <article class="g robot" data-min="1" data-max="4" data-group="rb-thu">
+      <div class="ic"><img src="assets/fl-robot_14.png" alt=""></div>
+      <div><span class="tag">GRADES 1–4</span><h3>Robot Builders</h3><div class="tool">Using LEGO robotics kits &amp; iPads</div>
+      <div class="when"><span class="d">Thu</span>4:40–5:30 PM</div>
+      <button type="button" class="pick" data-pick="rb-thu">Choose this group →</button></div>
     </article>
-    <article class="g craft" data-min="1" data-max="6" data-group="wc-fri">
+    <article class="g craft" data-min="1" data-max="6" data-group="wc-thu">
       <div class="ic"><img src="assets/fl-craft1.png" alt=""></div>
       <div><span class="tag">GRADES 1–6</span><h3>World Crafters</h3><div class="tool">Using iPads &amp; Minecraft</div>
-      <div class="when"><span class="d">Fri</span>4:30–5:30 PM</div>
-      <button type="button" class="pick" data-pick="wc-fri">Choose this group →</button></div>
+      <div class="when"><span class="d">Thu</span>5:45–6:45 PM</div>
+      <button type="button" class="pick" data-pick="wc-thu">Choose this group →</button></div>
     </article>
   </div>
-  <p class="prelim">Preliminary schedule. If a time does not work for you, join the waiting list anyway and tell us what does.</p>
+  <div class="notime"><div><b>No time works for you?</b><span>Choose your own day and time. We will keep it in mind when we set the final schedule.</span></div>
+    <button type="button" class="btn btn-n" id="ownTimeBtn" data-cta="own-time">Choose my time</button></div>
+  <p class="prelim">Preliminary schedule. We confirm each group with families on the waiting list before January.</p>
 </div></section>
 
 <section class="night" id="plan" aria-labelledby="h-plan"><div class="wrap">
@@ -416,11 +424,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           </select><div class="err">Please choose a grade.</div></div>
         <fieldset class="field" data-f="groups"><legend>Preferred group <span class="req">*</span> <span style="font-weight:400;color:var(--ink-3)">(pick one or more)</span></legend>
           <div class="opts">
-            <label class="opt"><input type="checkbox" name="group" value="Robot Builders · Pre-K · Wed 4:00–5:00 PM"><span><b>Robot Builders, Pre-K</b>Wed 4:00–5:00 PM</span></label>
-            <label class="opt"><input type="checkbox" name="group" value="Robot Builders · Grades 1–4 · Wed 5:15–6:15 PM"><span><b>Robot Builders, Gr 1–4</b>Wed 5:15–6:15 PM</span></label>
-            <label class="opt"><input type="checkbox" name="group" value="World Crafters · Grades 1–6 · Wed 6:30–7:30 PM"><span><b>World Crafters, Gr 1–6</b>Wed 6:30–7:30 PM</span></label>
-            <label class="opt"><input type="checkbox" name="group" value="World Crafters · Grades 1–6 · Fri 4:30–5:30 PM"><span><b>World Crafters, Gr 1–6</b>Fri 4:30–5:30 PM</span></label>
-          </div><div class="err">Please pick at least one group.</div></fieldset>
+            <label class="opt"><input type="checkbox" name="group" value="Robot Builders · Pre-K · Wed 4:30–5:30 PM"><span><b>Robot Builders, Pre-K</b>Wed 4:30–5:30 PM</span></label>
+            <label class="opt"><input type="checkbox" name="group" value="Robot Builders · Grades 1–4 · Wed 5:45–6:45 PM"><span><b>Robot Builders, Gr 1–4</b>Wed 5:45–6:45 PM</span></label>
+            <label class="opt"><input type="checkbox" name="group" value="Robot Builders · Grades 1–4 · Thu 4:40–5:30 PM"><span><b>Robot Builders, Gr 1–4</b>Thu 4:40–5:30 PM</span></label>
+            <label class="opt"><input type="checkbox" name="group" value="World Crafters · Grades 1–6 · Thu 5:45–6:45 PM"><span><b>World Crafters, Gr 1–6</b>Thu 5:45–6:45 PM</span></label>
+            <label class="opt full" style="grid-column:1/-1"><input type="checkbox" name="owntime" id="f-own" value="yes"><span><b>No time works for me</b>Suggest your own day and time</span></label>
+          </div>
+          <div class="own" id="ownBox">
+            <div><label for="f-oday">Day</label><select id="f-oday" name="own_day"><option value="">Choose…</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div>
+            <div><label for="f-otime">Time</label><select id="f-otime" name="own_time"><option value="">Choose…</option><option>3:00 PM</option><option>3:30 PM</option><option>4:00 PM</option><option>4:30 PM</option><option>5:00 PM</option><option>5:30 PM</option><option>6:00 PM</option><option>6:30 PM</option><option>7:00 PM</option><option>Morning (weekend)</option><option>Afternoon (weekend)</option></select></div>
+            <div class="full"><label for="f-oclub">Club</label><select id="f-oclub" name="own_club"><option>Robot Builders</option><option>World Crafters</option><option>Either</option></select></div>
+          </div><div class="err">Please pick a group, or choose your own day and time.</div></fieldset>
         <div class="field"><label for="f-kids">How many children?</label>
           <select id="f-kids" name="children"><option>1</option><option>2</option><option>3</option><option>4 or more</option></select></div>
         <div class="field"><label for="f-note">Anything we should know? <span style="font-weight:400;color:var(--ink-3)">(optional)</span></label>
@@ -444,7 +458,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <h2 id="h-faq">Parents' questions</h2>
   <details><summary>Does joining the waiting list mean I have to pay?</summary><p>No. The waiting list saves your child's spot. We email you to confirm the group and send payment details before January.</p></details>
   <details><summary>What is the difference between Robot Builders and World Crafters?</summary><p>Robot Builders use LEGO robotics kits and iPads: kids build robots and code them. World Crafters use iPads and Minecraft: kids build worlds, solve missions and learn coding ideas while they play. Both clubs build problem solving, creativity and teamwork.</p></details>
-  <details><summary>The times do not work for us. Can we still sign up?</summary><p>Yes. The times are preliminary. Join the waiting list and write which day and time would work better.</p></details>
+  <details><summary>The times do not work for us. Can we still sign up?</summary><p>Yes. The times are preliminary. In the form, tick “No time works for me” and choose your day and time. We will keep it in mind when we set the final schedule.</p></details>
   <details><summary>How big are the groups?</summary><p>Only 14 spots per class, so every child gets lots of hands-on time.</p></details>
   <details><summary>Where exactly are the classes?</summary><p>At the Lithuanian World Center, 14911 127th St, Lemont, IL.</p></details>
   <details><summary>Who do I contact with questions?</summary><p>Email <a href="mailto:paul@brainclub.io">paul@brainclub.io</a> or message us on Instagram <a href="https://www.instagram.com/brainclubchicago/" target="_blank" rel="noopener">@brainclubchicago</a>.</p></details>
@@ -473,10 +487,16 @@ document.querySelectorAll('.grades button').forEach(function(b){b.addEventListen
 })});
 // choose group -> form
 document.querySelectorAll('[data-pick]').forEach(function(b){b.addEventListener('click',function(){
- var k=b.getAttribute('data-pick'),map={'rb-prek':0,'rb-14':1,'wc-wed':2,'wc-fri':3};
+ var k=b.getAttribute('data-pick'),map={'rb-prek':0,'rb-14':1,'rb-thu':2,'wc-thu':3};
  var boxes=document.querySelectorAll('input[name=group]');boxes[map[k]].checked=true;track('cta',{id:'pick-'+k});
  document.getElementById('join').scrollIntoView({behavior:'smooth'});setTimeout(function(){document.getElementById('f-parent').focus({preventScroll:true})},600);
 })});
+// own time
+var ownCb=document.getElementById('f-own'),ownBox=document.getElementById('ownBox');
+function syncOwn(){ownBox.classList.toggle('on',ownCb.checked)}
+ownCb.addEventListener('change',syncOwn);
+document.getElementById('ownTimeBtn').addEventListener('click',function(){ownCb.checked=true;syncOwn();
+ document.getElementById('join').scrollIntoView({behavior:'smooth'});setTimeout(function(){document.getElementById('f-oday').focus({preventScroll:true})},600)});
 // form
 var form=document.getElementById('waitlist'),btn=document.getElementById('sendBtn');
 function val(){var ok=true,first=null;
@@ -484,15 +504,17 @@ function val(){var ok=true,first=null;
  chk('parent',form.parent_name.value.trim().length>1);
  chk('email',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.value.trim()));
  chk('grade',!!form.child_grade.value);
- chk('groups',form.querySelectorAll('input[name=group]:checked').length>0);
+ var own=form.owntime.checked;chk('groups',form.querySelectorAll('input[name=group]:checked').length>0||(own&&form.own_day.value&&form.own_time.value));
  chk('consent',form.consent.checked);
  if(first){var i=first.querySelector('input,select');if(i)i.focus()}return ok}
 form.addEventListener('submit',function(e){e.preventDefault();if(!val())return;if(form._honey.value)return;
  var groups=[].map.call(form.querySelectorAll('input[name=group]:checked'),function(x){return x.value});
+ var ownT=form.owntime.checked&&form.own_day.value?(form.own_club.value+' · '+form.own_day.value+' '+form.own_time.value):'';
+ if(ownT)groups.push('Own time: '+ownT);
  var src=(new URLSearchParams(location.search)).get('src')||'direct';
  var data={_subject:'Brain Club Lemont waiting list: '+form.parent_name.value.trim()+' ('+form.child_grade.value+')',_template:'table',
   'Parent name':form.parent_name.value.trim(),'Email':form.email.value.trim(),'Phone':form.phone.value.trim()||'-',
-  "Child's grade":form.child_grade.value,'Preferred groups':groups.join(' | '),'Number of children':form.children.value,
+  "Child's grade":form.child_grade.value,'Preferred groups':groups.join(' | '),'Suggested own time':ownT||'-','Number of children':form.children.value,
   'Note':form.note.value.trim()||'-','Consent to contact':'yes','Signed up (UTC)':new Date().toISOString(),'Source':src,
   _replyto:form.email.value.trim(),
   _autoresponse:"Thank you! Your child's spot on the Brain Club Lemont waiting list is saved. We will email you to confirm the group, time and payment before January. Questions? Just reply to paul@brainclub.io. Brain Club"};
