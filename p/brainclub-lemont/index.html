@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brain Club Lemont · Robotics &amp; Minecraft Clubs at the Lithuanian World Center</title>
+<meta name="description" content="After-school Robotics and Minecraft clubs for Pre-K to Grade 6 at the Lithuanian World Center in Lemont, IL. 10-week session starting in January. Only 14 spots per class. Join the waiting list.">
+<meta property="og:title" content="Brain Club Lemont · Robotics &amp; Minecraft Clubs">
+<meta property="og:description" content="After-school clubs at the Lithuanian World Center, Lemont. Starting in January. Only 14 spots per class.">
+<meta property="og:image" content="assets/class-robot.jpg">
+<link rel="icon" href="assets/logo-white.png">
+<style>
+@font-face{font-family:'Poppins';font-weight:400;font-display:swap;src:url(assets/fonts/poppins-400-latin.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:600;font-display:swap;src:url(assets/fonts/poppins-600-latin.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:700;font-display:swap;src:url(assets/fonts/poppins-700-latin.woff2) format('woff2')}
+@font-face{font-family:'Syne';font-weight:700 800;font-display:swap;src:url(assets/fonts/syne-700-latin.woff2) format('woff2')}
+:root{--sky-1:#4A5ED8;--sky-2:#3D5BD6;--sky-3:#1F6FD0;--night:#0E1730;--night-2:#141F3F;--night-3:#1B2A52;--yellow:#FEC404;--yellow-2:#E0AB00;--yellow-3:#FFD23A;--paper:#fff;--paper-2:#F3F6FF;--paper-3:#E6EAF5;--ink:#152039;--ink-2:#4A5675;--ink-3:#6B7693;--tx-2:#C9D4F5;--grass:#3B9A2A;--grass-bg:#E3F7DD;--robot:#2F5BEA;--robot-bg:#E2E9FF;--err:#B4162E;--ok:#1E7F3F;--glass:rgba(255,255,255,.12);--glass-line:rgba(255,255,255,.26);--display:'Syne',system-ui,sans-serif;--body:'Poppins',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;--ease:cubic-bezier(.16,1,.3,1);--wrap:1120px;--r-xl:28px;--r-lg:22px;--r-md:16px;--r-sm:10px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--paper-2);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4.2vw,46px);margin-bottom:10px}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--ink-2);max-width:700px;margin:0 0 26px}
+section{padding:78px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;justify-content:center;min-height:52px;padding:12px 24px;border-radius:999px;font:700 17px/1.1 var(--body);text-decoration:none;cursor:pointer;border:0;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.btn-y{background:var(--yellow);color:var(--ink);box-shadow:0 6px 0 var(--yellow-2),0 14px 30px rgba(10,20,70,.28)}
+.btn-y:hover{transform:translateY(-2px)}.btn-y:active{transform:translateY(3px);box-shadow:0 2px 0 var(--yellow-2)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:2px solid var(--glass-line)}
+.btn-sm{min-height:42px;padding:9px 18px;font-size:15px}
+/* header */
+.top{position:sticky;top:0;z-index:50;background:rgba(61,91,214,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--glass-line)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:68px}
+.top img{height:30px;width:auto}
+.top .where{color:var(--tx-2);font-size:14px;font-weight:600;margin-right:auto}
+/* hero */
+.hero{background:radial-gradient(1200px 600px at 85% -10%,#5B7CFF 0%,transparent 60%),linear-gradient(160deg,var(--sky-1),var(--sky-3));color:#fff;padding:46px 0 70px;position:relative;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.eyebrow{font-family:var(--display);color:var(--yellow);font-size:22px;letter-spacing:.04em;margin-bottom:10px}
+.hero h1{font-size:clamp(42px,6.6vw,82px);letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--yellow);font-size:.48em;display:inline-block;transform:rotate(-2deg);margin-left:8px;vertical-align:middle}
+.hero .sub{font-size:19px;color:#EAF0FF;max-width:600px;margin:18px 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;padding:0;list-style:none}
+.chips li{display:flex;align-items:center;gap:8px;background:var(--glass);border:1px solid var(--glass-line);border-radius:999px;padding:7px 14px;font-weight:600;font-size:15px}
+.chips img{width:18px;height:18px;filter:brightness(0) invert(1)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.place{display:flex;align-items:center;gap:12px;background:var(--yellow);color:var(--ink);border-radius:var(--r-lg);padding:14px 18px;font-weight:700;box-shadow:0 6px 0 var(--yellow-2);margin:0 0 24px;max-width:640px}
+.place small{display:block;font-weight:600;color:var(--ink-2)}
+.place img{width:28px;height:28px}
+.hero-card{position:relative}
+.hero-card .ph{border-radius:var(--r-xl);border:8px solid #fff;box-shadow:0 30px 60px rgba(8,16,60,.4);transform:rotate(3deg);overflow:hidden;background:#fff}
+.hero-card .ph img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.hero-card .ph figcaption{font-size:13px;color:var(--ink-3);padding:8px 12px;background:#fff}
+.hero-card .badge{position:absolute;left:-18px;bottom:46px;background:#FF7A59;color:#fff;font-family:var(--display);font-size:20px;padding:10px 16px;border-radius:14px;transform:rotate(-6deg);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.hero-card .block{position:absolute;right:-14px;top:-22px;width:92px;height:92px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.25))}
+/* spec */
+.spec{margin-top:-34px;position:relative;z-index:2;padding:0}
+.spec .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;background:#fff;border-radius:var(--r-xl);padding:16px;box-shadow:0 20px 50px rgba(20,32,57,.12)}
+.spec .c{background:var(--paper-2);border-radius:var(--r-md);padding:14px 16px}
+.spec .k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.spec .v{font-weight:700;font-size:17px;line-height:1.3;margin-top:2px}
+.spec .n{font-size:14px;color:var(--ink-2);margin-top:2px}
+/* groups */
+.picker{background:#fff;border-radius:var(--r-lg);padding:18px 20px;margin:0 0 22px;box-shadow:0 8px 24px rgba(20,32,57,.06)}
+.picker b{display:block;margin-bottom:10px}
+.grades{display:flex;flex-wrap:wrap;gap:8px}
+.grades button{font:600 15px var(--body);min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--paper-3);background:#fff;color:var(--ink);cursor:pointer}
+.grades button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.picker .ans{min-height:24px;margin-top:10px;font-weight:600;color:var(--sky-2)}
+.groups{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.g{display:grid;grid-template-columns:76px 1fr;gap:16px;background:#fff;border-radius:var(--r-lg);padding:20px;border:3px solid transparent;box-shadow:0 8px 24px rgba(20,32,57,.06);transition:border-color .25s,opacity .25s,transform .25s var(--ease)}
+.g.dim{opacity:.38}.g.hl{border-color:var(--yellow);transform:translateY(-3px)}
+.g .ic{width:76px;height:76px;border-radius:18px;display:grid;place-items:center}
+.g.robot .ic{background:var(--robot-bg)}.g.craft .ic{background:var(--grass-bg)}
+.g .ic img,.g .ic svg{width:54px;height:54px}
+.tag{display:inline-block;font:800 13px var(--body);letter-spacing:.06em;color:#fff;border-radius:8px;padding:4px 10px;margin-bottom:6px}
+.robot .tag{background:var(--robot)}.craft .tag{background:var(--grass)}
+.g h3{font-size:25px}
+.g .tool{font-weight:600;font-size:15px;margin:2px 0 10px}
+.robot .tool{color:var(--robot)}.craft .tool{color:var(--grass)}
+.when{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
+.when .d{background:#FFF4CC;border-radius:8px;padding:2px 10px}
+.g .pick{margin-top:12px;font:600 14px var(--body);background:none;border:0;color:var(--sky-2);text-decoration:underline;cursor:pointer;padding:6px 0;min-height:36px}
+.prelim{font-size:14px;color:var(--ink-3);margin-top:14px}
+/* plan (night) */
+.night{background:linear-gradient(180deg,var(--night),var(--night-2));color:#fff}
+.night .lead{color:var(--tx-2)}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.steps li{background:var(--night-3);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-lg);padding:22px 20px;position:relative}
+.steps li:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--yellow);color:var(--ink);font:800 20px var(--display);margin-bottom:12px}
+.steps b{display:block;font-size:18px;margin-bottom:4px}
+.steps .t{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--yellow-3)}
+.steps p{margin:6px 0 0;color:var(--tx-2);font-size:15px}
+/* what */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.what{background:#fff;border-radius:var(--r-lg);overflow:hidden;box-shadow:0 8px 24px rgba(20,32,57,.06)}
+.what .ph{aspect-ratio:16/10;overflow:hidden;background:var(--paper-3);position:relative}
+.what .ph img{width:100%;height:100%;object-fit:cover}
+.what .pix{display:grid;place-items:center;height:100%;background:linear-gradient(180deg,#8FD3FF,#CDEBFF 60%,#6CC644 60%,#4E9A2F 72%,#A0703F 72%)}
+.what .pix img{width:120px;height:120px;filter:drop-shadow(0 12px 14px rgba(0,0,0,.25))}
+.what .body{padding:20px 22px 24px}
+.what h3{font-size:24px;margin-bottom:6px}
+.what ul{margin:8px 0 0;padding-left:20px}.what li{margin:5px 0}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.benefits div{display:flex;align-items:center;gap:12px;background:var(--sky-2);color:#fff;border-radius:var(--r-md);padding:16px 18px;font-weight:700}
+.benefits img{width:34px;height:34px;flex:none;background:var(--yellow);border-radius:10px;padding:6px}
+/* chicago */
+.chi{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+.chi .team{border-radius:var(--r-xl);overflow:hidden;box-shadow:0 20px 50px rgba(20,32,57,.15)}
+.chi ul{list-style:none;padding:0;margin:0 0 20px}
+.chi li{display:flex;gap:12px;margin:12px 0;align-items:flex-start}
+.chi li img{width:26px;height:26px;flex:none;margin-top:2px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini figure{margin:0;background:#fff;border-radius:var(--r-md);overflow:hidden;box-shadow:0 8px 20px rgba(20,32,57,.08)}
+.mini img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.mini figcaption{font-size:13px;padding:8px 10px;color:var(--ink-2)}
+/* price */
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pr{border-radius:var(--r-xl);padding:28px}
+.pr.base{background:var(--ink);color:#fff}
+.pr.eb{background:var(--yellow);position:relative}
+.pr .k{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.pr .big{font-family:var(--display);font-size:clamp(44px,6vw,64px);line-height:1;margin:10px 0 4px}
+.pr .big s{font-size:.45em;color:var(--ink-3);margin-left:8px}
+.pr .row{display:flex;align-items:baseline;gap:10px;margin:8px 0}
+.pr .row b{font-family:var(--display);font-size:40px}
+.pr .save{position:absolute;right:20px;top:20px;background:#FF7A59;color:#fff;font:800 18px var(--display);padding:8px 14px;border-radius:12px;transform:rotate(5deg)}
+.spots{margin-top:18px;background:var(--sky-2);color:#fff;border-radius:var(--r-lg);padding:18px 22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.dots{display:grid;grid-template-columns:repeat(7,16px);gap:5px}
+.dots i{width:16px;height:16px;border-radius:4px;background:var(--yellow)}
+.spots b{font-family:var(--display);font-size:24px}
+/* join */
+.join{background:linear-gradient(160deg,var(--sky-1),var(--sky-3));color:#fff}
+.join .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:start}
+.join .lead{color:#EAF0FF}
+.join ul{list-style:none;padding:0;margin:0}
+.join li{display:flex;gap:12px;margin:12px 0}
+.join li img{width:26px;height:26px;flex:none;filter:brightness(0) invert(1)}
+.form{background:#fff;color:var(--ink);border-radius:var(--r-xl);padding:26px;box-shadow:0 30px 60px rgba(8,16,60,.35)}
+.form h3{font-size:24px;margin-bottom:4px}
+.form .hint{font-size:14px;color:var(--ink-3);margin:0 0 14px}
+.field{margin:0 0 16px}
+.field>label,.field legend{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.field legend{padding:0}
+fieldset{border:0;margin:0 0 16px;padding:0}
+.req{color:var(--err)}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:16px var(--body);color:var(--ink);background:var(--paper-2);border:2px solid var(--paper-3);border-radius:12px;padding:12px 14px;min-height:50px}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sky-2);background:#fff}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;background:var(--paper-2);border:2px solid var(--paper-3);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:14px;line-height:1.35}
+.opt input{margin-top:3px;width:18px;height:18px;accent-color:var(--sky-2);flex:none}
+.opt b{display:block;font-size:15px}
+.opt:has(input:checked){border-color:var(--sky-2);background:#EEF2FF}
+.consent{display:flex;gap:10px;font-size:14px;color:var(--ink-2);align-items:flex-start}
+.consent input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--sky-2)}
+.err{color:var(--err);font-size:14px;font-weight:600;margin-top:6px;display:none}
+.invalid .err{display:block}.invalid input,.invalid select{border-color:var(--err)}
+.form .btn{width:100%;margin-top:6px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{text-align:center;padding:20px 6px}
+.done .tick{width:74px;height:74px;border-radius:50%;background:#DDF5E3;display:grid;place-items:center;margin:0 auto 14px;font-size:38px}
+.done h3{font-size:28px;margin-bottom:8px}
+.done p{color:var(--ink-2);margin:6px 0}
+.fail{background:#FDECEE;border:2px solid #F5C2C9;color:var(--err);border-radius:12px;padding:12px 14px;font-size:15px;margin-top:12px;display:none}
+/* faq */
+.faq details{background:#fff;border-radius:var(--r-md);margin:0 0 10px;box-shadow:0 4px 14px rgba(20,32,57,.05)}
+.faq summary{cursor:pointer;font-weight:700;padding:18px 20px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font:800 22px var(--display);color:var(--sky-2)}
+.faq details[open] summary:after{content:"–"}
+.faq details p{margin:0;padding:0 20px 18px;color:var(--ink-2)}
+footer{background:var(--yellow);padding:34px 0 40px;text-align:center}
+footer .contacts{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:center;font-weight:700;font-size:19px;margin:8px 0 14px}
+footer .contacts a{text-decoration:none}
+footer small{display:block;color:var(--ink-2);max-width:780px;margin:0 auto;font-size:12.5px}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none}
+@media (max-width:900px){
+ .hero .grid,.chi,.join .grid,.two,.prices{grid-template-columns:1fr}
+ .hero-card{max-width:380px;margin:10px auto 0}
+ .spec .cards{grid-template-columns:1fr 1fr}
+ .groups{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr}
+ .benefits{grid-template-columns:1fr}
+ .top .where{display:none}.top .wrap{justify-content:space-between}
+ section{padding:58px 0}
+ .sticky{display:block}.sticky .btn{width:100%}
+ body{padding-bottom:76px}
+}
+@media (max-width:520px){.spec .cards,.steps,.opts{grid-template-columns:1fr}.g{grid-template-columns:58px 1fr}.g .ic{width:58px;height:58px}.g .ic img{width:40px;height:40px}.hero-card .badge{left:-6px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<!-- neuron-publish:tracking -->
+<meta name="robots" content="noindex">
+<script defer src="https://krisvas333.github.io/neuron-ar/track.js" data-brand="brainclub" data-artifact="brainclub-lemont" data-kind="landing"></script>
+<script>
+/* Sutikimo vartai + Microsoft Clarity (taisyklė 16). Clarity kraunamas TIK po „Leisti". */
+(function(){var ID='zgmv6aljqq',KEY='kv_p_consent';
+function rd(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+function sv(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+function clarity(){if(window.clarity)return;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,'clarity','script',ID)}
+function banner(){var lt=(document.documentElement.lang||'lt').toLowerCase().indexOf('en')!==0;
+var el=document.createElement('div');el.setAttribute('role','dialog');el.setAttribute('aria-label',lt?'Slapukų sutikimas':'Cookie consent');
+el.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0A0A0A;color:#fff;font:14px/1.35 system-ui,-apple-system,Segoe UI,sans-serif';
+var b='min-height:44px;padding:8px 16px;border-radius:4px;font:inherit;font-weight:600;cursor:pointer;';
+el.innerHTML='<span style="max-width:560px">'+(lt?'„Leisti“ įjungia anoniminius šilumos žemėlapius (Microsoft Clarity), kad matytume, kur puslapis neaiškus. Be sutikimo: tik anoniminė statistika be slapukų.':'“Allow” turns on anonymous heatmaps (Microsoft Clarity) so we can see where the page is unclear. Without consent: anonymous cookieless statistics only.')+'</span>'+
+'<button type="button" data-c="all" style="'+b+'background:#fff;color:#0A0A0A;border:0">'+(lt?'Leisti':'Allow')+'</button>'+
+'<button type="button" data-c="necessary" style="'+b+'background:transparent;color:#fff;border:1px solid #777">'+(lt?'Tik būtini':'Necessary only')+'</button>';
+el.addEventListener('click',function(e){var t=e.target.closest('button[data-c]');if(!t)return;var c=t.getAttribute('data-c');sv(c);if(c==='all')clarity();
+if(window.bt)window.bt('engage',{consent:c});el.remove()});document.body.appendChild(el)}
+function init(){var c=rd();if(c==='all'){clarity();return}if(c==='necessary')return;banner()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
+</script>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <img src="assets/logo-white.png" alt="Brain Club" width="160" height="32">
+  <span class="where">After-school clubs · Lithuanian World Center, Lemont</span>
+  <a class="btn btn-y btn-sm" href="#join" data-cta="top">Join the waiting list</a>
+</div></header>
+
+<section class="hero" aria-labelledby="h1"><div class="wrap grid">
+  <div>
+    <div class="eyebrow">NOW IN LEMONT!</div>
+    <h1 id="h1">Robotics &amp; Minecraft Clubs <em>Starting in January!</em></h1>
+    <p class="sub">After-school clubs for Pre-K to Grade 6. Kids build real robots with LEGO kits and create their own worlds in Minecraft, in small groups led by our team.</p>
+    <div class="place"><img src="assets/ico-pin.svg" alt=""><div>Lithuanian World Center<small>14911 127th St, Lemont, IL</small></div></div>
+    <ul class="chips">
+      <li><img src="assets/ico-clock.svg" alt="">10-week session</li>
+      <li><img src="assets/ico-check.svg" alt="">Only 14 spots per class</li>
+      <li><img src="assets/ico-check.svg" alt="">Pre-K to Grade 6</li>
+    </ul>
+    <div class="ctas">
+      <a class="btn btn-y" href="#join" data-cta="hero">Save a spot on the waiting list</a>
+      <a class="btn btn-ghost" href="#groups" data-cta="hero-groups">See groups &amp; times</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <img class="block" src="assets/ico-vx-zole.svg" alt="">
+    <figure class="ph" style="margin:0"><img src="assets/class-robot.jpg" alt="A young student programs a LEGO robot with a tablet during a Brain Club class" width="720" height="900"><figcaption>A real Brain Club class in the Chicago area</figcaption></figure>
+    <div class="badge">Early-bird $250</div>
+  </div>
+</div></section>
+
+<section class="spec" aria-label="The essentials in 10 seconds"><div class="wrap"><div class="cards">
+  <div class="c"><div class="k">Who</div><div class="v">Pre-K to Grade 6</div><div class="n">4 groups by age and interest</div></div>
+  <div class="c"><div class="k">Where</div><div class="v">Lithuanian World Center</div><div class="n">14911 127th St, Lemont, IL</div></div>
+  <div class="c"><div class="k">When</div><div class="v">Wednesdays &amp; Fridays</div><div class="n">After school, 1 hour per class (preliminary)</div></div>
+  <div class="c"><div class="k">Length</div><div class="v">10-week session</div><div class="n">Starting in January</div></div>
+  <div class="c"><div class="k">Group size</div><div class="v">Max 14 kids</div><div class="n">Lots of hands-on time</div></div>
+  <div class="c"><div class="k">Price</div><div class="v">$300 per session</div><div class="n">$250 if you register by December 18</div></div>
+</div></div></section>
+
+<section id="groups" aria-labelledby="h-groups"><div class="wrap">
+  <h2 id="h-groups">Groups &amp; times</h2>
+  <p class="lead">Four groups. Times are preliminary: we confirm each group with families on the waiting list before January.</p>
+  <div class="picker">
+    <b>Which group fits my child? Pick their grade:</b>
+    <div class="grades" role="group" aria-label="Child's grade">
+      <button type="button" data-g="0" aria-pressed="false">Pre-K</button>
+      <button type="button" data-g="1" aria-pressed="false">Grade 1</button>
+      <button type="button" data-g="2" aria-pressed="false">Grade 2</button>
+      <button type="button" data-g="3" aria-pressed="false">Grade 3</button>
+      <button type="button" data-g="4" aria-pressed="false">Grade 4</button>
+      <button type="button" data-g="5" aria-pressed="false">Grade 5</button>
+      <button type="button" data-g="6" aria-pressed="false">Grade 6</button>
+    </div>
+    <div class="ans" id="ans" aria-live="polite"></div>
+  </div>
+  <div class="groups">
+    <article class="g robot" data-min="0" data-max="0" data-group="rb-prek">
+      <div class="ic"><img src="assets/ico-vx-irankis.svg" alt=""></div>
+      <div><span class="tag">PRE-K</span><h3>Robot Builders</h3><div class="tool">Using LEGO robotics kits &amp; iPads</div>
+      <div class="when"><span class="d">Wed</span>4:00–5:00 PM</div>
+      <button type="button" class="pick" data-pick="rb-prek">Choose this group →</button></div>
+    </article>
+    <article class="g robot" data-min="1" data-max="4" data-group="rb-14">
+      <div class="ic"><img src="assets/ico-vx-raketa.svg" alt=""></div>
+      <div><span class="tag">GRADES 1–4</span><h3>Robot Builders</h3><div class="tool">Using LEGO robotics kits &amp; iPads</div>
+      <div class="when"><span class="d">Wed</span>5:15–6:15 PM</div>
+      <button type="button" class="pick" data-pick="rb-14">Choose this group →</button></div>
+    </article>
+    <article class="g craft" data-min="1" data-max="6" data-group="wc-wed">
+      <div class="ic"><img src="assets/ico-vx-zole.svg" alt=""></div>
+      <div><span class="tag">GRADES 1–6</span><h3>World Crafters</h3><div class="tool">Using iPads &amp; Minecraft</div>
+      <div class="when"><span class="d">Wed</span>6:30–7:30 PM</div>
+      <button type="button" class="pick" data-pick="wc-wed">Choose this group →</button></div>
+    </article>
+    <article class="g craft" data-min="1" data-max="6" data-group="wc-fri">
+      <div class="ic"><img src="assets/ico-vx-kristalas.svg" alt=""></div>
+      <div><span class="tag">GRADES 1–6</span><h3>World Crafters</h3><div class="tool">Using iPads &amp; Minecraft</div>
+      <div class="when"><span class="d">Fri</span>4:30–5:30 PM</div>
+      <button type="button" class="pick" data-pick="wc-fri">Choose this group →</button></div>
+    </article>
+  </div>
+  <p class="prelim">Preliminary schedule. If a time does not work for you, join the waiting list anyway and tell us what does.</p>
+</div></section>
+
+<section class="night" id="plan" aria-labelledby="h-plan"><div class="wrap">
+  <h2 id="h-plan">Our plan for Lemont</h2>
+  <p class="lead">We are opening Brain Club groups at the Lithuanian World Center. Here is how it works.</p>
+  <ol class="steps">
+    <li><span class="t">Now</span><b>Join the waiting list</b><p>Pick a group. Your child's spot is saved in the order you sign up.</p></li>
+    <li><span class="t">By December 18</span><b>Early-bird price</b><p>Register by December 18 and the 10-week session is $250 instead of $300.</p></li>
+    <li><span class="t">Before January</span><b>We confirm your group</b><p>We email every family on the list with the final group, time and next steps.</p></li>
+    <li><span class="t">January</span><b>Clubs start</b><p>10 weekly classes, max 14 kids per group, at the Lithuanian World Center.</p></li>
+  </ol>
+</div></section>
+
+<section id="what" aria-labelledby="h-what"><div class="wrap">
+  <h2 id="h-what">What kids do in class</h2>
+  <p class="lead">Two clubs. In both, kids build something real every week.</p>
+  <div class="two">
+    <article class="what">
+      <div class="ph"><img src="assets/class-code.jpg" alt="Coding a robot with color-coded blocks on the class screen" loading="lazy" style="object-position:50% 40%"></div>
+      <div class="body"><h3>Robot Builders</h3><p style="margin:0">Pre-K and Grades 1–4. Real LEGO robotics kits and iPads.</p>
+      <ul><li>Build robots with motors and sensors, piece by piece</li><li>Bring them to life with color-coded coding blocks</li><li>Test, fix and try again as a team</li></ul></div>
+    </article>
+    <article class="what">
+      <div class="ph"><div class="pix"><img src="assets/ico-vx-zole.svg" alt=""></div></div>
+      <div class="body"><h3>World Crafters</h3><p style="margin:0">Grades 1–6. iPads and Minecraft.</p>
+      <ul><li>Design and build their own worlds, block by block</li><li>Learn coding and problem solving through missions</li><li>Work in teams and present what they made</li></ul></div>
+    </article>
+  </div>
+  <div class="benefits">
+    <div><img src="assets/ico-check.svg" alt="">Hands-on building with real kits</div>
+    <div><img src="assets/ico-check.svg" alt="">Coding &amp; problem solving</div>
+    <div><img src="assets/ico-check.svg" alt="">Creativity &amp; teamwork</div>
+  </div>
+</div></section>
+
+<section style="background:#fff" id="chicago" aria-labelledby="h-chi"><div class="wrap chi">
+  <div>
+    <h2 id="h-chi">Brain Club in the Chicago area</h2>
+    <p class="lead">Lemont is our next step. Our team of robotics, brain-training and education experts already runs after-school programs at schools across the Chicago area.</p>
+    <ul>
+      <li><img src="assets/ico-check.svg" alt="" style="filter:invert(28%) sepia(91%) saturate(2000%) hue-rotate(220deg)"><span><b>After-school clubs in Chicago-area schools.</b> Robotics and VR brain-training programs for elementary students.</span></li>
+      <li><img src="assets/ico-check.svg" alt="" style="filter:invert(28%) sepia(91%) saturate(2000%) hue-rotate(220deg)"><span><b>Also opening in Evanston</b> at the Chandler-Newberger Center.</span></li>
+      <li><img src="assets/ico-check.svg" alt="" style="filter:invert(28%) sepia(91%) saturate(2000%) hue-rotate(220deg)"><span><b>Follow our classes</b> on Instagram: <a href="https://www.instagram.com/brainclubchicago/" target="_blank" rel="noopener" data-cta="ig">@brainclubchicago</a></span></li>
+    </ul>
+    <div class="mini">
+      <figure><img src="assets/class-mentor.jpg" alt="A mentor watches a young student code a robot on a tablet" loading="lazy"><figcaption>Coding a robot with a mentor</figcaption></figure>
+      <figure><img src="assets/class-code.jpg" alt="Color-coded programming blocks on the class screen" loading="lazy"><figcaption>Color-coded programming</figcaption></figure>
+    </div>
+  </div>
+  <div class="team"><img src="assets/team.jpg" alt="The Brain Club team outside Chicago schools, carrying LEGO robotics kits" loading="lazy" width="870" height="600"></div>
+</div></section>
+
+<section id="price" aria-labelledby="h-price"><div class="wrap">
+  <h2 id="h-price">Pricing</h2>
+  <p class="lead">One price for every group.</p>
+  <div class="prices">
+    <div class="pr base"><div class="k">Pricing</div>
+      <div class="row"><b>$30</b><span>per class</span></div>
+      <div class="row"><b>$300</b><span>per 10-week session</span></div></div>
+    <div class="pr eb"><div class="k">Early-bird</div><span class="save">SAVE $50</span>
+      <div class="big">$250<s>$300</s></div>
+      <div style="font-weight:700;font-size:19px">per session when you register by December 18!</div></div>
+  </div>
+  <div class="spots"><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div><b>Only 14 spots per class</b><div>Small groups, lots of hands-on time. Spots are limited, so register early!</div></div></div>
+</div></section>
+
+<section class="join" id="join" aria-labelledby="h-join"><div class="wrap grid">
+  <div>
+    <h2 id="h-join">Join the waiting list</h2>
+    <p class="lead">About one minute. We save your child's spot and email you to confirm the group.</p>
+    <ul>
+      <li><img src="assets/ico-check.svg" alt=""><span>No payment today. We send the details and how to pay when we confirm your group.</span></li>
+      <li><img src="assets/ico-check.svg" alt=""><span>Spots are saved in the order families sign up. Max 14 per group.</span></li>
+      <li><img src="assets/ico-check.svg" alt=""><span>Register by December 18 for the $250 early-bird price.</span></li>
+      <li><img src="assets/ico-check.svg" alt=""><span>Questions? <a href="mailto:paul@brainclub.io" data-cta="mail-side">paul@brainclub.io</a></span></li>
+    </ul>
+  </div>
+  <div>
+    <form class="form" id="waitlist" novalidate>
+      <div id="formBody">
+        <h3>Save my child's spot</h3>
+        <p class="hint">Fields marked <span class="req">*</span> are required. We do not ask for your child's name.</p>
+        <div class="field" data-f="parent"><label for="f-parent">Parent's name <span class="req">*</span></label>
+          <input type="text" id="f-parent" name="parent_name" autocomplete="name" required><div class="err">Please enter your name.</div></div>
+        <div class="field" data-f="email"><label for="f-email">Email <span class="req">*</span></label>
+          <input type="email" id="f-email" name="email" autocomplete="email" required><div class="err">Please enter a valid email.</div></div>
+        <div class="field"><label for="f-phone">Phone <span style="font-weight:400;color:var(--ink-3)">(optional)</span></label>
+          <input type="tel" id="f-phone" name="phone" autocomplete="tel"></div>
+        <div class="field" data-f="grade"><label for="f-grade">Child's grade <span class="req">*</span></label>
+          <select id="f-grade" name="child_grade" required>
+            <option value="">Choose…</option><option>Pre-K</option><option>Kindergarten</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option>
+          </select><div class="err">Please choose a grade.</div></div>
+        <fieldset class="field" data-f="groups"><legend>Preferred group <span class="req">*</span> <span style="font-weight:400;color:var(--ink-3)">(pick one or more)</span></legend>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="group" value="Robot Builders · Pre-K · Wed 4:00–5:00 PM"><span><b>Robot Builders, Pre-K</b>Wed 4:00–5:00 PM</span></label>
+            <label class="opt"><input type="checkbox" name="group" value="Robot Builders · Grades 1–4 · Wed 5:15–6:15 PM"><span><b>Robot Builders, Gr 1–4</b>Wed 5:15–6:15 PM</span></label>
+            <label class="opt"><input type="checkbox" name="group" value="World Crafters · Grades 1–6 · Wed 6:30–7:30 PM"><span><b>World Crafters, Gr 1–6</b>Wed 6:30–7:30 PM</span></label>
+            <label class="opt"><input type="checkbox" name="group" value="World Crafters · Grades 1–6 · Fri 4:30–5:30 PM"><span><b>World Crafters, Gr 1–6</b>Fri 4:30–5:30 PM</span></label>
+          </div><div class="err">Please pick at least one group.</div></fieldset>
+        <div class="field"><label for="f-kids">How many children?</label>
+          <select id="f-kids" name="children"><option>1</option><option>2</option><option>3</option><option>4 or more</option></select></div>
+        <div class="field"><label for="f-note">Anything we should know? <span style="font-weight:400;color:var(--ink-3)">(optional)</span></label>
+          <textarea id="f-note" name="note" placeholder="Another time that works better, siblings, questions…"></textarea></div>
+        <div class="field" data-f="consent"><label class="consent"><input type="checkbox" id="f-consent" name="consent" value="yes" required><span>I agree that Brain Club may use these details to contact me about the Lemont clubs. We use them for nothing else. <span class="req">*</span></span></label><div class="err">Please tick the box so we can contact you.</div></div>
+        <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+        <button type="submit" class="btn btn-y" id="sendBtn" data-cta="submit">Save my spot</button>
+        <div class="fail" id="fail" role="alert">Sorry, the form could not be sent. Please email <a href="mailto:paul@brainclub.io">paul@brainclub.io</a> and we will save your spot by hand.</div>
+      </div>
+      <div class="done" id="done" hidden tabindex="-1">
+        <div class="tick" aria-hidden="true">✓</div>
+        <h3>Your spot is saved!</h3>
+        <p id="doneTxt">You are on the Brain Club Lemont waiting list.</p>
+        <p>We will email you to confirm the group, time and payment before January. Questions? <a href="mailto:paul@brainclub.io">paul@brainclub.io</a></p>
+      </div>
+    </form>
+  </div>
+</div></section>
+
+<section class="faq" id="faq" aria-labelledby="h-faq"><div class="wrap">
+  <h2 id="h-faq">Parents' questions</h2>
+  <details><summary>Does joining the waiting list mean I have to pay?</summary><p>No. The waiting list saves your child's spot. We email you to confirm the group and send payment details before January.</p></details>
+  <details><summary>What is the difference between Robot Builders and World Crafters?</summary><p>Robot Builders use LEGO robotics kits and iPads: kids build robots and code them. World Crafters use iPads and Minecraft: kids build worlds, solve missions and learn coding ideas while they play. Both clubs build problem solving, creativity and teamwork.</p></details>
+  <details><summary>The times do not work for us. Can we still sign up?</summary><p>Yes. The times are preliminary. Join the waiting list and write which day and time would work better.</p></details>
+  <details><summary>How big are the groups?</summary><p>Only 14 spots per class, so every child gets lots of hands-on time.</p></details>
+  <details><summary>Where exactly are the classes?</summary><p>At the Lithuanian World Center, 14911 127th St, Lemont, IL.</p></details>
+  <details><summary>Who do I contact with questions?</summary><p>Email <a href="mailto:paul@brainclub.io">paul@brainclub.io</a> or message us on Instagram <a href="https://www.instagram.com/brainclubchicago/" target="_blank" rel="noopener">@brainclubchicago</a>.</p></details>
+</div></section>
+
+<footer>
+  <div style="font-weight:600">Register or ask us anything:</div>
+  <div class="contacts"><a href="mailto:paul@brainclub.io" data-cta="mail-footer">✉ paul@brainclub.io</a><a href="https://www.instagram.com/brainclubchicago/" target="_blank" rel="noopener" data-cta="ig-footer">@brainclubchicago</a><a href="https://brainclub.io" target="_blank" rel="noopener" data-cta="site">brainclub.io</a></div>
+  <small>Minecraft is a trademark of Mojang Synergies AB. LEGO is a trademark of the LEGO Group. Brain Club is not affiliated with, sponsored or endorsed by Mojang, Microsoft or the LEGO Group. Class photos are from Brain Club classes in the Chicago area.</small>
+</footer>
+
+<div class="sticky"><a class="btn btn-y" href="#join" data-cta="sticky">Save a spot · Early-bird $250</a></div>
+
+<script>
+(function(){
+var ENDPOINT='https://formsubmit.co/ajax/paul@brainclub.io';
+function track(n,d){try{if(window.bt)window.bt(n,d||{})}catch(e){}}
+document.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('click',function(){track('cta',{id:a.getAttribute('data-cta')})})});
+// grade picker
+var cards=[].slice.call(document.querySelectorAll('.g')),ans=document.getElementById('ans');
+document.querySelectorAll('.grades button').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('.grades button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
+ var g=+b.dataset.g,n=0;cards.forEach(function(c){var ok=g>=+c.dataset.min&&g<=+c.dataset.max;c.classList.toggle('hl',ok);c.classList.toggle('dim',!ok);if(ok)n++});
+ ans.textContent=(g===0?'Pre-K':'Grade '+g)+': '+n+(n===1?' group fits':' groups fit')+'. Highlighted below.';
+ var sel=document.getElementById('f-grade');sel.value=(g===0?'Pre-K':'Grade '+g);track('engage',{picker:g});
+})});
+// choose group -> form
+document.querySelectorAll('[data-pick]').forEach(function(b){b.addEventListener('click',function(){
+ var k=b.getAttribute('data-pick'),map={'rb-prek':0,'rb-14':1,'wc-wed':2,'wc-fri':3};
+ var boxes=document.querySelectorAll('input[name=group]');boxes[map[k]].checked=true;track('cta',{id:'pick-'+k});
+ document.getElementById('join').scrollIntoView({behavior:'smooth'});setTimeout(function(){document.getElementById('f-parent').focus({preventScroll:true})},600);
+})});
+// form
+var form=document.getElementById('waitlist'),btn=document.getElementById('sendBtn');
+function val(){var ok=true,first=null;
+ function chk(sel,good){var f=form.querySelector('[data-f='+sel+']');f.classList.toggle('invalid',!good);if(!good){ok=false;first=first||f}}
+ chk('parent',form.parent_name.value.trim().length>1);
+ chk('email',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.value.trim()));
+ chk('grade',!!form.child_grade.value);
+ chk('groups',form.querySelectorAll('input[name=group]:checked').length>0);
+ chk('consent',form.consent.checked);
+ if(first){var i=first.querySelector('input,select');if(i)i.focus()}return ok}
+form.addEventListener('submit',function(e){e.preventDefault();if(!val())return;if(form._honey.value)return;
+ var groups=[].map.call(form.querySelectorAll('input[name=group]:checked'),function(x){return x.value});
+ var src=(new URLSearchParams(location.search)).get('src')||'direct';
+ var data={_subject:'Brain Club Lemont waiting list: '+form.parent_name.value.trim()+' ('+form.child_grade.value+')',_template:'table',
+  'Parent name':form.parent_name.value.trim(),'Email':form.email.value.trim(),'Phone':form.phone.value.trim()||'-',
+  "Child's grade":form.child_grade.value,'Preferred groups':groups.join(' | '),'Number of children':form.children.value,
+  'Note':form.note.value.trim()||'-','Consent to contact':'yes','Signed up (UTC)':new Date().toISOString(),'Source':src,
+  _replyto:form.email.value.trim(),
+  _autoresponse:"Thank you! Your child's spot on the Brain Club Lemont waiting list is saved. We will email you to confirm the group, time and payment before January. Questions? Just reply to paul@brainclub.io. Brain Club"};
+ btn.disabled=true;btn.textContent='Saving…';document.getElementById('fail').style.display='none';
+ fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+ .then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{ok:r.ok,j:j}})})
+ .then(function(res){var s=res.j&&(res.j.success===true||res.j.success==='true');
+  if(res.ok&&s){document.getElementById('formBody').hidden=true;var d=document.getElementById('done');d.hidden=false;
+   document.getElementById('doneTxt').textContent='You are on the Brain Club Lemont waiting list for: '+groups.join('; ')+'.';d.focus();track('cta',{id:'waitlist-saved'})}
+  else{throw new Error((res.j&&res.j.message)||'send failed')}})
+ .catch(function(err){btn.disabled=false;btn.textContent='Save my spot';document.getElementById('fail').style.display='block';track('engage',{form_error:String(err&&err.message||err).slice(0,80)})});
+});
+})();
+</script>
+</body>
+</html>
