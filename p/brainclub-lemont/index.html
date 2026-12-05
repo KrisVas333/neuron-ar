@@ -463,7 +463,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <div class="field" data-f="consent"><label class="consent"><input type="checkbox" id="f-consent" name="consent" value="yes" required><span>I agree that Brain Club may use these details to contact me about the Lemont clubs. We use them for nothing else. <span class="req">*</span></span></label><div class="err">Please tick the box so we can contact you.</div></div>
         <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
         <button type="submit" class="btn btn-y" id="sendBtn" data-cta="submit">Save my spot</button>
-        <div class="fail" id="fail" role="alert">Sorry, the form could not be sent. Please email <a href="mailto:paul@brainclub.io">paul@brainclub.io</a> and we will save your spot by hand.</div>
+        <div class="fail" id="fail" role="alert">Sorry, our form did not go through. Tap the button below: your details are already filled in, just press Send. Or write to <a href="mailto:paul@brainclub.io">paul@brainclub.io</a> and we will save your spot by hand.<br><a class="btn btn-y btn-sm" id="mailFb" href="mailto:paul@brainclub.io" data-cta="mail-fallback" style="margin-top:12px">Send my details by email</a></div>
       </div>
       <div class="done" id="done" hidden tabindex="-1">
         <div class="tick" aria-hidden="true">✓</div>
@@ -546,7 +546,7 @@ form.addEventListener('submit',function(e){e.preventDefault();if(!val())return;i
   if(res.ok&&s){document.getElementById('formBody').hidden=true;var d=document.getElementById('done');d.hidden=false;
    document.getElementById('doneTxt').textContent='You are on the Brain Club Lemont waiting list for: '+groups.join('; ')+'.';d.focus();track('cta',{id:'waitlist-saved'})}
   else{throw new Error((res.j&&res.j.message)||'send failed')}})
- .catch(function(err){btn.disabled=false;btn.textContent='Save my spot';document.getElementById('fail').style.display='block';track('engage',{form_error:String(err&&err.message||err).slice(0,80)})});
+ .catch(function(err){btn.disabled=false;btn.textContent='Save my spot';var L=[];for(var k in data){if(k.charAt(0)!=='_')L.push(k+': '+data[k])}document.getElementById('mailFb').href='mailto:paul@brainclub.io?subject='+encodeURIComponent(data._subject)+'&body='+encodeURIComponent('Hi Paul, please save a spot on the Brain Club Lemont waiting list.\n\n'+L.join('\n'));document.getElementById('fail').style.display='block';track('engage',{form_error:String(err&&err.message||err).slice(0,80)})});
 });
 })();
 </script>
