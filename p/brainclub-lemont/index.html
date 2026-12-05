@@ -7,7 +7,9 @@
 <meta name="description" content="After-school Robotics and Minecraft clubs for Pre-K to Grade 6 at the Lithuanian World Center in Lemont, IL. 10-week session starting in January. Only 14 spots per group. Join the waiting list.">
 <meta property="og:title" content="Brain Club Lemont · Robotics &amp; Minecraft Clubs">
 <meta property="og:description" content="After-school clubs at the Lithuanian World Center, Lemont. Starting in January. Only 14 spots per group.">
-<meta property="og:image" content="assets/lwc-map.jpg">
+<meta property="og:image" content="https://krisvas333.github.io/neuron-ar/p/brainclub-lemont/assets/lwc-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <link rel="icon" href="assets/fl-robot_14.png">
 <style>
 @font-face{font-family:'Poppins';font-weight:400;font-display:swap;src:url(assets/fonts/poppins-400-latin.woff2) format('woff2')}
@@ -48,12 +50,25 @@ section{padding:78px 0}
 .place{display:flex;align-items:center;gap:12px;background:var(--yellow);color:var(--ink);border-radius:var(--r-lg);padding:14px 18px;font-weight:700;box-shadow:0 6px 0 var(--yellow-2);margin:0 0 24px;max-width:640px}
 .place small{display:block;font-weight:600;color:var(--ink-2)}
 .place img{width:28px;height:28px}
-.hero-card{position:relative}
-.hero-card .ph{border-radius:var(--r-xl);border:8px solid #fff;box-shadow:0 30px 60px rgba(8,16,60,.4);transform:rotate(3deg);overflow:hidden;background:#fff}
-.hero-card .ph img{aspect-ratio:4/5;object-fit:cover;width:100%}
-.hero-card .ph figcaption{font-size:13px;color:var(--ink-3);padding:8px 12px;background:#fff}
-.hero-card .badge{position:absolute;left:-18px;bottom:-14px;background:#FF7A59;color:#fff;font-family:var(--display);font-size:20px;padding:10px 16px;border-radius:14px;transform:rotate(-6deg);box-shadow:0 10px 24px rgba(0,0,0,.25)}
-.hero-card .block{position:absolute;right:-14px;top:-22px;width:92px;height:92px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.25))}
+.hero-card{position:relative;max-width:440px;margin:0 auto;width:100%}
+.hero-card .deco{position:absolute;inset:0;pointer-events:none}
+.hero-card .shp{position:absolute;display:block}
+.hero-card .sun{width:230px;height:230px;border-radius:50%;background:var(--yellow);right:-74px;top:-56px}
+.hero-card .dots{width:160px;height:160px;left:-58px;top:-34px;background-image:radial-gradient(rgba(255,255,255,.55) 3px,transparent 3.5px);background-size:20px 20px}
+.hero-card .ring{width:180px;height:180px;border-radius:50%;border:14px solid rgba(255,255,255,.3);right:-80px;bottom:-50px}
+.hero-card .tri{width:96px;height:86px;left:-56px;top:44%;fill:none;stroke:#fff;stroke-width:8;stroke-linejoin:round;transform:rotate(-12deg);opacity:.85}
+.hero-card .sq{width:58px;height:58px;border-radius:12px;background:#FF7A59;right:-34px;bottom:96px;transform:rotate(18deg);z-index:3;box-shadow:0 10px 20px rgba(0,0,0,.2)}
+.hero-card .plus{width:38px;height:38px;right:24px;bottom:-40px;fill:var(--yellow)}
+.hero-card .ph{position:relative;z-index:2;margin:0;border-radius:var(--r-xl);border:8px solid #fff;box-shadow:0 30px 60px rgba(8,16,60,.4);transform:rotate(3deg);overflow:hidden;background:#fff}
+.hero-card .ph img{aspect-ratio:4/5;object-fit:cover;width:100%;height:auto;display:block}
+.hero-card .tag{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.94);color:var(--ink);font-weight:700;font-size:14px;padding:7px 12px;border-radius:999px;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.hero-card .tag img{width:15px;height:auto}
+.hero-card .bot{position:absolute;z-index:4;filter:drop-shadow(0 12px 16px rgba(0,0,0,.28));--r:0deg;animation:bob 4.5s ease-in-out infinite}
+.hero-card .b1{width:112px;left:-52px;top:70px;--r:-10deg}
+.hero-card .b2{width:100px;right:-46px;top:44%;--r:9deg;animation-delay:-1.5s}
+.hero-card .b3{width:92px;right:-20px;top:-34px;--r:6deg;animation-delay:-3s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-9px) rotate(var(--r))}}
+.hero-card .badge{position:absolute;z-index:5;left:-18px;bottom:-14px;background:#FF7A59;color:#fff;font-family:var(--display);font-size:20px;padding:10px 16px;border-radius:14px;transform:rotate(-6deg);box-shadow:0 10px 24px rgba(0,0,0,.25)}
 /* spec */
 .spec{margin-top:-34px;position:relative;z-index:2;padding:0}
 .spec .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;background:#fff;border-radius:var(--r-xl);padding:16px;box-shadow:0 20px 50px rgba(20,32,57,.12)}
@@ -177,10 +192,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sky-2);b
 .faq summary:after{content:"+";font:800 22px var(--display);color:var(--sky-2)}
 .faq details[open] summary:after{content:"–"}
 .faq details p{margin:0;padding:0 20px 18px;color:var(--ink-2)}
-.iconcard{background:#fff;border-radius:var(--r-xl);padding:22px;box-shadow:0 30px 60px rgba(8,16,60,.4);transform:rotate(2deg);display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.iconcard .t{background:var(--paper-2);border-radius:18px;padding:14px;text-align:center;font-weight:700;font-size:14px;color:var(--ink)}
-.iconcard .t img{width:100%;max-width:120px;margin:0 auto 6px}
-.iconcard .t small{display:block;font-weight:600;color:var(--ink-3);font-size:12px}
 .what .tiles{display:flex;gap:16px;justify-content:center;align-items:center;height:100%;padding:20px}
 .what .tiles img{width:132px;height:132px}
 .what .ph.rb{background:#EEF2FF}.what .ph.wc{background:#EAFBEE}
@@ -201,7 +212,7 @@ footer small{display:block;color:var(--ink-2);max-width:780px;margin:0 auto;font
 .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none}
 @media (max-width:900px){
  .hero .grid,.chi,.join .grid,.two,.prices,.loc{grid-template-columns:1fr}
- .hero-card{max-width:380px;margin:10px auto 0}
+ .hero-card{max-width:360px;margin:56px auto 24px}
  .spec .cards{grid-template-columns:1fr 1fr}
  .groups{grid-template-columns:1fr}
  .steps{grid-template-columns:1fr 1fr}
@@ -211,8 +222,8 @@ footer small{display:block;color:var(--ink-2);max-width:780px;margin:0 auto;font
  .sticky{display:block}.sticky .btn{width:100%}
  body{padding-bottom:76px}
 }
-@media (max-width:520px){.spec .cards,.steps,.opts{grid-template-columns:1fr}.g{grid-template-columns:58px 1fr}.g .ic{width:58px;height:58px}.g .ic img{width:58px;height:58px}.hero-card .badge{left:-6px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:520px){.hero-card .sun{width:160px;height:160px;right:-40px;top:-36px}.hero-card .b1{width:84px;left:-22px}.hero-card .b2{width:78px;right:-20px}.hero-card .b3{width:72px;right:-6px}.hero-card .ring{right:-50px}.hero-card .tri{left:-44px;width:72px}.hero-card .sq{right:-14px;width:46px;height:46px}.hero-card .dots{left:-30px}.spec .cards,.steps,.opts{grid-template-columns:1fr}.g{grid-template-columns:58px 1fr}.g .ic{width:58px;height:58px}.g .ic img{width:58px;height:58px}.hero-card .badge{left:-6px}}
+@media (prefers-reduced-motion:reduce){.hero-card .bot{animation:none!important;transform:rotate(var(--r))}*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <!-- neuron-publish:tracking -->
 <meta name="robots" content="noindex">
@@ -262,12 +273,21 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
   </div>
   <div class="hero-card">
-    <div class="iconcard" aria-hidden="true">
-      <div class="t"><img src="assets/fl-robot_prek.png" alt="">Robot Builders<small>Pre-K</small></div>
-      <div class="t"><img src="assets/fl-robot_14.png" alt="">Robot Builders<small>Grades 1–4 · Wed</small></div>
-      <div class="t"><img src="assets/fl-robot_14.png" alt="">Robot Builders<small>Grades 1–4 · Thu</small></div>
-      <div class="t"><img src="assets/fl-craft1.png" alt="">World Crafters<small>Grades 1–6</small></div>
+    <div class="deco" aria-hidden="true">
+      <span class="shp sun"></span>
+      <span class="shp dots"></span>
+      <span class="shp ring"></span>
+      <svg class="shp tri" viewBox="0 0 100 90"><path d="M50 8 93 84H7Z"/></svg>
+      <span class="shp sq"></span>
+      <svg class="shp plus" viewBox="0 0 24 24"><path d="M9.5 2h5v7.5H22v5h-7.5V22h-5v-7.5H2v-5h7.5z"/></svg>
     </div>
+    <figure class="ph">
+      <img src="assets/lwc-photo.jpg" alt="The Lithuanian World Center in Lemont, seen from above" width="960" height="1200">
+      <div class="tag"><img src="assets/fl-pin.png" alt="">Lithuanian World Center</div>
+    </figure>
+    <img class="bot b1" src="assets/fl-robot_14.png" alt="" aria-hidden="true">
+    <img class="bot b2" src="assets/fl-robot_prek.png" alt="" aria-hidden="true">
+    <img class="bot b3" src="assets/fl-craft1.png" alt="" aria-hidden="true">
     <div class="badge">Early-bird $250</div>
   </div>
 </div></section>
