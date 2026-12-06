@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Brain Club Lemont · Robotics &amp; Minecraft Clubs at the Lithuanian World Center</title>
-<meta name="description" content="After-school Robotics and Minecraft clubs for Pre-K to Grade 6 at the Lithuanian World Center in Lemont, IL. 10-week session starting in January. Only 14 spots per group. Join the waiting list.">
-<meta property="og:title" content="Brain Club Lemont · Robotics &amp; Minecraft Clubs">
+<title>Brain Club Lemont · Robotics, Minecraft &amp; VR Clubs at the Lithuanian World Center</title>
+<meta name="description" content="After-school Robotics, Minecraft and VR clubs for Pre-K to Grade 6 at the Lithuanian World Center in Lemont, IL. 10-week session starting in January. Only 14 spots per group. Join the waiting list.">
+<meta property="og:title" content="Brain Club Lemont · Robotics, Minecraft &amp; VR Clubs">
 <meta property="og:description" content="After-school clubs at the Lithuanian World Center, Lemont. Starting in January. Only 14 spots per group.">
 <meta property="og:image" content="https://krisvas333.github.io/neuron-ar/p/brainclub-lemont/assets/lwc-og.jpg">
 <meta property="og:image:width" content="1200">
@@ -87,13 +87,13 @@ section{padding:78px 0}
 .g{display:grid;grid-template-columns:76px 1fr;gap:16px;background:#fff;border-radius:var(--r-lg);padding:20px;border:3px solid transparent;box-shadow:0 8px 24px rgba(20,32,57,.06);transition:border-color .25s,opacity .25s,transform .25s var(--ease)}
 .g.dim{opacity:.38}.g.hl{border-color:var(--yellow);transform:translateY(-3px)}
 .g .ic{width:76px;height:76px;border-radius:18px;display:grid;place-items:center;background:none!important}
-.g.robot .ic{background:var(--robot-bg)}.g.craft .ic{background:var(--grass-bg)}
+.g.robot .ic{background:var(--robot-bg)}.g.craft .ic{background:var(--grass-bg)}.g.vr .ic{background:#EFE6FF}
 .g .ic img,.g .ic svg{width:76px;height:76px}
 .tag{display:inline-block;font:800 13px var(--body);letter-spacing:.06em;color:#fff;border-radius:8px;padding:4px 10px;margin-bottom:6px}
-.robot .tag{background:var(--robot)}.craft .tag{background:var(--grass)}
+.robot .tag{background:var(--robot)}.craft .tag{background:var(--grass)}.vr .tag{background:#6A32D4}
 .g h3{font-size:25px}
 .g .tool{font-weight:600;font-size:15px;margin:2px 0 10px}
-.robot .tool{color:var(--robot)}.craft .tool{color:var(--grass)}
+.robot .tool{color:var(--robot)}.craft .tool{color:var(--grass)}.vr .tool{color:#6A32D4}
 .when{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
 .when .d{background:#FFF4CC;border-radius:8px;padding:2px 10px}
 .g .pick{margin-top:12px;font:600 14px var(--body);background:none;border:0;color:var(--sky-2);text-decoration:underline;cursor:pointer;padding:6px 0;min-height:36px}
@@ -194,7 +194,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sky-2);b
 .faq details p{margin:0;padding:0 20px 18px;color:var(--ink-2)}
 .what .tiles{display:flex;gap:16px;justify-content:center;align-items:center;height:100%;padding:20px}
 .what .tiles img{width:132px;height:132px}
-.what .ph.rb{background:#EEF2FF}.what .ph.wc{background:#EAFBEE}
+.what .ph.rb{background:#EEF2FF}.what .ph.wc{background:#EAFBEE}.what .ph.vr{background:#F3ECFF}.what .tiles svg{width:132px;height:132px}
+.two.three{grid-template-columns:repeat(3,1fr)}@media (max-width:900px){.two.three{grid-template-columns:1fr}}
 .loc{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:center}
 .loc .addr{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:var(--r-lg);padding:20px;box-shadow:0 8px 24px rgba(20,32,57,.06);margin-bottom:16px}
 .loc .addr .pinbox{width:64px;height:64px;flex:none;border-radius:18px;background:var(--yellow);display:grid;place-items:center;box-shadow:0 5px 0 var(--yellow-2)}
@@ -259,9 +260,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section class="hero" aria-labelledby="h1"><div class="wrap grid">
   <div>
     <div class="eyebrow">NOW IN LEMONT!</div>
-    <h1 id="h1">Robotics &amp; Minecraft Clubs <em>Starting in January!</em></h1>
+    <h1 id="h1">Robotics, Minecraft &amp; VR Clubs <em>Starting in January!</em></h1>
     <div class="spots-hero">Only 14 spots per group!</div>
-    <p class="sub">After-school clubs for Pre-K to Grade 6. Kids build real robots with LEGO kits and create their own worlds in Minecraft, in small groups led by our team.</p>
+    <p class="sub">After-school clubs for Pre-K to Grade 6. Kids build real robots with LEGO kits, create their own worlds in Minecraft and solve team missions in VR, in small groups led by our team.</p>
     <a class="place" href="#location" data-cta="hero-map" style="text-decoration:none"><img src="assets/fl-pin.png" alt="" style="width:26px;height:auto"><div>Lithuanian World Center<small>14911 127th St, Lemont, IL · see map</small></div></a>
     <ul class="chips">
       <li><img class="ficon" src="assets/fl-check.png" alt="">10-week session</li>
@@ -293,9 +294,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div></section>
 
 <section class="spec" aria-label="The essentials in 10 seconds"><div class="wrap"><div class="cards">
-  <div class="c"><div class="k">Who</div><div class="v">Pre-K to Grade 6</div><div class="n">4 groups by age and interest</div></div>
+  <div class="c"><div class="k">Who</div><div class="v">Pre-K to Grade 6</div><div class="n">5 groups by age and interest</div></div>
   <div class="c"><div class="k">Where</div><div class="v">Lithuanian World Center</div><div class="n">14911 127th St, Lemont, IL</div></div>
-  <div class="c"><div class="k">When</div><div class="v">Wednesdays &amp; Thursdays</div><div class="n">After school, 1 hour per class (preliminary)</div></div>
+  <div class="c"><div class="k">When</div><div class="v">Wednesdays, Thursdays &amp; Fridays</div><div class="n">After school, 1 hour per class (preliminary)</div></div>
   <div class="c"><div class="k">Length</div><div class="v">10-week session</div><div class="n">Starting in January</div></div>
   <div class="c"><div class="k">Group size</div><div class="v">Max 14 kids</div><div class="n">Lots of hands-on time</div></div>
   <div class="c"><div class="k">Price</div><div class="v">$300 per session</div><div class="n">$250 if you register by December 18</div></div>
@@ -303,7 +304,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <section id="groups" aria-labelledby="h-groups"><div class="wrap">
   <h2 id="h-groups">Groups &amp; times</h2>
-  <p class="lead">Four groups. Times are preliminary: we confirm each group with families on the waiting list before January.</p>
+  <p class="lead">Five groups. Times are preliminary: we confirm each group with families on the waiting list before January.</p>
   <div class="picker">
     <b>Which group fits my child? Pick their grade:</b>
     <div class="grades" role="group" aria-label="Child's grade">
@@ -342,6 +343,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="when"><span class="d">Thu</span>5:45–6:45 PM</div>
       <button type="button" class="pick" data-pick="wc-thu">Choose this group →</button></div>
     </article>
+    <article class="g vr" data-min="3" data-max="6" data-group="vr-fri">
+      <div class="ic"><svg viewBox="0 0 180 180" aria-hidden="true"><rect width="180" height="180" rx="36" fill="#EFE6FF"/><rect x="68" y="46" width="44" height="14" rx="7" fill="#4B2A99"/><path d="M36 78Q22 78 22 92Q22 106 36 106M144 78Q158 78 158 92Q158 106 144 106" stroke="#4B2A99" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="32" y="58" width="116" height="62" rx="22" fill="#7A3FE0"/><rect x="46" y="74" width="36" height="28" rx="11" fill="#C9B5FF"/><rect x="98" y="74" width="36" height="28" rx="11" fill="#C9B5FF"/><circle cx="56" cy="82" r="4" fill="#fff"/><circle cx="108" cy="82" r="4" fill="#fff"/><path d="M78 120Q90 104 102 120Z" fill="#EFE6FF"/><circle cx="146" cy="40" r="9" fill="#FEC404"/></svg></div>
+      <div><span class="tag">GRADES 3–6</span><h3>VR Explorers</h3><div class="tool">Using VR headsets</div>
+      <div class="when"><span class="d">Fri</span>4:30–5:30 PM</div>
+      <button type="button" class="pick" data-pick="vr-fri">Choose this group →</button></div>
+    </article>
   </div>
   <div class="notime"><div><b>No time works for you?</b><span>Choose your own day and time. We will keep it in mind when we set the final schedule.</span></div>
     <button type="button" class="btn btn-n" id="ownTimeBtn" data-cta="own-time">Choose my time</button></div>
@@ -361,8 +368,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <section id="what" aria-labelledby="h-what"><div class="wrap">
   <h2 id="h-what">What kids do in class</h2>
-  <p class="lead">Two clubs. In both, kids build something real every week.</p>
-  <div class="two">
+  <p class="lead">Three clubs. In every one, kids make, solve and work as a team every week.</p>
+  <div class="two three">
     <article class="what">
       <div class="ph rb"><div class="tiles"><img src="assets/fl-robot_prek.png" alt=""><img src="assets/fl-robot_14.png" alt=""></div></div>
       <div class="body"><h3>Robot Builders</h3><p style="margin:0">Pre-K and Grades 1–4. Real LEGO robotics kits and iPads.</p>
@@ -372,6 +379,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="ph wc"><div class="tiles"><img src="assets/fl-craft1.png" alt=""></div></div>
       <div class="body"><h3>World Crafters</h3><p style="margin:0">Grades 1–6. iPads and Minecraft.</p>
       <ul><li>Design and build their own worlds, block by block</li><li>Learn coding and problem solving through missions</li><li>Work in teams and present what they made</li></ul></div>
+    </article>
+    <article class="what">
+      <div class="ph vr"><div class="tiles"><svg viewBox="0 0 180 180" aria-hidden="true"><rect width="180" height="180" rx="36" fill="#EFE6FF"/><rect x="68" y="46" width="44" height="14" rx="7" fill="#4B2A99"/><path d="M36 78Q22 78 22 92Q22 106 36 106M144 78Q158 78 158 92Q158 106 144 106" stroke="#4B2A99" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="32" y="58" width="116" height="62" rx="22" fill="#7A3FE0"/><rect x="46" y="74" width="36" height="28" rx="11" fill="#C9B5FF"/><rect x="98" y="74" width="36" height="28" rx="11" fill="#C9B5FF"/><circle cx="56" cy="82" r="4" fill="#fff"/><circle cx="108" cy="82" r="4" fill="#fff"/><path d="M78 120Q90 104 102 120Z" fill="#EFE6FF"/><circle cx="146" cy="40" r="9" fill="#FEC404"/></svg></div></div>
+      <div class="body"><h3>VR Explorers</h3><p style="margin:0">Grades 3–6. VR headsets.</p>
+      <ul><li>Brain-training games and puzzles in virtual reality</li><li>Team missions: talk, plan and solve together</li><li>Guided by our team the whole class</li></ul></div>
     </article>
   </div>
   <div class="benefits">
@@ -449,12 +461,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
             <label class="opt"><input type="checkbox" name="group" value="Robot Builders · Grades 1–4 · Wed 5:45–6:45 PM"><span><b>Robot Builders, Gr 1–4</b>Wed 5:45–6:45 PM</span></label>
             <label class="opt"><input type="checkbox" name="group" value="Robot Builders · Grades 1–4 · Thu 4:30–5:30 PM"><span><b>Robot Builders, Gr 1–4</b>Thu 4:30–5:30 PM</span></label>
             <label class="opt"><input type="checkbox" name="group" value="World Crafters · Grades 1–6 · Thu 5:45–6:45 PM"><span><b>World Crafters, Gr 1–6</b>Thu 5:45–6:45 PM</span></label>
+            <label class="opt"><input type="checkbox" name="group" value="VR Explorers · Grades 3–6 · Fri 4:30–5:30 PM"><span><b>VR Explorers, Gr 3–6</b>Fri 4:30–5:30 PM</span></label>
             <label class="opt full" style="grid-column:1/-1"><input type="checkbox" name="owntime" id="f-own" value="yes"><span><b>No time works for me</b>Suggest your own day and time</span></label>
           </div>
           <div class="own" id="ownBox">
             <div><label for="f-oday">Day</label><select id="f-oday" name="own_day"><option value="">Choose…</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div>
             <div><label for="f-otime">Time</label><select id="f-otime" name="own_time"><option value="">Choose…</option><option>3:00 PM</option><option>3:30 PM</option><option>4:00 PM</option><option>4:30 PM</option><option>5:00 PM</option><option>5:30 PM</option><option>6:00 PM</option><option>6:30 PM</option><option>7:00 PM</option><option>Morning (weekend)</option><option>Afternoon (weekend)</option></select></div>
-            <div class="full"><label for="f-oclub">Club</label><select id="f-oclub" name="own_club"><option>Robot Builders</option><option>World Crafters</option><option>Either</option></select></div>
+            <div class="full"><label for="f-oclub">Club</label><select id="f-oclub" name="own_club"><option>Robot Builders</option><option>World Crafters</option><option>VR Explorers</option><option>Any club</option></select></div>
           </div><div class="err">Please pick a group, or choose your own day and time.</div></fieldset>
         <div class="field"><label for="f-kids">How many children?</label>
           <select id="f-kids" name="children"><option>1</option><option>2</option><option>3</option><option>4 or more</option></select></div>
@@ -478,7 +491,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section class="faq" id="faq" aria-labelledby="h-faq"><div class="wrap">
   <h2 id="h-faq">Parents' questions</h2>
   <details><summary>Does joining the waiting list mean I have to pay?</summary><p>No. The waiting list saves your child's spot. We email you to confirm the group and send payment details before January.</p></details>
-  <details><summary>What is the difference between Robot Builders and World Crafters?</summary><p>Robot Builders use LEGO robotics kits and iPads: kids build robots and code them. World Crafters use iPads and Minecraft: kids build worlds, solve missions and learn coding ideas while they play. Both clubs build problem solving, creativity and teamwork.</p></details>
+  <details><summary>What is the difference between the clubs?</summary><p>Robot Builders use LEGO robotics kits and iPads: kids build robots and code them. World Crafters use iPads and Minecraft: kids build worlds, solve missions and learn coding ideas while they play. VR Explorers (Grades 3–6) use VR headsets: kids play brain-training games, solve puzzles and complete team missions. All three clubs build problem solving, creativity and teamwork.</p></details>
   <details><summary>The times do not work for us. Can we still sign up?</summary><p>Yes. The times are preliminary. In the form, tick “No time works for me” and choose your day and time. We will keep it in mind when we set the final schedule.</p></details>
   <details><summary>How big are the groups?</summary><p>Only 14 spots per group, so every child gets lots of hands-on time.</p></details>
   <details><summary>Where exactly are the classes?</summary><p>At the Lithuanian World Center, 14911 127th St, Lemont, IL.</p></details>
@@ -508,7 +521,7 @@ document.querySelectorAll('.grades button').forEach(function(b){b.addEventListen
 })});
 // choose group -> form
 document.querySelectorAll('[data-pick]').forEach(function(b){b.addEventListener('click',function(){
- var k=b.getAttribute('data-pick'),map={'rb-prek':0,'rb-14':1,'rb-thu':2,'wc-thu':3};
+ var k=b.getAttribute('data-pick'),map={'rb-prek':0,'rb-14':1,'rb-thu':2,'wc-thu':3,'vr-fri':4};
  var boxes=document.querySelectorAll('input[name=group]');boxes[map[k]].checked=true;track('cta',{id:'pick-'+k});
  document.getElementById('join').scrollIntoView({behavior:'smooth'});setTimeout(function(){document.getElementById('f-parent').focus({preventScroll:true})},600);
 })});
