@@ -317,13 +317,14 @@ form.addEventListener('submit',function(e){e.preventDefault();if(!val())return;i
   _replyto:form.email.value.trim(),
   _autoresponse:"Thank you! You are on the brAInclub waiting list for the Robotics & Minecraft clubs at Divine Providence Catholic School (Mondays, 3:00-4:00 PM). We will email you as soon as registration opens. Families who join the waiting list by December 18 get the early-bird price. Questions? Write to paul@brainclub.io. brAInclub"};
  btn.disabled=true;btn.textContent='Saving…';document.getElementById('fail').style.display='none';
+ var slow=setTimeout(function(){btn.textContent='Still saving, please keep this page open…'},6000);
  fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
  .then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{ok:r.ok,j:j}})})
- .then(function(res){var s=res.j&&(res.j.success===true||res.j.success==='true');
+ .then(function(res){clearTimeout(slow);var s=res.j&&(res.j.success===true||res.j.success==='true');
   if(res.ok&&s){document.getElementById('formBody').hidden=true;var d=document.getElementById('done');d.hidden=false;
    document.getElementById('doneTxt').textContent='Club: '+club+'. We\'ll email you as soon as registration opens.';d.focus();track('cta',{id:'waitlist-saved'})}
   else{throw new Error((res.j&&res.j.message)||'send failed')}})
- .catch(function(err){btn.disabled=false;btn.textContent='Join the waiting list';var L=[];for(var k in data){if(k.charAt(0)!=='_')L.push(k+': '+data[k])}document.getElementById('mailFb').href='mailto:paul@brainclub.io?subject='+encodeURIComponent(data._subject)+'&body='+encodeURIComponent('Hi Paul, please add us to the Divine Providence waiting list.\n\n'+L.join('\n'));document.getElementById('fail').style.display='block';track('engage',{form_error:String(err&&err.message||err).slice(0,80)})});
+ .catch(function(err){clearTimeout(slow);btn.disabled=false;btn.textContent='Join the waiting list';var L=[];for(var k in data){if(k.charAt(0)!=='_')L.push(k+': '+data[k])}document.getElementById('mailFb').href='mailto:paul@brainclub.io?subject='+encodeURIComponent(data._subject)+'&body='+encodeURIComponent('Hi Paul, please add us to the Divine Providence waiting list.\n\n'+L.join('\n'));document.getElementById('fail').style.display='block';track('engage',{form_error:String(err&&err.message||err).slice(0,80)})});
 });
 })();
 </script>
