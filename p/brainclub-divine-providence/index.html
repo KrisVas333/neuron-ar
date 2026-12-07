@@ -7,6 +7,7 @@
 <meta name="description" content="After-school Robotics and Minecraft clubs at Divine Providence Catholic School, Westchester, IL. Mondays 3:00 to 4:00 PM, 10-week session. Join the waiting list: early-bird $350 by December 18.">
 <meta property="og:title" content="brAInclub · Robotics &amp; Minecraft Clubs at Divine Providence">
 <meta property="og:description" content="Mondays after school, 3:00 to 4:00 PM. Coming soon. Join the waiting list and save $50.">
+<meta property="og:image" content="https://krisvas333.github.io/neuron-ar/p/brainclub-divine-providence/assets/dp-school.jpg">
 <meta name="theme-color" content="#2257E6">
 <style>
 @font-face{font-family:'Poppins';font-weight:400;font-display:swap;src:url(assets/fonts/poppins-400-latin.woff2) format('woff2')}
@@ -24,7 +25,13 @@ h1,h2,h3{line-height:1.08;margin:0;font-weight:700}
 /* header */
 .top{padding:22px 0 0}
 .top .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
-.top img{height:34px;width:auto;margin-right:auto}
+.brands{display:flex;align-items:center;gap:16px;margin-right:auto}
+.brands img{width:auto}
+.brands .bc{height:34px}
+.brands .x{color:rgba(255,255,255,.6);font-weight:600;font-size:22px;line-height:1}
+.brands .dp{height:56px}
+.photo{position:relative;margin:0 0 30px;border-radius:var(--r);overflow:hidden;border:5px solid #fff;box-shadow:0 8px 0 rgba(10,25,110,.35);background:var(--blue-3)}
+.photo img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 35%}
 .pills{display:flex;gap:10px;flex-wrap:wrap}.nw{white-space:nowrap}
 .pill{display:inline-block;border-radius:999px;padding:9px 18px;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
 .pill-w{background:#fff;color:var(--ink)}.pill-y{background:var(--yellow);color:var(--ink)}
@@ -131,7 +138,9 @@ footer small{display:block;color:#5A4A10;max-width:760px;margin:18px auto 0;font
  .btn-big{width:100%}
  .club{grid-template-columns:64px 1fr;padding:20px}.club .ic,.club .ic img{width:64px;height:64px}
  .form{padding:20px}
- .top img{height:30px}.pills{width:100%}.pill{font-size:11.5px;padding:7px 13px}
+ .brands{gap:10px}.brands .bc{height:26px}.brands .x{font-size:18px}.brands .dp{height:44px}
+ .photo{border-width:4px;margin-bottom:24px}.photo img{aspect-ratio:16/10;object-position:50% 70%}
+ .pills{width:100%}.pill{font-size:11.5px;padding:7px 13px}
  .place span{display:block;margin:2px 0 0}
  .p-eb .k{padding-right:120px}
  footer .contacts{padding:0 16px;gap:10px 22px}
@@ -164,11 +173,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <body>
 
 <header class="top"><div class="wrap">
-  <img src="assets/logo-white.png" alt="brAInclub" width="420" height="80">
+  <div class="brands">
+    <img class="bc" src="assets/logo-white.png" alt="brAInclub" width="420" height="80">
+    <span class="x" aria-hidden="true">×</span>
+    <img class="dp" src="assets/dp-logo-white.png" alt="Divine Providence Catholic School" width="511" height="126">
+  </div>
   <div class="pills"><span class="pill pill-w">After-school clubs</span><span class="pill pill-y">10-week session</span></div>
 </div></header>
 
 <section class="hero" aria-labelledby="h1"><div class="wrap">
+  <figure class="photo" style="margin-left:0;margin-right:0"><img src="assets/dp-school.jpg" alt="Divine Providence Catholic School building in Westchester, IL" width="1032" height="648"></figure>
   <span class="soon">★ Coming soon · Waiting list open!</span>
   <h1 id="h1">Robotics <span class="amp">&amp;</span> Minecraft Clubs</h1>
   <p class="when">Mondays after school · <span class="nw">3:00–4:00 PM</span></p>
