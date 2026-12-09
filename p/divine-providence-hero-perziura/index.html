@@ -430,7 +430,54 @@ footer small{display:block;margin-top:22px;font-size:12.5px;color:#8E99B8;max-wi
   .blob.b1{width:420px;height:420px;right:-200px;top:-160px}
 }
 @media (max-width:420px){.facts dd{font-size:16px}.facts dt{font-size:12px}.t-gear,.t-cube{display:none}}
+
+/* ===== PARTNER SCHOOLS MAP (preview 2026-12-09) ===== */
+.schools{background:linear-gradient(180deg,var(--paper) 0%,#EDF0FB 100%);position:relative;overflow:hidden}
+.schools::before{content:"";position:absolute;width:420px;height:420px;right:-160px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(107,75,216,.14),rgba(107,75,216,0) 70%)}
+.schools .wrap{position:relative}
+.sm-kicker{display:inline-block;background:var(--blue);color:#fff;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+.sm-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.38fr);gap:26px;margin-top:30px;align-items:start}
+.sm-list{display:flex;flex-direction:column;gap:8px}
+.sm-list button{width:100%;min-height:66px;display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:7px 14px 7px 7px;font:inherit;color:var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+.sm-list button:hover,.sm-list button[aria-pressed=true]{border-color:var(--blue);box-shadow:0 8px 20px rgba(27,63,181,.16);transform:translateX(4px)}
+.sm-list .me button{border-color:var(--sun);background:#FFFBEA}
+.sm-logo{flex:none;width:92px;height:56px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.sm-logo.light{background:linear-gradient(135deg,#1B3FB5,#5536C2);border-color:transparent}
+.sm-logo img{max-width:80px;max-height:44px;width:auto;height:auto;object-fit:contain}
+.sm-logo.crest img{width:44px;height:44px;max-width:none;object-fit:cover;object-position:0 50%}
+.sm-ini{font-weight:700;font-size:17px;color:var(--blue)}
+.sm-txt{flex:1;min-width:0}
+.sm-txt b{display:block;font-size:15.5px;line-height:1.25}
+.sm-txt small{display:block;color:var(--ink-2);font-size:13.5px;margin-top:2px}
+.sm-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.me .sm-n{background:var(--sun);color:var(--ink)}
+.sm-map{position:sticky;top:18px;height:600px;border-radius:22px;overflow:hidden;border:6px solid #fff;box-shadow:0 16px 36px rgba(20,32,58,.18);background:#E3E9F7;z-index:0}
+.sm-wait{padding:24px;color:var(--ink-2)}
+.sm-map .leaflet-tile-pane{filter:saturate(.5) brightness(1.03)}
+.sm-map .leaflet-container{font:inherit}
+.sm-pin span{display:grid;place-items:center;width:100%;height:100%;background:var(--blue);border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 6px 14px rgba(20,32,58,.35);transition:transform .15s}
+.sm-pin b{transform:rotate(45deg);color:#fff;font:700 14px/1 'Poppins',sans-serif}
+.sm-pin.me span{background:var(--sun)}
+.sm-pin.me b{color:var(--ink);font-size:18px}
+.sm-pin.on span{transform:rotate(-45deg) scale(1.22);background:#6A4BD8}
+.sm-pin.me.on span{background:var(--sun-deep)}
+.sm-pop{display:flex;align-items:center;gap:10px;font-family:'Poppins',sans-serif}
+.sm-pop .sm-logo{width:72px;height:44px}
+.sm-pop .sm-logo img{max-width:62px;max-height:34px}
+.sm-pop .sm-logo.crest img{width:34px;height:34px;max-width:none}
+.sm-pop b{display:block;font-size:14px;line-height:1.25;color:var(--ink)}
+.sm-pop small{display:block;font-size:12.5px;color:var(--ink-2)}
+.leaflet-popup-content{margin:10px 14px}
+.leaflet-popup-content-wrapper{border-radius:14px}
+@media (max-width:900px){
+  .sm-grid{grid-template-columns:1fr;gap:18px}
+  .sm-map{order:-1;position:relative;top:0;height:380px}
+  .sm-list button:hover,.sm-list button[aria-pressed=true]{transform:none}
+  .sm-logo{width:74px;height:50px}.sm-logo img{max-width:64px;max-height:38px}
+  .sm-txt b{font-size:14.5px}
+}
 </style>
+<link rel="stylesheet" href="vendor/leaflet.css">
 <!-- neuron-publish:tracking -->
 <meta name="robots" content="noindex">
 <script defer src="https://krisvas333.github.io/neuron-ar/track.js" data-brand="brainclub" data-artifact="divine-providence-hero-perziura" data-kind="landing"></script>
@@ -815,6 +862,18 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='waitl
     </div>
   </div>
 </div></section>
+
+<section class="sec schools" id="schools" aria-labelledby="h-schools"><div class="wrap">
+  <span class="sm-kicker">Chicagoland</span>
+  <h2 id="h-schools">Our partner schools across the Chicago area</h2>
+  <p class="intro">Divine Providence joins a growing group of Chicago-area schools that partner with brAInclub. Tap a school to see it on the map.</p>
+  <div class="sm-grid">
+    <ol class="sm-list">
+      <li class=me><button type="button" aria-pressed="false" data-cta="map-divine-providence"><span class="sm-logo light crest"><img src="https://brainclubprojects.com/assets/dp-logo-white.png" alt="" loading="lazy"></span><span class="sm-txt"><b>Divine Providence Catholic School</b><small>Westchester · your school</small></span><span class="sm-n" aria-hidden="true">★</span></button></li><li><button type="button" aria-pressed="false" data-cta="map-bisc-lincoln-park"><span class="sm-logo dark"><img src="logos/bisc-lincoln-park.png" alt="" loading="lazy"></span><span class="sm-txt"><b>British International School of Chicago, Lincoln Park</b><small>Lincoln Park, Chicago</small></span><span class="sm-n" aria-hidden="true">1</span></button></li><li><button type="button" aria-pressed="false" data-cta="map-german-intl"><span class="sm-logo dark"><img src="logos/german-intl-alt.png" alt="" loading="lazy"></span><span class="sm-txt"><b>German International School Chicago</b><small>Ravenswood, Chicago</small></span><span class="sm-n" aria-hidden="true">2</span></button></li><li><button type="button" aria-pressed="false" data-cta="map-daystar"><span class="sm-logo dark"><img src="logos/daystar.svg" alt="" loading="lazy"></span><span class="sm-txt"><b>Daystar Academy</b><small>South Loop, Chicago</small></span><span class="sm-n" aria-hidden="true">3</span></button></li><li><button type="button" aria-pressed="false" data-cta="map-st-patricia"><span class="sm-logo dark"><img src="logos/st-patricia.png" alt="" loading="lazy"></span><span class="sm-txt"><b>St. Patricia School</b><small>Hickory Hills</small></span><span class="sm-n" aria-hidden="true">4</span></button></li><li><button type="button" aria-pressed="false" data-cta="map-laidlaw"><span class="sm-logo dark"><img src="logos/laidlaw.png" alt="" loading="lazy"></span><span class="sm-txt"><b>John Laidlaw Elementary School</b><small>Western Springs</small></span><span class="sm-n" aria-hidden="true">5</span></button></li><li><button type="button" aria-pressed="false" data-cta="map-nscds"><span class="sm-logo light"><img src="logos/nscds.svg" alt="" loading="lazy"></span><span class="sm-txt"><b>North Shore Country Day School</b><small>Winnetka</small></span><span class="sm-n" aria-hidden="true">6</span></button></li><li><button type="button" aria-pressed="false" data-cta="map-northside-catholic"><span class="sm-logo dark"><img src="logos/northside-catholic.png" alt="" loading="lazy"></span><span class="sm-txt"><b>Northside Catholic Academy</b><small>Edgewater, Chicago</small></span><span class="sm-n" aria-hidden="true">7</span></button></li>
+    </ol>
+    <div class="sm-map" id="sm-map" role="region" aria-label="Map of brAInclub partner schools in the Chicago area"><p class="sm-wait">Loading the map…</p></div>
+  </div>
+</div></section>
 </main>
 
 <footer><div class="wrap">
@@ -914,6 +973,35 @@ form.addEventListener('submit',function(e){e.preventDefault();if(!val())return;
   document.getElementById('mailFb').href='mailto:'+MAIL+'?subject='+encodeURIComponent(SCHOOL_NAME+' waiting list: '+data.parent_name)+'&body='+encodeURIComponent('Hi '+CONTACT+', please add us to the '+SCHOOL_NAME+' waiting list.\n\n'+L.join('\n'));
   document.getElementById('fail').style.display='block';track('engage',{form_error:String(err&&err.message||err).slice(0,80)})});
 });
+})();
+</script>
+<script src="vendor/leaflet.js"></script>
+<script>
+(function(){
+var S=[{"slug": "divine-providence", "name": "Divine Providence Catholic School", "area": "Westchester", "lat": 41.84217, "lon": -87.8921, "logo": "https://brainclubprojects.com/assets/dp-logo-white.png", "tone": "light", "badge": "★", "me": true}, {"slug": "bisc-lincoln-park", "name": "British International School of Chicago, Lincoln Park", "area": "Lincoln Park, Chicago", "lat": 41.90754, "lon": -87.64922, "logo": "logos/bisc-lincoln-park.png", "tone": "dark", "badge": "1", "me": false}, {"slug": "german-intl", "name": "German International School Chicago", "area": "Ravenswood, Chicago", "lat": 41.95817, "lon": -87.67177, "logo": "logos/german-intl-alt.png", "tone": "dark", "badge": "2", "me": false}, {"slug": "daystar", "name": "Daystar Academy", "area": "South Loop, Chicago", "lat": 41.86061, "lon": -87.62744, "logo": "logos/daystar.svg", "tone": "dark", "badge": "3", "me": false}, {"slug": "st-patricia", "name": "St. Patricia School", "area": "Hickory Hills", "lat": 41.72732, "lon": -87.83349, "logo": "logos/st-patricia.png", "tone": "dark", "badge": "4", "me": false}, {"slug": "laidlaw", "name": "John Laidlaw Elementary School", "area": "Western Springs", "lat": 41.81483, "lon": -87.90788, "logo": "logos/laidlaw.png", "tone": "dark", "badge": "5", "me": false}, {"slug": "nscds", "name": "North Shore Country Day School", "area": "Winnetka", "lat": 42.10003, "lon": -87.72981, "logo": "logos/nscds.svg", "tone": "light", "badge": "6", "me": false}, {"slug": "northside-catholic", "name": "Northside Catholic Academy", "area": "Edgewater, Chicago", "lat": 41.99514, "lon": -87.66566, "logo": "logos/northside-catholic.png", "tone": "dark", "badge": "7", "me": false}];
+var el=document.getElementById('sm-map');if(!el)return;
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var started=false;
+function start(){if(started||!window.L)return;started=true;el.innerHTML='';
+ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var map=L.map(el,{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false});
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(map);
+ var btns=[].slice.call(document.querySelectorAll('.sm-list button')),mk=[];
+ S.forEach(function(s,i){var z=s.me?44:34;
+  var icon=L.divIcon({className:'sm-pin'+(s.me?' me':''),html:'<span><b>'+s.badge+'</b></span>',iconSize:[z,z],iconAnchor:[z/2,z+2],popupAnchor:[0,-z]});
+  var logo=s.logo?'<span class="sm-logo '+s.tone+(s.me?' crest':'')+'"><img src="'+esc(s.logo)+'" alt=""></span>':'';
+  var m=L.marker([s.lat,s.lon],{icon:icon,title:s.name,alt:s.name,riseOnHover:true,zIndexOffset:s.me?1000:0}).addTo(map)
+   .bindPopup('<div class="sm-pop">'+logo+'<span><b>'+esc(s.name)+'</b><small>'+esc(s.area)+(s.me?' · your school':'')+'</small></span></div>');
+  m.on('click',function(){sel(i,false);try{window.bt&&window.bt('cta',{id:'map-pin-'+s.slug})}catch(e){}});mk.push(m)});
+ map.fitBounds(L.latLngBounds(S.map(function(s){return[s.lat,s.lon]})),{padding:[40,40]});
+ function sel(i,fly){btns.forEach(function(x,j){x.setAttribute('aria-pressed',j===i?'true':'false')});
+  mk.forEach(function(m,j){var e=m.getElement();if(e)e.classList.toggle('on',j===i)});
+  if(fly){map.flyTo([S[i].lat,S[i].lon],13,{animate:!reduce,duration:.9});mk[i].openPopup()}}
+ btns.forEach(function(x,i){x.addEventListener('click',function(){sel(i,true);
+  if(matchMedia('(max-width:900px)').matches){var r=el.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}})});
+ map.on('click',function(){map.scrollWheelZoom.enable()});
+}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();start()}},{rootMargin:'600px 0px'});io.observe(el)}else start();
 })();
 </script>
 </body>
