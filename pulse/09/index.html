@@ -111,7 +111,7 @@ ol.src{padding-left:24px;font-size:15px}ol.src li{margin:0 0 10px}
 .qh .qn{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--red);margin:0 0 4px;font-weight:800}
 .qh h2{font-size:26px;letter-spacing:0;text-transform:none;margin:0 0 6px}
 .qh p{margin:0}
-nav.qnav a{font-size:14px;padding:10px 12px 10px 0}nav.qnav a b{color:var(--ink);margin-right:4px}
+nav.qnav{display:flex;flex-wrap:wrap;white-space:normal;overflow-x:visible;column-gap:4px}nav.qnav a{font-size:13px;padding:10px 8px 10px 0;margin-right:0;white-space:nowrap}nav.qnav a b{color:var(--ink);margin-right:4px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .card{margin:8px 0;padding:14px}.two .card p{font-size:16px}
 ol.six{padding-left:24px}ol.six li{margin:0 0 8px;font-weight:600}
 .flag{background:#fff;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:4px;padding:14px 16px;margin:12px 0}
@@ -127,6 +127,15 @@ ol.six{padding-left:24px}ol.six li{margin:0 0 8px;font-weight:600}
 .tile.grey{background:#bdbdbd}
 .coi{border-left:3px solid var(--red);padding-left:10px}
 figure.photo{margin:18px 0}figure.photo img{width:100%;max-width:520px;height:auto;border-radius:4px;display:block}
+.listen{margin:18px 0}.listen .lh{margin:0 0 10px;font-size:15px}.listen audio{width:100%;display:block;margin:6px 0 8px}
+.listen details{margin-top:8px}.listen summary{cursor:pointer;font-family:var(--mono);font-weight:700;font-size:14px;min-height:44px;display:flex;align-items:center}
+.listen .tr p{font-size:16px;margin:0 0 10px}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:10px 0}
+.strip div{background:var(--surface);border-radius:4px;padding:12px 14px;font-size:15px;line-height:1.45}
+.strip b{display:block;font-family:var(--mono);font-size:24px;color:var(--red);margin-bottom:4px}
+.sv{border-top:1px solid var(--line);padding:14px 0}.sv h3{margin:0 0 8px;font-size:17px;line-height:1.4}
+.sv .svn{font-family:var(--mono);font-weight:800;color:var(--red);margin:0;font-size:13px}
+.sv p{margin:0 0 8px;font-size:16px}.sv .say{font-weight:600;border-left:3px solid var(--red);padding-left:10px}.sv .fact{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -155,6 +164,14 @@ figure.photo{margin:18px 0}figure.photo img{width:100%;max-width:520px;height:au
 <img class="hero" src="https://krisvas333.github.io/neuron-ar/te/apie/kris-klase.jpg" alt="Kristijonas Vasiliauskas pasakoja klasėje, rankomis rodo plotį" width="1400" height="932">
 <p class="cap"><span class="lt">Apie telefonus kalbu klasėse ir salėse.</span><span class="en">I talk about phones in classrooms and halls.</span> <span class="lt">Nuotrauka: Greta G.</span><span class="en">Photo: Greta G.</span></p>
 
+<!-- NEW: KLAUSYK -->
+<section class="card listen" id="klausyk" aria-label="Klausyk laiško">
+<h2 class="lh">🎧 <span class="lt">Klausyk laiško (2 min 18 s)</span><span class="en">Listen to the letter (2 min 18 s)</span></h2>
+<audio id="aud" controls preload="none" src="balsas.mp3"></audio>
+<p class="small lt">Skaito mano balso klonas, sukurtas dirbtiniu intelektu. Tekstą rašiau pats.</p>
+<p class="small en">Read by an AI clone of my voice. I wrote the text myself. The audio is in Lithuanian only.</p>
+<details><summary><span class="lt">Rodyti tekstą (lietuviškai)</span><span class="en">Show the transcript (Lithuanian)</span></summary><div class="tr" lang="lt"><p>Labas, mamos ir tėčiai. Čia Kristijono balso klonas, sukurtas dirbtiniu intelektu. Tekstą parašiau aš pats.</p><p>Parašiau technologijų etiketą. Ir pats jį sulaužiau eteryje.</p><p>Rudenį tinklalaidėje kalbėjau apie telefonus. Per pokalbį faktus tikrinausi išmaniuosiuose akiniuose. Pagal mano paties etiketą taip nedera. Todėl pasakiau tai garsiai. Kitoje laidoje pasakiau dar tiesiau: be telefono nebegaliu ir aš.</p><p>Vaikų neturiu. Bet su vaikais dirbu daugiau nei dešimtmetį ir juose matau tą patį, ką savyje. Telefonas dažnai laimi.</p><p>Ne aš vienas. Šį rudenį etiketo testą užpildė du šimtai penkiasdešimt aštuoni žmonės. Daugiau nei pusei sunku tas pats, kas man: vienas ekranas vienu metu, pilkas ekranas ir telefonas ne miegamajame.</p><p>Artėja Kalėdos, po eglute atsiras naujų ekranų. Todėl trys klausimai.</p><p>Pirmas. Kas yra telefono priklausomybė?</p><p>Tokios diagnozės nėra. Tyrėjai sako: probleminis naudojimas. Skirtumas paprastas. Jei vaikas naudoja daug, bet gali sustoti ir gyvenimas veikia, tai dar ne bėda. Bėda, kai negali sumažinti, be telefono jaučiasi blogai, ir kenčia miegas, mokykla ar draugai. Valandos yra antroje vietoje.</p><p>Antras. Kaip atpažinti?</p><p>Trys ženklai. Tinka vaikui ir tau. Bando naudoti mažiau ir nepavyksta. Slepia, kiek laiko praleidžia. Ekranu bėga nuo blogos nuotaikos. Tai ne diagnozė, tik priežastis pasikalbėti. Jei nerimauji, pradėk nuo šeimos gydytojo.</p><p>Ir trys raudonos vėliavos programėlėse bei žaidimuose. Srautas be pabaigos, kai kitas vaizdo įrašas pasileidžia pats. Galimybė nepažįstamiems kalbėti su vaiku. Ir mokamos skrynios su atsitiktiniu prizu. Patikrinti užtrunka dvi minutes.</p><p>Trečias. Kaip įveikti?</p><p>Vien draudimo neužtenka. Vaikams reikia iššūkių, įdomesnių už ekraną. Čia aš šališkas, nes pats kuriu būrelius.</p><p>Trys žingsniai šiam vakarui. Visų telefonai kraunasi virtuvėje, suaugusiųjų irgi. Atsidaryk vieną vaiko programėlę ir patikrink tris raudonas vėliavas. Ir kartu su vaiku išsirinkite vieną etiketo taisyklę šventėms.</p><p>Šiame puslapyje rasi viską: geras programėles, advento kalendorių, filmus Kalėdų vakarui ir pagalbos linijas.</p><p>O kuri taisyklė sunkiausia tau? Atrašyk man vienu žodžiu.</p><p>Ramių švenčių tau ir tavo šeimai.</p></div></details>
+</section>
 <!-- PHOTO PLACEHOLDER kris-studija.jpg: waits for the author's confirmation, do not render until OK.
 <figure class="photo"><img src="kris-studija.jpg" alt="" width="1280" height="1600" loading="lazy"><figcaption class="cap"></figcaption></figure>
 -->
@@ -253,6 +270,81 @@ figure.photo{margin:18px 0}figure.photo img{width:100%;max-width:520px;height:au
 <p class="en"><b>My takeaway:</b> pattern first, hours second.</p>
 
 
+<!-- NEW: SAVAITĖ -->
+<h2 id="savaite">🎙 <span class="lt">Iš anksto: interviu žurnalui „Savaitė“</span><span class="en">Sneak peek: interview for “Savaitė” magazine</span></h2>
+<p class="lt">Šią savaitę žurnalas „Savaitė“ manęs paklausė 21 klausimo apie ekranus. Straipsnis dar nepasirodė. Čia atsakymai, kuriuos ruošiau, ir skaičiai, kuriais rėmiausi. Žurnale tekstas gali skirtis.</p>
+<p class="en">This week “Savaitė” magazine asked me 21 questions about screens. The article isn't out yet. Here are the answers I prepared and the numbers behind them. The printed text may differ. Questions and answers are in Lithuanian; the English lines are my translation.</p>
+<h3 style="margin-top:18px"><span class="lt">5 skaičiai iš pasiruošimo</span><span class="en">5 numbers from my prep</span></h3>
+<div class="strip">
+<div><b>31 %</b><span class="lt">socialinių tinklų naudojimo lemia savikontrolės problemos (suaugusieji, JAV)</span><span class="en">of social media use comes from self-control problems (US adults)</span><sup><a href="#saltiniai">46</a></sup></div>
+<div><b>76,6 %</b><span class="lt">Lietuvos 5–9 klasių mokinių darbo dienomis miega per mažai</span><span class="en">of Lithuanian grade 5–9 pupils sleep too little on school days</span><sup><a href="#saltiniai">47</a></sup></div>
+<div><b>12,3 %</b><span class="lt">Lietuvos mokinių turi didelę probleminio socialinių tinklų naudojimo riziką. Europos vidurkis: 11 %</span><span class="en">of Lithuanian pupils are at high risk of problematic social media use. European average: 11 %</span><sup><a href="#saltiniai">47</a>, <a href="#saltiniai">5</a></sup></div>
+<div><b>−155 min.</b><span class="lt">per dieną su 2 val. limitu (111 studentų, 3 savaitės). Po 6 savaičių beveik viskas grįžo</span><span class="en">a day with a 2-hour limit (111 students, 3 weeks). Six weeks later almost all of it was back</span><sup><a href="#saltiniai">48</a></sup></div>
+<div><b>28,2 %</b><span class="lt">Lietuvos mokinių prie ekranų praleidžia 4+ val. per dieną. 2016 m. buvo 19,4 %</span><span class="en">of Lithuanian pupils spend 4+ hours a day on screens. In 2016 it was 19.4 %</span><sup><a href="#saltiniai">49</a></sup></div>
+</div>
+<p class="small lt">Šalys matuoja skirtingai. Lygink kryptį, ne tikslius procentus. Dauguma šių tyrimų rodo ryšį, ne priežastį. Europos 12 % skyriuje „Ką sako mokslas“ yra apie žaidimus, o 11 % ir 12,3 % čia yra apie socialinius tinklus.</p>
+<p class="small en">Countries measure differently. Compare the direction, not the exact percentages. Most of these studies show a link, not a cause. The European 12 % in “What science says” is about gaming; the 11 % and 12.3 % here are about social media.</p>
+<h3 style="margin-top:18px"><span class="lt">8 klausimai, kurie svarbiausi tėvams</span><span class="en">8 questions that matter most to parents</span></h3>
+<div class="sv">
+<p class="svn">01</p>
+<h3 class="lt">Kodėl telefonas ar kompiuteris tampa pirmuoju dalyku ryte ir paskutiniu prieš užmiegant?</h3><h3 class="en">Why is the phone or computer the first thing in the morning and the last thing before sleep?</h3>
+<p class="lt say">Telefonas tapo žadintuvu, laikraščiu, darbu ir draugais viename daikte. Jis guli arčiausiai lovos, todėl ir laimi. Tai lemia vieta, ne silpna valia.</p><p class="en say">The phone became the alarm clock, newspaper, work and friends in one object. It lies closest to the bed, so it wins. Location decides it, not weak will.</p>
+<p class="lt fact"><b>Skaičius:</b> telefonas miegamajame siejamas su 79 % didesne per trumpo miego tikimybe, net jei juo nesinaudoji (Carter ir kt., JAMA Pediatrics, 2016; ryšys, ne priežastis)<sup><a href="#saltiniai">20</a></sup></p><p class="en fact"><b>Number:</b> a phone in the bedroom is linked to 79 % higher odds of too little sleep, even when unused (Carter et al., JAMA Pediatrics, 2016; a link, not a cause)<sup><a href="#saltiniai">20</a></sup></p>
+<p class="lt"><b>Ką daryti:</b> Nusipirk žadintuvą už 5 €. Telefonas šiąnakt kraunasi koridoriuje.</p><p class="en"><b>What to do:</b> Buy a €5 alarm clock. Tonight the phone charges in the hallway.</p>
+</div>
+<div class="sv">
+<p class="svn">03</p>
+<h3 class="lt">Kodėl begalinis trumpo turinio slinkimas taip greitai įtraukia ir tampa pabėgimu nuo nuobodulio, nerimo ar nemalonių emocijų?</h3><h3 class="en">Why does endless short-video scrolling hook us so fast and become an escape from boredom, anxiety or bad feelings?</h3>
+<p class="lt say">Trys dalykai: nenuspėjamas atlygis, kaip lošimo automate. Jokio pabaigos taško. Nulis pastangų. Nuobodulys dingsta per dvi sekundes. Priežastis lieka.</p><p class="en say">Three things: unpredictable reward, like a slot machine. No end point. Zero effort. Boredom is gone in two seconds. The cause stays.</p>
+<p class="lt fact"><b>Skaičius:</b> 71 tyrimo apžvalga, 98 299 žmonės: daugiau trumpų vaizdo įrašų siejama su prastesniu dėmesiu ir silpnesne impulsų kontrole (Nguyen ir kt., Psychological Bulletin, 2025; ryšys)<sup><a href="#saltiniai">50</a></sup></p><p class="en fact"><b>Number:</b> a review of 71 studies, 98,299 people: more short video is linked to weaker attention and impulse control (Nguyen et al., Psychological Bulletin, 2025; a link)<sup><a href="#saltiniai">50</a></sup></p>
+<p class="lt"><b>Ką daryti:</b> Prieš atrakindamas paklausk savęs: Kam? Kodėl dabar? Ką dar galiu veikti? (Catherine Price).</p><p class="en"><b>What to do:</b> Before unlocking, ask yourself: What for? Why now? What else could I do? (Catherine Price).</p>
+</div>
+<div class="sv">
+<p class="svn">06</p>
+<h3 class="lt">Kokie pirmieji, dažnai nepastebimi signalai išduoda, kad naudojimasis ekranais peržengė sveiko įpročio ribą?</h3><h3 class="en">What are the first, often unnoticed signals that screen use has crossed the line of a healthy habit?</h3>
+<p class="lt say">Žiūrėk ne į valandas, o į tai, ką ekranas išstumia: miegą, judėjimą, žmones, pareigas. Ir ar žmogus dar pats gali sustoti.</p><p class="en say">Look not at the hours but at what the screen pushes out: sleep, movement, people, duties. And whether the person can still stop on their own.</p>
+<p class="lt fact"><b>Skaičius:</b> tyrėjų skalė turi 9 požymius, tarp jų: slepia, kiek naudoja; irzlus be telefono; metė mėgtas veiklas; bėga į ekraną nuo blogų jausmų. 6 ir daugiau reiškia didelę riziką (HBSC skalė)<sup><a href="#saltiniai">31</a></sup></p><p class="en fact"><b>Number:</b> the researchers' scale has 9 signs, including hiding use, irritability without the phone, dropping hobbies, escaping bad feelings. 6 or more means high risk (HBSC scale)<sup><a href="#saltiniai">31</a></sup></p>
+<p class="lt"><b>Ką daryti:</b> Vieną savaitę užsirašyk ne valandas, o ką ekranas išstūmė.</p><p class="en"><b>What to do:</b> For one week, write down not the hours but what the screen pushed out.</p>
+</div>
+<div class="sv">
+<p class="svn">09</p>
+<h3 class="lt">Ar priklausomybė nuo ekranų skirtingai pasireiškia vaikams, paaugliams ir suaugusiesiems? Kas pažeidžiamiausias?</h3><h3 class="en">Does screen dependence look different in children, teens and adults? Who is most vulnerable?</h3>
+<p class="lt say">Pažeidžiamiausi 11–15 metų paaugliai, ypač mergaitės. Mažieji neturi pasirinkimo: jiems ekraną duodame mes. O suaugusieji yra pavyzdys visiems.</p><p class="en say">Teens aged 11–15 are most vulnerable, girls especially. Little ones have no choice: we hand them the screen. And adults are the example for everyone.</p>
+<p class="lt fact"><b>Skaičius:</b> Europoje probleminis socialinių tinklų naudojimas: 7 % (2018) → 11 % (2022). Mergaitės 13 %, berniukai 9 % (PSO/HBSC, 2024)<sup><a href="#saltiniai">5</a></sup></p><p class="en fact"><b>Number:</b> in Europe, problematic social media use rose from 7 % (2018) to 11 % (2022). Girls 13 %, boys 9 % (WHO/HBSC, 2024)<sup><a href="#saltiniai">5</a></sup></p>
+<p class="lt"><b>Ką daryti:</b> VU gairės pagal amžių: iki 2 m. be ekranų, 2–5 m. iki 1 val., 6–10 m. iki 2 val., 11–14 m. iki 3 val. per dieną.</p><p class="en"><b>What to do:</b> Vilnius University guidelines by age: none under 2, up to 1 h at 2–5, up to 2 h at 6–10, up to 3 h a day at 11–14.</p>
+</div>
+<div class="sv">
+<p class="svn">12</p>
+<h3 class="lt">Kokios aplinkos taisyklės veiksmingiausiai saugo nuo nevalingo įrenginių tikrinimo?</h3><h3 class="en">Which rules about your surroundings best protect against checking devices without meaning to?</h3>
+<p class="lt say">Aplinka stipresnė už valią. Trys taisyklės turi daugiausia duomenų: miegamasis be telefonų, stalas be telefonų, kliūtis prieš programėlę.</p><p class="en say">Surroundings beat willpower. Three rules have the most data: no phones in the bedroom, no phones at the table, a speed bump before the app.</p>
+<p class="lt fact"><b>Skaičius:</b> kliūtis: 10 sekundžių pauzė prieš programėlę, ir 36 % kartų žmogus ją uždaro (Grüning ir kt., PNAS, 2023)<sup><a href="#saltiniai">22</a></sup></p><p class="en fact"><b>Number:</b> a speed bump: a 10-second pause before the app, and 36 % of the time people close it (Grüning et al., PNAS, 2023)<sup><a href="#saltiniai">22</a></sup></p>
+<p class="lt"><b>Ką daryti:</b> Šį vakarą: kroviklis iškeliauja iš miegamojo į koridorių. Vienas veiksmas, penkios minutės.</p><p class="en"><b>What to do:</b> Tonight: the charger moves from the bedroom to the hallway. One action, five minutes.</p>
+</div>
+<div class="sv">
+<p class="svn">13</p>
+<h3 class="lt">Kaip tėvams brėžti aiškias, bet ne konfliktiškas ribas vaikams ir kodėl svarbiausias pačių suaugusiųjų pavyzdys?</h3><h3 class="en">How can parents set clear but calm limits for children, and why does the adults' own example matter most?</h3>
+<p class="lt say">Taisyklė, kuri galioja tik vaikui, yra bausmė. Taisyklė, kuri galioja visai šeimai, yra susitarimas. Pradeda suaugusieji.</p><p class="en say">A rule that applies only to the child is a punishment. A rule for the whole family is an agreement. Adults go first.</p>
+<p class="lt fact"><b>Skaičius:</b> Danijoje 89 šeimos dviem savaitėms atidavė telefonus ir planšetes. Vaikų emocinių ir bendravimo sunkumų sumažėjo (Schmidt-Persson ir kt., JAMA Network Open, 2024; trumpas tyrimas, vertino tėvai)<sup><a href="#saltiniai">51</a></sup></p><p class="en fact"><b>Number:</b> in Denmark, 89 families gave up phones and tablets for two weeks. Children's emotional and social difficulties went down (Schmidt-Persson et al., JAMA Network Open, 2024; short study, parent-rated)<sup><a href="#saltiniai">51</a></sup></p>
+<p class="lt"><b>Ką daryti:</b> Šeimos susitarimas ant šaldytuvo. Pasirašo visi. Tėvai telefoną į dėžę deda pirmi.</p><p class="en"><b>What to do:</b> A family agreement on the fridge. Everyone signs. Parents put their phones in the box first.</p>
+</div>
+<div class="sv">
+<p class="svn">16</p>
+<h3 class="lt">Nuo ko pradėti žmogui, kurio kiekvienas bandymas apsiriboti baigiasi atkryčiu po kelių dienų?</h3><h3 class="en">Where should someone start if every attempt to cut back ends in a relapse after a few days?</h3>
+<p class="lt say">Atkrytis yra norma, ne gėda. Tyrimuose atgal grįžta beveik visi. Todėl keisk aplinką, ne valią. Ir tik vieną dalyką vienu metu.</p><p class="en say">Relapse is normal, not shameful. In studies almost everyone slides back. So change your surroundings, not your willpower. And only one thing at a time.</p>
+<p class="lt fact"><b>Skaičius:</b> 204 tyrimų apžvalga: programos su tikslu, stebėjimu ir planu veikė, be jų poveikis beveik nulinis (Jones ir kt., IJBNPA, 2021)<sup><a href="#saltiniai">52</a></sup></p><p class="en fact"><b>Number:</b> a review of 204 studies: programmes with a goal, tracking and a plan worked; without them the effect was close to zero (Jones et al., IJBNPA, 2021)<sup><a href="#saltiniai">52</a></sup></p>
+<p class="lt"><b>Ką daryti:</b> Vienas pokytis dviem savaitėms ir vienas „jei… tai…“ sakinys. Pavyzdžiui: „Jei gulu į lovą, tai telefonas jau koridoriuje.“</p><p class="en"><b>What to do:</b> One change for two weeks and one “if… then…” sentence. For example: “If I get into bed, the phone is already in the hallway.”</p>
+</div>
+<div class="sv">
+<p class="svn">19</p>
+<h3 class="lt">Kaip elgtis, kai dėl ekranų kenčia santykiai šeimoje? Kaip pasikalbėti su partneriu ar paaugliu be kaltinimų?</h3><h3 class="en">What should you do when screens hurt family relationships? How do you talk to a partner or teen without blame?</h3>
+<p class="lt say">Pradėk nuo savęs: „Pastebėjau, kad pats per daug sėdžiu telefone.“ Tada klausk, o ne kaltink. Paauglys girdi toną anksčiau nei žodžius.</p><p class="en say">Start with yourself: “I've noticed I spend too much time on my phone.” Then ask instead of blaming. A teen hears the tone before the words.</p>
+<p class="lt fact"><b>Skaičius:</b> 46 % paauglių sako, kad tėvai išsiblaškę dėl telefono. 47 % tėvų tai pripažįsta patys (Pew Research, 2024, JAV)<sup><a href="#saltiniai">53</a></sup></p><p class="en fact"><b>Number:</b> 46 % of teens say their parents get distracted by their phones. 47 % of parents admit it themselves (Pew Research, 2024, US)<sup><a href="#saltiniai">53</a></sup></p>
+<p class="lt"><b>Ką daryti:</b> Trys sakiniai: „Aš pastebiu… Man trūksta… Ką galėtume pabandyti vieną savaitę?“ Telefonas tuo metu padėtas ekranu žemyn.</p><p class="en"><b>What to do:</b> Three sentences: “I notice… I miss… What could we try for one week?” Phone face down meanwhile.</p>
+</div>
+
+<p class="small lt">Atvirai iš to paties interviu: „Aš vadovauju būreliams, bet tyrimai nerodo, kad būrelis pats sumažina ekranus.“</p>
+<p class="small en">Honestly, from the same interview: “I run after-school clubs, but research doesn't show that a club by itself reduces screen time.”</p>
+
 <!-- Q2 -->
 <div class="qh" id="atpazinti"><p class="qn">2 / 3</p><h2><span class="lt">Kaip atpažinti?</span><span class="en">How to spot it?</span></h2><p class="lt">Ženklai, raudonos vėliavos, rizikos pagal amžių ir ką daro šalys.</p><p class="en">Signs, red flags, risks by age and what countries do.</p></div>
 <!-- 3. ŽENKLAI -->
@@ -297,7 +389,7 @@ figure.photo{margin:18px 0}figure.photo img{width:100%;max-width:520px;height:au
 <div class="flag" data-f="A2">
 <h3>A2 · <span class="lt">Nepažįstamieji gali rašyti iš karto</span><span class="en">Strangers can message right away</span></h3>
 <p class="lt">Paskyra vieša, žinutes ir draugystės kvietimus gali siųsti bet kas.</p><p class="en">Public account; anyone can send messages and friend requests.</p>
-<p class="lt fact">Naujojo Džersio generalinis prokuroras 2025-04-17 ieškinyje kaltina „Discord“, kad pagal nutylėjimą bet kas galėjo siųsti draugystės kvietimus ir žinutes. Tai kaltinimas, teismas dar nesprendė<sup><a href="#saltiniai">40</a></sup>.</p><p class="en fact">New Jersey Attorney General lawsuit, 17 Apr 2025, alleges Discord's defaults let anyone send friend requests and messages. An allegation, not a ruling<sup><a href="#saltiniai">40</a></sup>.</p>
+<p class="lt fact">Naujojo Džersio generalinis prokuroras 2025-04-17 ieškinyje kaltina „Discord“, kad pagal nutylėjimą bet kas galėjo siųsti draugystės kvietimus ir žinutes. Tai kaltinimas, galutinio sprendimo nėra<sup><a href="#saltiniai">40</a></sup>.</p><p class="en fact">New Jersey Attorney General lawsuit, 17 Apr 2025, alleges Discord's defaults let anyone send friend requests and messages. An allegation, no final decision<sup><a href="#saltiniai">40</a></sup>.</p>
 <p class="lt"><b>Kaip pastebėti per 2 min.:</b> Nustatymai → Privatumas. Ar paskyra vieša? Kas gali rašyti: „visi“?</p><p class="en"><b>Spot it in 2 min:</b> Settings → Privacy. Is the account public? Who can message: “everyone”?</p>
 <p class="lt"><b>Ką išjungti:</b> viešą paskyrą. Žinutės tik iš draugų, draugų sąrašą peržiūrit kartu.</p><p class="en"><b>Switch off:</b> the public account. Messages from friends only; review the friend list together.</p>
 <label class="found"><input type="checkbox" data-flag="A2"><span class="lt">Radau šitą</span><span class="en">Found this</span></label>
@@ -315,7 +407,7 @@ figure.photo{margin:18px 0}figure.photo img{width:100%;max-width:520px;height:au
 <div class="flag" data-f="G1">
 <h3>G1 · <span class="lt">Mokami atsitiktiniai prizai („loot box“)</span><span class="en">Paid random prizes (loot boxes)</span></h3>
 <p class="lt">Moki tikrais ar žaidimo pinigais už prizą, kurio iš anksto nežinai.</p><p class="en">You pay real or game money for a prize you can't see first.</p>
-<p class="lt fact">Tyrime su 12–17 metų paaugliais tuos, kurie neseniai pirko tokių prizų, probleminio lošimo tikimybė buvo maždaug 3,7–6 kartus didesnė. Ryšys, ne įrodyta priežastis<sup><a href="#saltiniai">35</a></sup>.</p><p class="en fact">In a study of 12–17-year-olds, recent buyers had roughly 3.7–6 times the odds of problem gambling. A link, not proven cause<sup><a href="#saltiniai">35</a></sup>.</p>
+<p class="lt fact">Australijos tyrime su 12–17 metų paaugliais, kurie per metus lošė, neseniai tokius prizus pirkusiųjų probleminio lošimo šansai buvo maždaug 3,7–6 kartus didesni. Ryšys, ne įrodyta priežastis<sup><a href="#saltiniai">35</a></sup>.</p><p class="en fact">In an Australian study of 12–17-year-olds who had gambled in the past year, recent buyers had roughly 3.7–6 times the odds of problem gambling. A link, not proven cause<sup><a href="#saltiniai">35</a></sup>.</p>
 <p class="lt"><b>Kaip pastebėti per 2 min.:</b> parduotuvės puslapyje parašyta „in-app purchases“, žaidime yra žodžiai „crate“, „chest“, „pull“, o šansai nerodomi.</p><p class="en"><b>Spot it in 2 min:</b> the store page says “in-app purchases”, the game uses words like crate, chest or pull, and odds aren't shown.</p>
 <p class="lt"><b>Ką išjungti:</b> pirkimus arba įjunk tėvų patvirtinimą App Store ar Google Play. Neišsaugok kortelės.</p><p class="en"><b>Switch off:</b> purchases, or turn on parent approval in the App Store or Google Play. No saved card.</p>
 <label class="found"><input type="checkbox" data-flag="G1"><span class="lt">Radau šitą</span><span class="en">Found this</span></label>
@@ -323,7 +415,7 @@ figure.photo{margin:18px 0}figure.photo img{width:100%;max-width:520px;height:au
 <div class="flag" data-f="G2">
 <h3>G2 · <span class="lt">Atviras pokalbis su nepažįstamaisiais</span><span class="en">Open chat with strangers</span></h3>
 <p class="lt">Žaidime su vaiku gali kalbėti bet kas, balsu ar raštu.</p><p class="en">Anyone can talk to the child in the game, by voice or text.</p>
-<p class="lt fact">JAV prekybos komisija (FTC) 2022-12-19 galutiniu įsakymu nurodė, kad „Fortnite“ pagal nutylėjimą įjungti pokalbiai kartu su nepažįstamųjų priskyrimu kenkė jauniems žaidėjams. Epic dabar turi gauti aiškų sutikimą prieš įjungdama vaikų pokalbius<sup><a href="#saltiniai">34</a></sup>.</p><p class="en fact">FTC final order, 19 Dec 2022: Fortnite's default-on chat, combined with matching kids with strangers, harmed young players. Epic must now get clear consent before turning on kids' chat<sup><a href="#saltiniai">34</a></sup>.</p>
+<p class="lt fact">JAV prekybos komisija (FTC) 2022-12-19 teigė, kad „Fortnite“ pagal nutylėjimą įjungti pokalbiai kartu su nepažįstamųjų priskyrimu kenkė vaikams ir paaugliams. „Epic Games“ sutiko susitarti, ir dabar ji turi gauti aiškų sutikimą prieš įjungdama vaikų pokalbius<sup><a href="#saltiniai">34</a></sup>.</p><p class="en fact">The FTC alleged on 19 Dec 2022 that Fortnite's default-on chat, combined with matching kids with strangers, harmed children and teens. Epic settled and must now get clear consent before turning on kids' chat<sup><a href="#saltiniai">34</a></sup>.</p>
 <p class="lt"><b>Kaip pastebėti per 2 min.:</b> žaidimo nustatymuose žiūrėk, kas gali kalbėti balsu ir rašyti. Ar „visi“?</p><p class="en"><b>Spot it in 2 min:</b> in game settings, check who can voice chat and text. “Everyone”?</p>
 <p class="lt"><b>Ką išjungti:</b> pokalbius arba palik tik draugams. Mokyk vaiką nutildyti ir blokuoti. Žaiskit bendrame kambaryje.</p><p class="en"><b>Switch off:</b> chat, or friends only. Teach mute and block. Play in a shared room.</p>
 <label class="found"><input type="checkbox" data-flag="G2"><span class="lt">Radau šitą</span><span class="en">Found this</span></label>
@@ -337,7 +429,7 @@ figure.photo{margin:18px 0}figure.photo img{width:100%;max-width:520px;height:au
 <label class="found"><input type="checkbox" data-flag="G3"><span class="lt">Radau šitą</span><span class="en">Found this</span></label>
 </div>
 
-<div class="card" aria-live="polite"><p id="fcount"></p><p class="lt">Kiekvieną radinį gali sutvarkyti nustatymuose per kelias minutes.</p><p class="en">Each finding can be fixed in settings in a few minutes.</p></div>
+<div class="card" aria-live="polite"><p id="fcount"></p><p class="lt">Daugumą radinių gali apriboti nustatymuose. Begalinio srauto ir atsitiktinių prizų dažnai išjungti neįmanoma, tada padeda laiko limitas ir pirkimų patvirtinimas.</p><p class="en">You can limit most findings in settings. Endless feeds and random prizes often can't be switched off; then a time limit and purchase approval help.</p></div>
 
 <!-- NEW: RIZIKA (text only, no icons) -->
 <h2 id="rizika"><span class="lt">5 programėlės, dėl kurių priežiūros institucijos kelia klausimų</span><span class="en">5 apps regulators have raised questions about</span></h2>
@@ -345,8 +437,8 @@ figure.photo{margin:18px 0}figure.photo img{width:100%;max-width:520px;height:au
 <p class="en"><b>Many children use these apps.</b> The order follows strength of evidence, not harm. It is not a ban list. A regulator's question is not a verdict.</p>
 <div class="reg">
 <h3>1. Fortnite</h3>
-<p class="lt">JAV prekybos komisija (FTC), galutinis įsakymas 2022-12-19: pagal nutylėjimą įjungti balso ir teksto pokalbiai laikyti nesąžiningais vaikams ir paaugliams. 275 mln. JAV dolerių bauda ir 245 mln. grąžinimams dėl painių pirkimų<sup><a href="#saltiniai">34</a></sup>.</p><p class="en">FTC final order 2022-12-19: default-on voice and text chat treated as unfair to kids and teens. US$275 m penalty and US$245 m in refunds over confusing charges<sup><a href="#saltiniai">34</a></sup>.</p>
-<p class="lt status"><b>Būklė:</b> susitarimas, galutinis įsakymas.</p><p class="en status"><b>Status:</b> settlement, final order.</p>
+<p class="lt">JAV prekybos komisija (FTC) 2022-12-19 teigė, kad pagal nutylėjimą įjungti balso ir teksto pokalbiai buvo nesąžiningi vaikams ir paaugliams. Susitarimas: 275 mln. JAV dolerių bauda dėl vaikų privatumo ir 245 mln. grąžinimams dėl painių pirkimų<sup><a href="#saltiniai">34</a></sup>.</p><p class="en">The FTC alleged on 2022-12-19 that default-on voice and text chat was unfair to kids and teens. Settlement: US$275 m penalty over children's privacy and US$245 m in refunds over confusing charges<sup><a href="#saltiniai">34</a></sup>.</p>
+<p class="lt status"><b>Būklė:</b> susitarimas. Administracinis įsakymas patvirtintas 2023-03-14. FTC teiginiai teisme neįrodinėti.</p><p class="en status"><b>Status:</b> settlement. Administrative order finalised 2023-03-14. The FTC's claims were not proven in court.</p>
 <p class="lt"><b>Nustatymas, kuris sumažina riziką:</b> balso ir teksto pokalbiai išjungti arba tik su draugais, pirkimai tik su tėvų patvirtinimu.</p><p class="en"><b>One setting that reduces the risk:</b> voice and text chat off or friends only; purchases only with parent approval.</p>
 </div>
 <div class="reg">
@@ -357,25 +449,25 @@ figure.photo{margin:18px 0}figure.photo img{width:100%;max-width:520px;height:au
 </div>
 <div class="reg">
 <h3>3. Instagram</h3>
-<p class="lt">Europos Komisija, preliminari išvada 2026-04-29: Meta neįvertino ir nesumažino rizikos, kad „Instagram“ ir „Facebook“ naudojasi jaunesni nei 13 metų vaikai; savo nurodytos gimimo datos patikra neveiksminga<sup><a href="#saltiniai">38</a></sup>.</p><p class="en">European Commission preliminary finding 2026-04-29: Meta failed to assess and reduce the risk of under-13s using Instagram and Facebook; no effective check on self-declared birth dates<sup><a href="#saltiniai">38</a></sup>.</p>
+<p class="lt">Europos Komisija, preliminari išvada 2026-04-29: Komisija preliminariai mano, kad Meta neįvertino ir nesumažino rizikos, kad „Instagram“ ir „Facebook“ naudojasi jaunesni nei 13 metų vaikai; savo nurodytos gimimo datos patikra neveiksminga<sup><a href="#saltiniai">38</a></sup>.</p><p class="en">European Commission preliminary finding 2026-04-29: the Commission preliminarily considers that Meta failed to assess and reduce the risk of under-13s using Instagram and Facebook; no effective check on self-declared birth dates<sup><a href="#saltiniai">38</a></sup>.</p>
 <p class="lt status"><b>Būklė:</b> preliminari, ne galutinė.</p><p class="en status"><b>Status:</b> preliminary, not final.</p>
 <p class="lt"><b>Nustatymas, kuris sumažina riziką:</b> paauglio paskyra („Teen Account“): privati paskyra, ribotos žinutės, miego režimas.</p><p class="en"><b>One setting that reduces the risk:</b> Teen Account: private account, restricted messaging, sleep mode.</p>
 <p class="lt"><b>Mažiausias amžius:</b> 13 metų (Instagram pagalbos puslapis)<sup><a href="#saltiniai">41</a></sup>.</p><p class="en"><b>Minimum age:</b> 13 (Instagram help page)<sup><a href="#saltiniai">41</a></sup>.</p></div>
 <div class="reg">
 <h3>4. Roblox</h3>
 <p class="lt">Teksaso generalinio prokuroro ieškinys 2025-11-06: kaltina, kad „Roblox“ klaidino tėvus dėl saugumo ir vaikai platformoje susidurdavo su suaugusiais, kurie ieško vaikų<sup><a href="#saltiniai">39</a></sup>.</p><p class="en">Texas Attorney General lawsuit 2025-11-06 alleges Roblox misled parents about safety and exposed children to predators<sup><a href="#saltiniai">39</a></sup>.</p>
-<p class="lt status"><b>Būklė:</b> kaltinimas, byla nagrinėjama. „Roblox“ kaltinimus neigia.</p><p class="en status"><b>Status:</b> allegation, case pending. Roblox disputes it.</p>
+<p class="lt status"><b>Būklė:</b> kaltinimas, galutinio sprendimo nėra (tikrinta 2026-12-11). „Roblox“ kaltinimus neigia.</p><p class="en status"><b>Status:</b> allegation, no final decision (checked 2026-12-11). Roblox disputes it.</p>
 <p class="lt"><b>Nustatymas, kuris sumažina riziką:</b> tėvų kontrolėje apribok pokalbius.</p><p class="en"><b>One setting that reduces the risk:</b> restrict chat in parental controls.</p>
 </div>
 <div class="reg">
 <h3>5. Discord</h3>
 <p class="lt">Naujojo Džersio generalinio prokuroro ieškinys 2025-04-17: kaltina, kad pagal nutylėjimą bet kas galėjo siųsti draugystės kvietimus ir žinutes, o tėvai buvo klaidinami dėl saugumo<sup><a href="#saltiniai">40</a></sup>.</p><p class="en">New Jersey Attorney General lawsuit 2025-04-17 alleges default settings let anyone send friend requests and messages, and that parents were misled about safety<sup><a href="#saltiniai">40</a></sup>.</p>
-<p class="lt status"><b>Būklė:</b> kaltinimas, teismas dar nesprendė.</p><p class="en status"><b>Status:</b> allegation, no ruling yet.</p>
+<p class="lt status"><b>Būklė:</b> kaltinimas, galutinio sprendimo nėra (tikrinta 2026-12-11).</p><p class="en status"><b>Status:</b> allegation, no final decision (checked 2026-12-11).</p>
 <p class="lt"><b>Nustatymas, kuris sumažina riziką:</b> privatumo nustatymuose žinutės ir kvietimai tik iš draugų.</p><p class="en"><b>One setting that reduces the risk:</b> in privacy settings, messages and requests from friends only.</p>
 <p class="lt"><b>Mažiausias amžius:</b> 13 metų (Discord taisyklės, cituojamos prokuroro pranešime)<sup><a href="#saltiniai">40</a></sup>.</p><p class="en"><b>Minimum age:</b> 13 (Discord terms, quoted in the AG release)<sup><a href="#saltiniai">40</a></sup>.</p></div>
 
-<p class="lt small">Sąraše nėra programėlių, apie kurias radau tik spaudos straipsnius.</p>
-<p class="en small">Apps I found only press articles about are not on this list.</p>
+<p class="lt small">Iš 8 programėlių, apie kurias radau priežiūros institucijų ar prokurorų dokumentų, palikau 5, apie kurias dokumentai aiškiausi ir kurioms galiu nurodyti vieną konkretų nustatymą. Kitos trys: „Genshin Impact“<sup><a href="#saltiniai">36</a></sup>, „Snapchat“, „Character.AI“. Programėlių, apie kurias radau tik spaudos straipsnius, čia nėra.</p>
+<p class="en small">Of 8 apps for which I found regulator or prosecutor documents, I kept the 5 where the documents are clearest and where I can name one specific setting. The other three: Genshin Impact<sup><a href="#saltiniai">36</a></sup>, Snapchat, Character.AI. Apps I found only press articles about are not here.</p>
 <!-- 6. AMŽIUS -->
 <h2 id="amzius">👧 <span class="lt">Ekranas pagal amžių</span><span class="en">Screens by age</span></h2>
 <p class="lt"><b>Laikrodis yra tik orientyras.</b> Per daug yra tada, kai nukenčia miegas, draugai arba nuotaika. Mokyklos darbai nesiskaito.</p>
@@ -487,7 +579,7 @@ figure.photo{margin:18px 0}figure.photo img{width:100%;max-width:520px;height:au
 
 <!-- Q3 -->
 <div class="qh" id="iveikti"><p class="qn">3 / 3</p><h2><span class="lt">Kaip įveikti?</span><span class="en">How to beat it?</span></h2><p class="lt">Ką gali padaryti pats ir kartu su šeima.</p><p class="en">What you can do yourself and as a family.</p></div>
-<figure class="photo"><img src="kris-vr.jpg" alt="Kristijonas Vasiliauskas tupi prie roboto šuns ir laiko virtualios realybės akinius" width="1280" height="1600" loading="lazy"><figcaption class="cap"><span class="lt">Technologija gali būti įrankis kurti. Šališkumo įspėjimas: tai mano akademijos robotas.</span><span class="en">Technology can be a tool for making things. Bias warning: this is my academy's robot.</span></figcaption></figure>
+<figure class="photo"><img src="kris-vr.jpg" alt="Kristijonas Vasiliauskas tupi prie roboto šuns ir laiko virtualios realybės akinius" width="1280" height="1600" loading="lazy"><figcaption class="cap"><span class="lt">Technologija gali būti kūrybos įrankis. Šališkumo įspėjimas: tai mano akademijos robotas.</span><span class="en">Technology can be a tool for making things. Bias warning: this is my academy's robot.</span></figcaption></figure>
 <!-- 7. SUAUGUSIEMS -->
 <h2 id="suaugusiems">🧑 <span class="lt">10 būdų suaugusiems</span><span class="en">10 ways for adults</span></h2>
 <p class="lt"><b>Pradėk nuo vieno.</b> Pažymėk, ką išbandysi. Žymės lieka tik tavo naršyklėje.</p>
@@ -513,17 +605,8 @@ figure.photo{margin:18px 0}figure.photo img{width:100%;max-width:520px;height:au
 <h2 id="geros">🛠️ <span class="lt">5 geros programėlės: kurti, mokytis, mažiau naršyti</span><span class="en">5 good apps: make, learn, scroll less</span></h2>
 <p class="lt small coi">Esu Robotikos akademijos bendraįkūrėjas, mes mokome programuoti, todėl „Scratch“ rekomendacija turi interesų konfliktą. Savo produktų į sąrašą nedėjau. Už šias nuorodas niekas nemoka.</p>
 <p class="en small coi">I co-founded Robotikos akademija and we teach coding, so the Scratch pick has a conflict of interest. I didn't list my own products. Nobody pays for these links.</p>
-<p class="lt"><b>Atrinkau pagal nepriklausomus vertinimus.</b> Kalba: App Store aprašuose nė viena programėlė neturi lietuviškos sąsajos, todėl rašau „angliškai“. „Scratch“ kalbų nepatikrinau.</p>
-<p class="en"><b>Picked on independent reviews.</b> Language: none of these lists a Lithuanian interface in the App Store, so I say “English”. I didn't check Scratch's languages.</p>
-<div class="app">
-<div class="ic"><span class="tile">Scratch</span></div>
-<div class="ab">
-<h3>Scratch</h3>
-<p class="lt meta2">Nuo 8 metų · kurti žaidimus ir animacijas · interneto svetainė · kalbų nepatikrinau</p><p class="en meta2">Age 8+ · make games and animations · website · languages not checked</p>
-<p class="lt">Common Sense Media: 8+, daug mokymosi, puikus įvadas į programavimo logiką<sup><a href="#saltiniai">42</a></sup>.</p><p class="en">Common Sense Media: 8+, “a lot” of learning, a great introduction to coding logic<sup><a href="#saltiniai">42</a></sup>.</p>
-<p class="lt"><b>Kaina:</b> nemokama.</p><p class="en"><b>Price:</b> free.</p><p class="lt"><b>Ką žinoti:</b> atvira bendruomenė, moderuojama lėtai. Jaunesniam vaikui tinka versija be interneto.</p><p class="en"><b>Heads-up:</b> open community with slow moderation. For younger kids use the offline version.</p>
-<p class="links"><a href="https://scratch.mit.edu" data-ev="app">scratch.mit.edu →</a></p>
-</div></div>
+<p class="lt"><b>Atrinkau pagal nepriklausomus vertinimus, išrikiavau pagal amžių nuo jauniausių.</b> Kalba: App Store aprašuose nė viena programėlė neturi lietuviškos sąsajos, todėl rašau „angliškai“. „Scratch“ kalbų nepatikrinau. Lietuviškų programėlių nevertinau, „Google Play“ nepatikrinau.</p>
+<p class="en"><b>Picked on independent reviews, ordered by age from youngest.</b> Language: none of these lists a Lithuanian interface in the App Store, so I say “English”. I didn't check Scratch's languages. I didn't review Lithuanian-made apps or check Google Play.</p>
 <div class="app">
 <div class="ic"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ae/fa/9d/aefa9dc8-fa7c-f418-9f05-3e7043e64f55/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg" alt="Khan Academy Kids piktograma" width="56" height="56" loading="lazy"></div>
 <div class="ab">
@@ -532,6 +615,15 @@ figure.photo{margin:18px 0}figure.photo img{width:100%;max-width:520px;height:au
 <p class="lt">Common Sense Media: nuo 3 metų, kūrybiškos ankstyvojo mokymosi veiklos, pirkimų programėlėje nėra<sup><a href="#saltiniai">43</a></sup>.</p><p class="en">Common Sense Media: 3+, creative early-learning activities, no in-app purchases<sup><a href="#saltiniai">43</a></sup>.</p>
 <p class="lt"><b>Kaina:</b> nemokama.</p><p class="en"><b>Price:</b> free.</p><p class="lt"><b>Ką žinoti:</b> savo trūkumo neradau. Apdovanojimų už kasdienį naudojimą nepatikrinau.</p><p class="en"><b>Heads-up:</b> I found no catch. I didn't check daily-use rewards.</p>
 <p class="links"><a href="https://www.khanacademy.org/kids" data-ev="app">khanacademy.org/kids →</a> · <a href="https://apps.apple.com/lt/app/khan-academy-kids/id1378467217" data-ev="app">App Store →</a></p>
+</div></div>
+<div class="app">
+<div class="ic"><span class="tile">Scratch</span></div>
+<div class="ab">
+<h3>Scratch</h3>
+<p class="lt meta2">Nuo 8 metų · kurti žaidimus ir animacijas · interneto svetainė · kalbų nepatikrinau</p><p class="en meta2">Age 8+ · make games and animations · website · languages not checked</p>
+<p class="lt">Common Sense Media: 8+, daug mokymosi, puikus įvadas į programavimo logiką<sup><a href="#saltiniai">42</a></sup>.</p><p class="en">Common Sense Media: 8+, “a lot” of learning, a great introduction to coding logic<sup><a href="#saltiniai">42</a></sup>.</p>
+<p class="lt"><b>Kaina:</b> nemokama.</p><p class="en"><b>Price:</b> free.</p><p class="lt"><b>Ką žinoti:</b> atvira bendruomenė, moderuojama lėtai. Jaunesniam vaikui tinka versija be interneto.</p><p class="en"><b>Heads-up:</b> open community with slow moderation. For younger kids use the offline version.</p>
+<p class="links"><a href="https://scratch.mit.edu" data-ev="app">scratch.mit.edu →</a></p>
 </div></div>
 <div class="app">
 <div class="ic"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d0/0c/7f/d00c7f69-8882-8c22-425f-12ec1c50b6b3/Stop_Motion_Studio_AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg" alt="Stop Motion Studio piktograma" width="56" height="56" loading="lazy"></div>
@@ -543,15 +635,6 @@ figure.photo{margin:18px 0}figure.photo img{width:100%;max-width:520px;height:au
 <p class="links"><a href="https://apps.apple.com/lt/app/stop-motion-studio/id441651297" data-ev="app">App Store →</a></p>
 </div></div>
 <div class="app">
-<div class="ic"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/8e/07/0b/8e070b13-c58d-349f-6193-76701b5f2258/one_sec_Default_App_Icon-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/512x512bb.jpg" alt="one sec piktograma" width="56" height="56" loading="lazy"></div>
-<div class="ab">
-<h3>one sec</h3>
-<p class="lt meta2">Suaugusiems ir paaugliams · stabdis prieš atidarant socialinius tinklus · angliškai</p><p class="en meta2">Adults and teens · a pause before social apps open · English</p>
-<p class="lt">PNAS, 2023: 280 naudotojų, 6 savaitės. 36 % bandymų baigėsi uždarius programėlę, bandymų atidaryti sumažėjo 37 %<sup><a href="#saltiniai">22</a></sup>.</p><p class="en">PNAS, 2023: 280 users, 6 weeks. 36 % of attempts ended with the app closed; opening attempts fell 37 %<sup><a href="#saltiniai">22</a></sup>.</p>
-<p class="lt"><b>Ką žinoti:</b> tyrimą kartu rašė programėlės kūrėjai.</p><p class="en"><b>Heads-up:</b> the study was co-authored by the app's developer.</p>
-<p class="links"><a href="https://one-sec.app/" data-ev="app">one-sec.app →</a> · <a href="https://apps.apple.com/lt/app/one-sec-screen-time-focus/id1532875441" data-ev="app">App Store →</a></p>
-</div></div>
-<div class="app">
 <div class="ic"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a9/f3/6b/a9f36bb3-dc18-fbe5-6acd-2130afea7929/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" alt="Duolingo piktograma" width="56" height="56" loading="lazy"></div>
 <div class="ab">
 <h3>Duolingo</h3>
@@ -559,6 +642,15 @@ figure.photo{margin:18px 0}figure.photo img{width:100%;max-width:520px;height:au
 <p class="lt">Common Sense Media: puikus papildymas, bet ne viso kurso pakaitalas<sup><a href="#saltiniai">45</a></sup>.</p><p class="en">Common Sense Media: a good supplement, not a full replacement<sup><a href="#saltiniai">45</a></sup>.</p>
 <p class="lt"><b>Ką žinoti:</b> serijos, kasdieniai priminimai ir lyderių lentelės. Išjunk pranešimus.</p><p class="en"><b>Heads-up:</b> streaks, daily reminders and leaderboards. Switch notifications off.</p>
 <p class="links"><a href="https://www.duolingo.com" data-ev="app">duolingo.com →</a> · <a href="https://apps.apple.com/lt/app/duolingo-language-chess/id570060128" data-ev="app">App Store →</a></p>
+</div></div>
+<div class="app">
+<div class="ic"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/8e/07/0b/8e070b13-c58d-349f-6193-76701b5f2258/one_sec_Default_App_Icon-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/512x512bb.jpg" alt="one sec piktograma" width="56" height="56" loading="lazy"></div>
+<div class="ab">
+<h3>one sec</h3>
+<p class="lt meta2">Suaugusiems ir paaugliams · stabdis prieš atidarant socialinius tinklus · angliškai</p><p class="en meta2">Adults and teens · a pause before social apps open · English</p>
+<p class="lt">PNAS, 2023: 280 naudotojų, 6 savaitės. 36 % bandymų baigėsi uždarius programėlę, bandymų atidaryti sumažėjo 37 %<sup><a href="#saltiniai">22</a></sup>.</p><p class="en">PNAS, 2023: 280 users, 6 weeks. 36 % of attempts ended with the app closed; opening attempts fell 37 %<sup><a href="#saltiniai">22</a></sup>.</p>
+<p class="lt"><b>Ką žinoti:</b> tyrimą kartu rašė programėlės kūrėjai.</p><p class="en"><b>Heads-up:</b> the study was co-authored by the app's developer.</p>
+<p class="links"><a href="https://one-sec.app/" data-ev="app">one-sec.app →</a> · <a href="https://apps.apple.com/lt/app/one-sec-screen-time-focus/id1532875441" data-ev="app">App Store →</a></p>
 </div></div>
 
 <div class="app tipapp"><div class="ic"><span class="tile grey">B&amp;W</span></div><div class="ab">
@@ -703,8 +795,8 @@ figure.photo{margin:18px 0}figure.photo img{width:100%;max-width:520px;height:au
 <li>Boer ir kt., Addiction, 2022, 117(3): socialinių tinklų sutrikimo skalė, PSO HBSC, 44 šalys. Paaugliai atsakė patys. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7614030">pmc.ncbi.nlm.nih.gov</a>.</li>
 <li>Europos Komisija, 2026-02-06: preliminari išvada dėl „TikTok“ dizaino pagal Skaitmeninių paslaugų aktą. Negalutinė, bendrovė ją atmeta. <a href="https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-tiktoks-addictive-design-breach-digital-services-act">digital-strategy.ec.europa.eu</a>.</li>
 <li>5Rights Foundation, „Disrupted Childhood“, 2023. Nevyriausybinės organizacijos ataskaita. <a href="https://5rightsfoundation.com/uploads/Disrupted-Childhood-2023-v2.pdf">5rightsfoundation.com</a>.</li>
-<li>JAV prekybos komisija (FTC), 2022-12-19: Epic Games („Fortnite“) susitarimas ir galutiniai įsakymai. <a href="https://www.ftc.gov/news-events/news/press-releases/2022/12/fortnite-video-game-maker-epic-games-pay-more-half-billion-dollars-over-ftc-allegations">ftc.gov</a>.</li>
-<li>Hing ir kt., Journal of Behavioral Addictions, 2022: 12–17 m. paaugliai, dvi imtys (843 ir 826). Ryšys, ne priežastis. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9295209">pmc.ncbi.nlm.nih.gov</a>.</li>
+<li>JAV prekybos komisija (FTC), 2022-12-19: Epic Games („Fortnite“) susitarimai (pasiūlyti 2022-12-19, patvirtinti 2023). Tai FTC teiginiai, teismas jų nenagrinėjo. <a href="https://www.ftc.gov/news-events/news/press-releases/2022/12/fortnite-video-game-maker-epic-games-pay-more-half-billion-dollars-over-ftc-allegations">ftc.gov</a>.</li>
+<li>Hing ir kt., Journal of Behavioral Addictions, 2022: 12–17 m. paaugliai, Naujasis Pietų Velsas, dvi imtys (843 ir 826); analizuoti tik per metus lošę (989 iš 1 669). Ryšys, ne priežastis. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9295209">pmc.ncbi.nlm.nih.gov</a>.</li>
 <li>FTC, 2025-01: susitarimas su „Genshin Impact“ kūrėja HoYoverse dėl atsitiktinių prizų; kaltės nepripažino. <a href="https://www.ftc.gov/business-guidance/blog/2025/01/level-tips-businesses-ftcs-settlement-genshin-impact-developer-hoyoverse">ftc.gov</a>.</li>
 <li>Norvegijos vartotojų taryba, „Insert Coin“, 2022-05-31, kartu su 20 organizacijų iš 18 šalių. <a href="https://www.forbrukerradet.no/siste-nytt/loot-boxes-how-the-gaming-industry-manipulates-and-exploits-consumers/">forbrukerradet.no</a>.</li>
 <li>Europos Komisija, 2026-04-29: preliminari išvada dėl Meta ir jaunesnių nei 13 m. vaikų. Negalutinė. <a href="https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-meta-breach-digital-services-act-failing-prevent-minors-under-13">digital-strategy.ec.europa.eu</a>.</li>
@@ -715,6 +807,14 @@ figure.photo{margin:18px 0}figure.photo img{width:100%;max-width:520px;height:au
 <li>Common Sense Media, „Khan Academy Kids“ apžvalga. <a href="https://www.commonsensemedia.org/app-reviews/khan-academy-kids">commonsensemedia.org</a>.</li>
 <li>Common Sense Media, „Stop Motion Studio“ apžvalga. <a href="https://www.commonsensemedia.org/app-reviews/stop-motion-studio">commonsensemedia.org</a>.</li>
 <li>Common Sense Media, „Duolingo“ apžvalga. <a href="https://www.commonsensemedia.org/app-reviews/duolingo">commonsensemedia.org</a>.</li>
+<li>Allcott, Gentzkow ir Song, American Economic Review, 2022: apie 2 000 suaugusiųjų JAV. <a href="https://www.nber.org/papers/w28936">nber.org</a>.</li>
+<li>HBSC Lietuva, 2022 m. duomenys (LSMU leidinys, 2025): apie 6 600 mokinių. <a href="https://hbsc.lt/wp-content/uploads/2025/05/HBSC-Leidinys.pdf">hbsc.lt</a>.</li>
+<li>Pieh ir kt., BMC Medicine, 2025: 111 studentų, 3 savaitės su 2 val. limitu, stebėta 6 savaites. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11846175/">pmc.ncbi.nlm.nih.gov</a>.</li>
+<li>Higienos institutas, mokinių gyvensena, 2024 m. duomenys. <a href="https://www.hi.lt/uploads/Institutas/Visuomenes_sveikatos_inovaciju_centras/HI_gyvensenos_leidinys_2025_mokiniai.pdf">hi.lt</a>.</li>
+<li>Nguyen ir kt., Psychological Bulletin, 2025: 71 tyrimas, 98 299 žmonės. Koreliacija. <a href="https://ifp.nyu.edu/2025/journal-article-abstracts/bul0000498/">ifp.nyu.edu</a>.</li>
+<li>Schmidt-Persson ir kt., JAMA Network Open, 2024: 89 Danijos šeimos, 2 savaitės. <a href="https://pubmed.ncbi.nlm.nih.gov/38995646/">pubmed.ncbi.nlm.nih.gov</a>.</li>
+<li>Jones ir kt., IJBNPA, 2021: 204 ekranų mažinimo tyrimų apžvalga. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8447784/">pmc.ncbi.nlm.nih.gov</a>.</li>
+<li>Pew Research Center, 2024-03-11: paaugliai ir tėvai apie ekranų laiką, JAV. <a href="https://www.pewresearch.org/internet/2024/03/11/how-teens-and-parents-approach-screen-time/">pewresearch.org</a>.</li>
 </ol>
 <p class="small"><span class="lt">Privatumas: anoniminė statistika be slapukų. Microsoft Clarity įsijungia tik paspaudus „Leisti“.</span><span class="en">Privacy: anonymous, cookie-free stats. Microsoft Clarity only runs after you tap “Allow”.</span> <a href="https://krisvas.lt/privatumas"><span class="lt">Privatumo politika</span><span class="en">Privacy policy</span></a> · <button class="linkbtn" id="consent"><span class="lt">Keisti sutikimą</span><span class="en">Change consent</span></button></p>
 </main>
@@ -771,13 +871,13 @@ figure.photo{margin:18px 0}figure.photo img{width:100%;max-width:520px;height:au
   var ABOUT = 'vaikas', ans = [null, null, null, null, null], zsent = {};
   var T = {
     lt: { none: 'Paspausk „taip“ arba „ne“ prie ženklų.', of: ' iš 5 „taip“',
-      a: 'Įprasti pakilimai ir nuosmukiai. Taip būna daugeliui šeimų.',
+      a: 'Įprasti pakilimai ir nuosmukiai. Taip būna daugeliui šeimų. Jei vis tiek neramu, pagalbos linijos žemiau.',
       b: 'Verta ramiai pasikalbėti šeimoje ir sutarti vieną taisyklę.',
       c: 'Jei taip tęsiasi ilgai ir realiai kenčia miegas, mokykla ar draugai, pradėk nuo šeimos gydytojo. Pagalbos linijos žemiau.',
       cm: 'Jei taip tęsiasi ilgai ir realiai kenčia miegas, darbas ar artimi žmonės, pradėk nuo šeimos gydytojo. Pagalbos linijos žemiau.',
       partial: ' (atsakyta {n} iš 5)' },
     en: { none: 'Tap “yes” or “no” on the signs.', of: ' of 5 “yes”',
-      a: 'Normal ups and downs. Most families have them.',
+      a: 'Normal ups and downs. Most families have them. If you still feel uneasy, help lines are below.',
       b: 'Worth a calm family talk and one agreed rule.',
       c: 'If this has lasted a long time and sleep, school or friends really suffer, start with your family doctor. Help lines below.',
       cm: 'If this has lasted a long time and sleep, work or the people close to you really suffer, start with your family doctor. Help lines below.',
@@ -793,6 +893,7 @@ figure.photo{margin:18px 0}figure.photo img{width:100%;max-width:520px;height:au
     zres.textContent = yes + t.of + (done < 5 ? t.partial.replace('{n}', done) : '');
     ztext.innerHTML = '';
     var serious = yes >= 3 || (ans[0] === 1 && ans[2] === 1) || (ans[4] === 1 && yes >= 2);
+    if (done < 5 && !serious) { ztext.textContent = LANG === 'en' ? 'Answer all 5 to see the result.' : 'Atsakyk į visus 5, kad pamatytum rezultatą.'; return; }
     var msg = serious ? (ABOUT === 'as' ? t.cm : t.c) : (yes <= 1 && ans[4] !== 1) ? t.a : t.b;
     ztext.textContent = msg;
     if (serious) { var a = document.createElement('a'); a.href = '#pagalba'; a.textContent = LANG === 'en' ? ' → Help' : ' → Pagalba'; ztext.appendChild(a); }
@@ -833,6 +934,10 @@ figure.photo{margin:18px 0}figure.photo img{width:100%;max-width:520px;height:au
   });
 
 
+
+  /* audio */
+  var aud = $('#aud'), audSent = false;
+  if (aud) aud.addEventListener('play', function () { if (!audSent) { audSent = true; ev('pulse09_audio_play', { lang: LANG }); } });
   /* red flags */
   var FK = 'pulse09-flags', fs = {};
   try { fs = JSON.parse(store(FK) || '{}') || {}; } catch (e) { fs = {}; }
