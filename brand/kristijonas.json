@@ -1,0 +1,1391 @@
+{
+ "as_of": "2026-12-13",
+ "generated_at": "2026-12-13 00:36",
+ "person": "Kristijonas Vasiliauskas",
+ "source_note": "Tik tikri, datuoti skaičiai. Mėnuo be matavimo = null. followers_by_month = paskutinis to mėnesio matavimas (data laukelyje d). rounded = platforma pati rodė suapvalintą skaičių. TikTok ir YouTube atnaujinami automatiškai kas pirmadienį 05:30 iš viešų profilių.",
+ "raw_url": "https://raw.githubusercontent.com/KrisVas333/neuron-ar/main/brand/kristijonas.json",
+ "platforms": [
+  {
+   "name": "Instagram",
+   "url": "https://www.instagram.com/kristijonas.vas/",
+   "followers": 12527,
+   "followers_as_of": "2026-11-14",
+   "followers_source": "IG professional dashboard (Chrome)",
+   "followers_by_month": [
+    {
+     "m": "2025-12",
+     "n": null
+    },
+    {
+     "m": "2026-01",
+     "n": null
+    },
+    {
+     "m": "2026-02",
+     "n": null
+    },
+    {
+     "m": "2026-03",
+     "n": null
+    },
+    {
+     "m": "2026-04",
+     "n": null
+    },
+    {
+     "m": "2026-05",
+     "n": null
+    },
+    {
+     "m": "2026-06",
+     "n": null
+    },
+    {
+     "m": "2026-07",
+     "n": 3398,
+     "d": "2026-07-31"
+    },
+    {
+     "m": "2026-08",
+     "n": 4060,
+     "d": "2026-08-17"
+    },
+    {
+     "m": "2026-09",
+     "n": 7351,
+     "d": "2026-09-26"
+    },
+    {
+     "m": "2026-10",
+     "n": 10883,
+     "d": "2026-10-31"
+    },
+    {
+     "m": "2026-11",
+     "n": 12527,
+     "d": "2026-11-14"
+    },
+    {
+     "m": "2026-12",
+     "n": null
+    }
+   ],
+   "reach_metric": null,
+   "reach_by_month": [
+    {
+     "m": "2025-12",
+     "n": null
+    },
+    {
+     "m": "2026-01",
+     "n": null
+    },
+    {
+     "m": "2026-02",
+     "n": null
+    },
+    {
+     "m": "2026-03",
+     "n": null
+    },
+    {
+     "m": "2026-04",
+     "n": null
+    },
+    {
+     "m": "2026-05",
+     "n": null
+    },
+    {
+     "m": "2026-06",
+     "n": null
+    },
+    {
+     "m": "2026-07",
+     "n": null
+    },
+    {
+     "m": "2026-08",
+     "n": null
+    },
+    {
+     "m": "2026-09",
+     "n": null
+    },
+    {
+     "m": "2026-10",
+     "n": null
+    },
+    {
+     "m": "2026-11",
+     "n": null
+    },
+    {
+     "m": "2026-12",
+     "n": null
+    }
+   ],
+   "posts_by_month": [
+    {
+     "m": "2025-12",
+     "n": null
+    },
+    {
+     "m": "2026-01",
+     "n": null
+    },
+    {
+     "m": "2026-02",
+     "n": null
+    },
+    {
+     "m": "2026-03",
+     "n": null
+    },
+    {
+     "m": "2026-04",
+     "n": null
+    },
+    {
+     "m": "2026-05",
+     "n": null
+    },
+    {
+     "m": "2026-06",
+     "n": null
+    },
+    {
+     "m": "2026-07",
+     "n": null
+    },
+    {
+     "m": "2026-08",
+     "n": null
+    },
+    {
+     "m": "2026-09",
+     "n": null
+    },
+    {
+     "m": "2026-10",
+     "n": null
+    },
+    {
+     "m": "2026-11",
+     "n": null
+    },
+    {
+     "m": "2026-12",
+     "n": null
+    }
+   ],
+   "top_posts": [
+    {
+     "url": "https://www.instagram.com/kristijonas.vas/reel/Deo3OhtgSbj/",
+     "date": "2026-10-18",
+     "title": "Restorane vaikas su ausinėmis ir iPadu",
+     "reach": 221000,
+     "rounded": true,
+     "reactions": 5200,
+     "comments": 118,
+     "saves": 2300,
+     "metric": "views",
+     "read": "2026-11-14",
+     "note": "dalinimųsi skaičiai šaltiniuose nesutampa, todėl nerodomi"
+    },
+    {
+     "url": null,
+     "date": "2026-11-13",
+     "title": null,
+     "reach": 117000,
+     "rounded": true,
+     "metric": "views",
+     "read": "2026-11-14",
+     "note": "IG Insights 28 d. top įrašas, neidentifikuotas"
+    },
+    {
+     "url": null,
+     "date": "2026-08-16",
+     "title": "Amerikoje juokaujama, kad didžiausia prabangos prekė…",
+     "reach": 74294,
+     "reactions": 496,
+     "comments": 17,
+     "shares": 428,
+     "saves": 102,
+     "metric": "views",
+     "read": "2026-10-17"
+    },
+    {
+     "url": null,
+     "date": "2026-08-06",
+     "title": "Vaikams telefoną duodame, kad žinotume, kur jie yra…",
+     "reach": 43135,
+     "reactions": 281,
+     "comments": 211,
+     "shares": 52,
+     "saves": 89,
+     "metric": "views",
+     "read": "2026-10-17"
+    },
+    {
+     "url": null,
+     "date": "2026-09-02",
+     "title": "Kai turėjau problemų su viršsvoriu, geriausias draugas…",
+     "reach": 40031,
+     "reactions": 718,
+     "comments": 11,
+     "shares": 274,
+     "saves": 182,
+     "metric": "views",
+     "read": "2026-10-17"
+    }
+   ],
+   "reach_windows": [
+    {
+     "read": "2026-09-05",
+     "days": 30,
+     "views": 481365,
+     "reach": 112605,
+     "src": "IG Insights (Chrome)"
+    },
+    {
+     "read": "2026-11-14",
+     "days": 28,
+     "views": 771355,
+     "reach": 203998,
+     "src": "IG professional dashboard (Chrome)"
+    }
+   ],
+   "missing": [
+    "sekėjų skaičiaus nėra mėnesiams: 2025-12, 2026-01, 2026-02, 2026-03, 2026-04, 2026-05, 2026-06, 2026-12 (tuo metu niekas nematavo)",
+    "mėnesinio pasiekiamumo ir įrašų skaičiaus nėra: platforma jų viešai nerodo, reikia nuskaityti savininko analitiką (eksportas arba Chrome)",
+    "dalis top įrašų be nuorodos (skaičiai iš analitikos ekrano, nuoroda neužrašyta)",
+    "dabartinis sekėjų skaičius senas (2026-11-14)"
+   ]
+  },
+  {
+   "name": "TikTok",
+   "url": "https://www.tiktok.com/@krisvas369",
+   "followers": 3035,
+   "followers_as_of": "2026-12-13",
+   "followers_source": "public profile",
+   "followers_by_month": [
+    {
+     "m": "2025-12",
+     "n": null
+    },
+    {
+     "m": "2026-01",
+     "n": null
+    },
+    {
+     "m": "2026-02",
+     "n": null
+    },
+    {
+     "m": "2026-03",
+     "n": null
+    },
+    {
+     "m": "2026-04",
+     "n": null
+    },
+    {
+     "m": "2026-05",
+     "n": null
+    },
+    {
+     "m": "2026-06",
+     "n": null
+    },
+    {
+     "m": "2026-07",
+     "n": null
+    },
+    {
+     "m": "2026-08",
+     "n": 253,
+     "d": "2026-08-17"
+    },
+    {
+     "m": "2026-09",
+     "n": 1246,
+     "d": "2026-09-28"
+    },
+    {
+     "m": "2026-10",
+     "n": 1884,
+     "d": "2026-10-30"
+    },
+    {
+     "m": "2026-11",
+     "n": 2600,
+     "d": "2026-11-28",
+     "rounded": true
+    },
+    {
+     "m": "2026-12",
+     "n": 3035,
+     "d": "2026-12-13",
+     "partial": true
+    }
+   ],
+   "reach_metric": "peržiūros: to mėnesio įrašų viešų peržiūrų suma šiai dienai",
+   "reach_by_month": [
+    {
+     "m": "2025-12",
+     "n": 0
+    },
+    {
+     "m": "2026-01",
+     "n": 0
+    },
+    {
+     "m": "2026-02",
+     "n": 0
+    },
+    {
+     "m": "2026-03",
+     "n": 0
+    },
+    {
+     "m": "2026-04",
+     "n": 0
+    },
+    {
+     "m": "2026-05",
+     "n": 0
+    },
+    {
+     "m": "2026-06",
+     "n": 0
+    },
+    {
+     "m": "2026-07",
+     "n": 0
+    },
+    {
+     "m": "2026-08",
+     "n": 367534
+    },
+    {
+     "m": "2026-09",
+     "n": 119164
+    },
+    {
+     "m": "2026-10",
+     "n": 213165
+    },
+    {
+     "m": "2026-11",
+     "n": 263952
+    },
+    {
+     "m": "2026-12",
+     "n": 52816,
+     "partial": true
+    }
+   ],
+   "posts_by_month": [
+    {
+     "m": "2025-12",
+     "n": 0
+    },
+    {
+     "m": "2026-01",
+     "n": 0
+    },
+    {
+     "m": "2026-02",
+     "n": 0
+    },
+    {
+     "m": "2026-03",
+     "n": 0
+    },
+    {
+     "m": "2026-04",
+     "n": 0
+    },
+    {
+     "m": "2026-05",
+     "n": 0
+    },
+    {
+     "m": "2026-06",
+     "n": 0
+    },
+    {
+     "m": "2026-07",
+     "n": 0
+    },
+    {
+     "m": "2026-08",
+     "n": 50
+    },
+    {
+     "m": "2026-09",
+     "n": 43
+    },
+    {
+     "m": "2026-10",
+     "n": 34
+    },
+    {
+     "m": "2026-11",
+     "n": 35
+    },
+    {
+     "m": "2026-12",
+     "n": 11,
+     "partial": true
+    }
+   ],
+   "top_posts": [
+    {
+     "url": "https://www.tiktok.com/@krisvas369/video/7698398814243245345",
+     "date": "2026-10-19",
+     "title": "Restorane vaikas su ausinėmis ir iPadu? Mano vienas prašymas tėvams 🙏...",
+     "reach": 62500,
+     "reactions": 1053,
+     "comments": 25,
+     "shares": 366,
+     "saves": 126,
+     "metric": "views"
+    },
+    {
+     "url": "https://www.tiktok.com/@krisvas369/video/7674975159417179424",
+     "date": "2026-08-17",
+     "title": "Amerikoje juokaujama, kad didžiausia prabangos prekė šiandien yra san...",
+     "reach": 53600,
+     "reactions": 737,
+     "comments": 27,
+     "shares": 189,
+     "saves": 110,
+     "metric": "views"
+    },
+    {
+     "url": "https://www.tiktok.com/@krisvas369/video/7679783877665230113",
+     "date": "2026-08-30",
+     "title": "Vaikus mokom matematikos, kalbų, sporto. Poilsio - ne. Todėl svarstom...",
+     "reach": 47800,
+     "reactions": 800,
+     "comments": 11,
+     "shares": 79,
+     "saves": 95,
+     "metric": "views"
+    },
+    {
+     "url": "https://www.tiktok.com/@krisvas369/video/7714070453811252513",
+     "date": "2026-11-30",
+     "title": "Pasiekiau, ko norėjau. Ir neturėjau su kuo pasidžiaugti. Kam pinigai,...",
+     "reach": 43600,
+     "reactions": 1795,
+     "comments": 19,
+     "shares": 363,
+     "saves": 295,
+     "metric": "views"
+    },
+    {
+     "url": "https://www.tiktok.com/@krisvas369/video/7677640194555677985",
+     "date": "2026-08-24",
+     "title": "Mūsų vaikai mokykloje sėdi 8 valandas. Be reikalo. Amerikoje yra priv...",
+     "reach": 42100,
+     "reactions": 1117,
+     "comments": 23,
+     "shares": 376,
+     "saves": 305,
+     "metric": "views"
+    }
+   ],
+   "reach_windows": [
+    {
+     "read": "2026-11-14",
+     "days": 28,
+     "views": 212200,
+     "rounded": true,
+     "src": "TikTok Studio (Chrome)"
+    },
+    {
+     "read": "2026-11-28",
+     "days": 28,
+     "views": 238900,
+     "rounded": true,
+     "src": "TikTok Studio (Chrome)"
+    }
+   ],
+   "missing": [
+    "sekėjų skaičiaus nėra mėnesiams: 2025-12, 2026-01, 2026-02, 2026-03, 2026-04, 2026-05, 2026-06, 2026-07 (tuo metu niekas nematavo)"
+   ]
+  },
+  {
+   "name": "YouTube",
+   "url": "https://www.youtube.com/@KristijonasVasiliauskas",
+   "followers": 105,
+   "followers_as_of": "2026-12-13",
+   "followers_source": "public channel (yt-dlp)",
+   "followers_by_month": [
+    {
+     "m": "2025-12",
+     "n": null
+    },
+    {
+     "m": "2026-01",
+     "n": null
+    },
+    {
+     "m": "2026-02",
+     "n": null
+    },
+    {
+     "m": "2026-03",
+     "n": null
+    },
+    {
+     "m": "2026-04",
+     "n": null
+    },
+    {
+     "m": "2026-05",
+     "n": null
+    },
+    {
+     "m": "2026-06",
+     "n": null
+    },
+    {
+     "m": "2026-07",
+     "n": null
+    },
+    {
+     "m": "2026-08",
+     "n": null
+    },
+    {
+     "m": "2026-09",
+     "n": 26,
+     "d": "2026-09-28"
+    },
+    {
+     "m": "2026-10",
+     "n": 52,
+     "d": "2026-10-31"
+    },
+    {
+     "m": "2026-11",
+     "n": 88,
+     "d": "2026-11-23"
+    },
+    {
+     "m": "2026-12",
+     "n": 105,
+     "d": "2026-12-13",
+     "partial": true
+    }
+   ],
+   "reach_metric": "peržiūros: to mėnesio įrašų viešų peržiūrų suma šiai dienai",
+   "reach_by_month": [
+    {
+     "m": "2025-12",
+     "n": 0
+    },
+    {
+     "m": "2026-01",
+     "n": 0
+    },
+    {
+     "m": "2026-02",
+     "n": 0
+    },
+    {
+     "m": "2026-03",
+     "n": 0
+    },
+    {
+     "m": "2026-04",
+     "n": 0
+    },
+    {
+     "m": "2026-05",
+     "n": 0
+    },
+    {
+     "m": "2026-06",
+     "n": 0
+    },
+    {
+     "m": "2026-07",
+     "n": 211
+    },
+    {
+     "m": "2026-08",
+     "n": 6790
+    },
+    {
+     "m": "2026-09",
+     "n": 5305
+    },
+    {
+     "m": "2026-10",
+     "n": 2923
+    },
+    {
+     "m": "2026-11",
+     "n": 8418
+    },
+    {
+     "m": "2026-12",
+     "n": 1296,
+     "partial": true
+    }
+   ],
+   "posts_by_month": [
+    {
+     "m": "2025-12",
+     "n": 0
+    },
+    {
+     "m": "2026-01",
+     "n": 0
+    },
+    {
+     "m": "2026-02",
+     "n": 0
+    },
+    {
+     "m": "2026-03",
+     "n": 0
+    },
+    {
+     "m": "2026-04",
+     "n": 0
+    },
+    {
+     "m": "2026-05",
+     "n": 0
+    },
+    {
+     "m": "2026-06",
+     "n": 0
+    },
+    {
+     "m": "2026-07",
+     "n": 4
+    },
+    {
+     "m": "2026-08",
+     "n": 50
+    },
+    {
+     "m": "2026-09",
+     "n": 44
+    },
+    {
+     "m": "2026-10",
+     "n": 33
+    },
+    {
+     "m": "2026-11",
+     "n": 33
+    },
+    {
+     "m": "2026-12",
+     "n": 11,
+     "partial": true
+    }
+   ],
+   "top_posts": [
+    {
+     "url": "https://www.youtube.com/watch?v=BrjhMQyhlpk",
+     "date": "2026-11-13",
+     "title": "KAIP SUGADINTI VAIKĄ",
+     "reach": 2817,
+     "reactions": 15,
+     "comments": null,
+     "metric": "views"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=2SCjXrCYqwU",
+     "date": "2026-08-03",
+     "title": "Ką TOP 1% vaikų daro po pamokų",
+     "reach": 1650,
+     "reactions": 8,
+     "comments": null,
+     "metric": "views"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=MpnGtQtPlTk",
+     "date": "2026-08-10",
+     "title": "Ar jau bandei tokius akinius?",
+     "reach": 1534,
+     "reactions": 10,
+     "comments": null,
+     "metric": "views"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=-Rynl7ixF2E",
+     "date": "2026-11-18",
+     "title": "Prie stalo niekas neraugėja",
+     "reach": 1268,
+     "reactions": 11,
+     "comments": null,
+     "metric": "views"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=zXVh3IoQr4A",
+     "date": "2026-09-25",
+     "title": "Iš vaiko be ritmo į trenerį per 9 metus 🔥",
+     "reach": 514,
+     "reactions": 8,
+     "comments": null,
+     "metric": "views"
+    }
+   ],
+   "reach_windows": [
+    {
+     "read": "2026-11-14",
+     "days": 28,
+     "views": 4700,
+     "rounded": true,
+     "src": "YouTube Studio (Chrome)"
+    }
+   ],
+   "missing": [
+    "sekėjų skaičiaus nėra mėnesiams: 2025-12, 2026-01, 2026-02, 2026-03, 2026-04, 2026-05, 2026-06, 2026-07, 2026-08 (tuo metu niekas nematavo)"
+   ]
+  },
+  {
+   "name": "LinkedIn",
+   "url": "https://www.linkedin.com/in/kristijonasvasiliauskas/",
+   "followers": 2567,
+   "followers_as_of": "2026-11-14",
+   "followers_source": "LinkedIn analytics (Chrome)",
+   "followers_by_month": [
+    {
+     "m": "2025-12",
+     "n": null
+    },
+    {
+     "m": "2026-01",
+     "n": null
+    },
+    {
+     "m": "2026-02",
+     "n": null
+    },
+    {
+     "m": "2026-03",
+     "n": null
+    },
+    {
+     "m": "2026-04",
+     "n": null
+    },
+    {
+     "m": "2026-05",
+     "n": null
+    },
+    {
+     "m": "2026-06",
+     "n": null
+    },
+    {
+     "m": "2026-07",
+     "n": null
+    },
+    {
+     "m": "2026-08",
+     "n": 2205,
+     "d": "2026-08-17"
+    },
+    {
+     "m": "2026-09",
+     "n": 2370,
+     "d": "2026-09-26"
+    },
+    {
+     "m": "2026-10",
+     "n": 2512,
+     "d": "2026-10-31"
+    },
+    {
+     "m": "2026-11",
+     "n": 2567,
+     "d": "2026-11-14"
+    },
+    {
+     "m": "2026-12",
+     "n": null
+    }
+   ],
+   "reach_metric": null,
+   "reach_by_month": [
+    {
+     "m": "2025-12",
+     "n": null
+    },
+    {
+     "m": "2026-01",
+     "n": null
+    },
+    {
+     "m": "2026-02",
+     "n": null
+    },
+    {
+     "m": "2026-03",
+     "n": null
+    },
+    {
+     "m": "2026-04",
+     "n": null
+    },
+    {
+     "m": "2026-05",
+     "n": null
+    },
+    {
+     "m": "2026-06",
+     "n": null
+    },
+    {
+     "m": "2026-07",
+     "n": null
+    },
+    {
+     "m": "2026-08",
+     "n": null
+    },
+    {
+     "m": "2026-09",
+     "n": null
+    },
+    {
+     "m": "2026-10",
+     "n": null
+    },
+    {
+     "m": "2026-11",
+     "n": null
+    },
+    {
+     "m": "2026-12",
+     "n": null
+    }
+   ],
+   "posts_by_month": [
+    {
+     "m": "2025-12",
+     "n": null
+    },
+    {
+     "m": "2026-01",
+     "n": null
+    },
+    {
+     "m": "2026-02",
+     "n": null
+    },
+    {
+     "m": "2026-03",
+     "n": null
+    },
+    {
+     "m": "2026-04",
+     "n": null
+    },
+    {
+     "m": "2026-05",
+     "n": null
+    },
+    {
+     "m": "2026-06",
+     "n": null
+    },
+    {
+     "m": "2026-07",
+     "n": null
+    },
+    {
+     "m": "2026-08",
+     "n": null
+    },
+    {
+     "m": "2026-09",
+     "n": null
+    },
+    {
+     "m": "2026-10",
+     "n": null
+    },
+    {
+     "m": "2026-11",
+     "n": null
+    },
+    {
+     "m": "2026-12",
+     "n": null
+    }
+   ],
+   "top_posts": [
+    {
+     "url": null,
+     "date": "2026-08-08",
+     "title": "Turiu disleksiją ir ADHD… (arba ne)",
+     "reach": 36910,
+     "metric": "impressions",
+     "read": "2026-10-31"
+    },
+    {
+     "url": null,
+     "date": null,
+     "title": "Skaitmeninis vairuotojo pažymėjimas (įrašas apie vaikų ekranus)",
+     "reach": 23412,
+     "metric": "impressions",
+     "read": "2026-10-31",
+     "note": "data neužfiksuota"
+    },
+    {
+     "url": null,
+     "date": "2026-08-22",
+     "title": "Trečdalis Lietuvos vaikų nelanko…",
+     "reach": 7969,
+     "metric": "impressions",
+     "read": "2026-09"
+    },
+    {
+     "url": null,
+     "date": null,
+     "title": "Restorano taisyklių lapas (restorano/iPad tema)",
+     "reach": 7866,
+     "engagements": 50,
+     "metric": "impressions",
+     "read": "2026-11-14",
+     "note": "28 d. lango 2026-10-17…11-13 top įrašas, tiksli data neužfiksuota"
+    },
+    {
+     "url": null,
+     "date": "2026-08-06",
+     "title": "Disleksiją ir disgrafiją žinojau nuo vaikystės",
+     "reach": 7698,
+     "comments": 8,
+     "metric": "impressions",
+     "read": "2026-09"
+    }
+   ],
+   "reach_windows": [
+    {
+     "read": "2026-09-05",
+     "days": 32,
+     "impressions": 117609,
+     "src": "LinkedIn analytics (Chrome)"
+    },
+    {
+     "read": "2026-11-14",
+     "days": 28,
+     "impressions": 38964,
+     "reach": 14021,
+     "src": "LinkedIn analytics (Chrome)"
+    }
+   ],
+   "missing": [
+    "sekėjų skaičiaus nėra mėnesiams: 2025-12, 2026-01, 2026-02, 2026-03, 2026-04, 2026-05, 2026-06, 2026-07, 2026-12 (tuo metu niekas nematavo)",
+    "mėnesinio pasiekiamumo ir įrašų skaičiaus nėra: platforma jų viešai nerodo, reikia nuskaityti savininko analitiką (eksportas arba Chrome)",
+    "dalis top įrašų be nuorodos (skaičiai iš analitikos ekrano, nuoroda neužrašyta)",
+    "dabartinis sekėjų skaičius senas (2026-11-14)"
+   ]
+  },
+  {
+   "name": "Facebook",
+   "url": "https://www.facebook.com/people/Kristijonas-Vasiliauskas/61565637250303/",
+   "followers": 8100,
+   "followers_as_of": "2026-11-14",
+   "followers_source": "FB profile (Chrome)",
+   "followers_rounded": true,
+   "followers_by_month": [
+    {
+     "m": "2025-12",
+     "n": null
+    },
+    {
+     "m": "2026-01",
+     "n": null
+    },
+    {
+     "m": "2026-02",
+     "n": null
+    },
+    {
+     "m": "2026-03",
+     "n": null
+    },
+    {
+     "m": "2026-04",
+     "n": null
+    },
+    {
+     "m": "2026-05",
+     "n": null
+    },
+    {
+     "m": "2026-06",
+     "n": null
+    },
+    {
+     "m": "2026-07",
+     "n": null
+    },
+    {
+     "m": "2026-08",
+     "n": null
+    },
+    {
+     "m": "2026-09",
+     "n": 1200,
+     "d": "2026-09-26",
+     "rounded": true
+    },
+    {
+     "m": "2026-10",
+     "n": 6200,
+     "d": "2026-10-31",
+     "rounded": true
+    },
+    {
+     "m": "2026-11",
+     "n": 8100,
+     "d": "2026-11-14",
+     "rounded": true
+    },
+    {
+     "m": "2026-12",
+     "n": null
+    }
+   ],
+   "reach_metric": null,
+   "reach_by_month": [
+    {
+     "m": "2025-12",
+     "n": null
+    },
+    {
+     "m": "2026-01",
+     "n": null
+    },
+    {
+     "m": "2026-02",
+     "n": null
+    },
+    {
+     "m": "2026-03",
+     "n": null
+    },
+    {
+     "m": "2026-04",
+     "n": null
+    },
+    {
+     "m": "2026-05",
+     "n": null
+    },
+    {
+     "m": "2026-06",
+     "n": null
+    },
+    {
+     "m": "2026-07",
+     "n": null
+    },
+    {
+     "m": "2026-08",
+     "n": null
+    },
+    {
+     "m": "2026-09",
+     "n": null
+    },
+    {
+     "m": "2026-10",
+     "n": null
+    },
+    {
+     "m": "2026-11",
+     "n": null
+    },
+    {
+     "m": "2026-12",
+     "n": null
+    }
+   ],
+   "posts_by_month": [
+    {
+     "m": "2025-12",
+     "n": null
+    },
+    {
+     "m": "2026-01",
+     "n": null
+    },
+    {
+     "m": "2026-02",
+     "n": null
+    },
+    {
+     "m": "2026-03",
+     "n": null
+    },
+    {
+     "m": "2026-04",
+     "n": null
+    },
+    {
+     "m": "2026-05",
+     "n": null
+    },
+    {
+     "m": "2026-06",
+     "n": null
+    },
+    {
+     "m": "2026-07",
+     "n": null
+    },
+    {
+     "m": "2026-08",
+     "n": null
+    },
+    {
+     "m": "2026-09",
+     "n": null
+    },
+    {
+     "m": "2026-10",
+     "n": null
+    },
+    {
+     "m": "2026-11",
+     "n": null
+    },
+    {
+     "m": "2026-12",
+     "n": null
+    }
+   ],
+   "top_posts": [
+    {
+     "url": null,
+     "date": "2026-10-18",
+     "title": "Restorane vaikas su ausinėmis ir iPadu (reel)",
+     "reach": 304000,
+     "rounded": true,
+     "reactions": null,
+     "engagements": 6483,
+     "metric": "views",
+     "read": "2026-11-14"
+    },
+    {
+     "url": null,
+     "date": "2026-10-28",
+     "title": null,
+     "reach": 227000,
+     "rounded": true,
+     "metric": "views",
+     "read": "2026-11-14",
+     "note": "tema neidentifikuota"
+    },
+    {
+     "url": null,
+     "date": "2026-11-06",
+     "title": null,
+     "reach": 107000,
+     "rounded": true,
+     "metric": "views",
+     "read": "2026-11-14",
+     "note": "tema neidentifikuota"
+    },
+    {
+     "url": null,
+     "date": "2026-10-26",
+     "title": null,
+     "reach": 66000,
+     "rounded": true,
+     "metric": "views",
+     "read": "2026-11-14",
+     "note": "tema neidentifikuota"
+    },
+    {
+     "url": null,
+     "date": "2026-10-14",
+     "title": "Amerikoje juokaujama… (reel)",
+     "reach": 58681,
+     "comments": 35,
+     "metric": "views",
+     "read": "2026-10-17"
+    }
+   ],
+   "reach_windows": [
+    {
+     "read": "2026-11-14",
+     "days": 28,
+     "views": 1244616,
+     "src": "FB professional dashboard (Chrome)"
+    }
+   ],
+   "missing": [
+    "sekėjų skaičiaus nėra mėnesiams: 2025-12, 2026-01, 2026-02, 2026-03, 2026-04, 2026-05, 2026-06, 2026-07, 2026-08, 2026-12 (tuo metu niekas nematavo)",
+    "mėnesinio pasiekiamumo ir įrašų skaičiaus nėra: platforma jų viešai nerodo, reikia nuskaityti savininko analitiką (eksportas arba Chrome)",
+    "dalis top įrašų be nuorodos (skaičiai iš analitikos ekrano, nuoroda neužrašyta)",
+    "dabartinis sekėjų skaičius senas (2026-11-14)"
+   ]
+  },
+  {
+   "name": "Threads",
+   "url": null,
+   "followers": null,
+   "followers_by_month": [],
+   "reach_by_month": [],
+   "posts_by_month": [],
+   "top_posts": [],
+   "missing": [
+    "nėra jokio patikrinto skaičiaus"
+   ]
+  },
+  {
+   "name": "X",
+   "url": null,
+   "followers": null,
+   "followers_by_month": [],
+   "reach_by_month": [],
+   "posts_by_month": [],
+   "top_posts": [],
+   "missing": [
+    "nėra jokio patikrinto skaičiaus"
+   ]
+  }
+ ],
+ "website": {
+  "name": "kristijonasvas.lovable.app",
+  "url": "https://kristijonasvas.lovable.app",
+  "src": "Lovable analytics (project 'Your Digital Identity')",
+  "as_of": "2026-12-12",
+  "metric": "unikalūs lankytojai per dieną, sudėti per mėnesį",
+  "visitors_by_month": [
+   {
+    "m": "2025-12",
+    "n": 0
+   },
+   {
+    "m": "2026-01",
+    "n": 0
+   },
+   {
+    "m": "2026-02",
+    "n": 0
+   },
+   {
+    "m": "2026-03",
+    "n": 0
+   },
+   {
+    "m": "2026-04",
+    "n": 0
+   },
+   {
+    "m": "2026-05",
+    "n": 5
+   },
+   {
+    "m": "2026-06",
+    "n": 0
+   },
+   {
+    "m": "2026-07",
+    "n": 1
+   },
+   {
+    "m": "2026-08",
+    "n": 1
+   },
+   {
+    "m": "2026-09",
+    "n": 0
+   },
+   {
+    "m": "2026-10",
+    "n": 0
+   },
+   {
+    "m": "2026-11",
+    "n": 0
+   },
+   {
+    "m": "2026-12",
+    "n": 0,
+    "partial": true
+   }
+  ],
+  "pageviews_by_month": [
+   {
+    "m": "2025-12",
+    "n": 0
+   },
+   {
+    "m": "2026-01",
+    "n": 0
+   },
+   {
+    "m": "2026-02",
+    "n": 0
+   },
+   {
+    "m": "2026-03",
+    "n": 0
+   },
+   {
+    "m": "2026-04",
+    "n": 0
+   },
+   {
+    "m": "2026-05",
+    "n": 44
+   },
+   {
+    "m": "2026-06",
+    "n": 0
+   },
+   {
+    "m": "2026-07",
+    "n": 1
+   },
+   {
+    "m": "2026-08",
+    "n": 1
+   },
+   {
+    "m": "2026-09",
+    "n": 0
+   },
+   {
+    "m": "2026-10",
+    "n": 0
+   },
+   {
+    "m": "2026-11",
+    "n": 0
+   },
+   {
+    "m": "2026-12",
+    "n": 0,
+    "partial": true
+   }
+  ],
+  "note": "Per 12 mėn. 7 lankytojai, paskutinis 2026-08-11. Kristijono gyva asmeninė svetainė yra krisvas.lt (ji čia neįtraukta)."
+ },
+ "missing_summary": [
+  "Instagram: sekėjų skaičiaus nėra mėnesiams: 2025-12, 2026-01, 2026-02, 2026-03, 2026-04, 2026-05, 2026-06, 2026-12 (tuo metu niekas nematavo); mėnesinio pasiekiamumo ir įrašų skaičiaus nėra: platforma jų viešai nerodo, reikia nuskaityti savininko analitiką (eksportas arba Chrome); dalis top įrašų be nuorodos (skaičiai iš analitikos ekrano, nuoroda neužrašyta); dabartinis sekėjų skaičius senas (2026-11-14)",
+  "TikTok: sekėjų skaičiaus nėra mėnesiams: 2025-12, 2026-01, 2026-02, 2026-03, 2026-04, 2026-05, 2026-06, 2026-07 (tuo metu niekas nematavo)",
+  "YouTube: sekėjų skaičiaus nėra mėnesiams: 2025-12, 2026-01, 2026-02, 2026-03, 2026-04, 2026-05, 2026-06, 2026-07, 2026-08 (tuo metu niekas nematavo)",
+  "LinkedIn: sekėjų skaičiaus nėra mėnesiams: 2025-12, 2026-01, 2026-02, 2026-03, 2026-04, 2026-05, 2026-06, 2026-07, 2026-12 (tuo metu niekas nematavo); mėnesinio pasiekiamumo ir įrašų skaičiaus nėra: platforma jų viešai nerodo, reikia nuskaityti savininko analitiką (eksportas arba Chrome); dalis top įrašų be nuorodos (skaičiai iš analitikos ekrano, nuoroda neužrašyta); dabartinis sekėjų skaičius senas (2026-11-14)",
+  "Facebook: sekėjų skaičiaus nėra mėnesiams: 2025-12, 2026-01, 2026-02, 2026-03, 2026-04, 2026-05, 2026-06, 2026-07, 2026-08, 2026-12 (tuo metu niekas nematavo); mėnesinio pasiekiamumo ir įrašų skaičiaus nėra: platforma jų viešai nerodo, reikia nuskaityti savininko analitiką (eksportas arba Chrome); dalis top įrašų be nuorodos (skaičiai iš analitikos ekrano, nuoroda neužrašyta); dabartinis sekėjų skaičius senas (2026-11-14)"
+ ]
+}
