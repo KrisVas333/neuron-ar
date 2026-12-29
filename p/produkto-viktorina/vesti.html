@@ -24,6 +24,16 @@ nav{display:flex;gap:10px;align-items:center;padding:12px 4vw 16px;flex-wrap:wra
 input[type=text],textarea{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1px solid #bdb8d3;border-radius:10px;background:#fff;color:var(--navy)}textarea{min-height:110px;resize:vertical}
 .or{display:flex;gap:10px;align-items:center;margin-bottom:8px}.or input[type=radio]{width:24px;height:24px;flex:none;accent-color:var(--green)}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tools .b{min-height:42px;padding:0 14px;font-size:15px}
 #err{color:#A3122B;font-weight:600}
+body{transition:background .35s}
+body.v{background:radial-gradient(circle at 104% -8%,#7D57DE 0 24vw,transparent 24.1vw),radial-gradient(circle at -4% 108%,#5130B0 0 20vw,transparent 20.1vw),var(--violet)}
+.v #stage,.v #conn,.v #where{color:#fff}.v .k,.v .cnt em{color:#fff}.v .k{display:inline-block;background:var(--vd);padding:.3em .9em;border-radius:999px}
+.v .o{border-color:transparent;color:var(--navy)}.v .o i{background:var(--cyan);color:var(--navy)}
+.v .o.no{background:#E4DBFA;color:#3B4662}.v .o.no .bar{background:#C9B8F3}.v .o.no i{background:#B9A5EC;color:var(--navy)}
+.v .o.ok{box-shadow:0 0 0 5px #fff}.v .o.ok i{background:var(--green);color:#fff}.v .o.ok .bar{background:#BFE9CF}
+.v .join{color:var(--navy);border:0}.v nav .b:not(.go){border-color:transparent;color:var(--navy)}
+.l #stage h1{color:var(--violet)}.l{border-left:2.2vw solid var(--violet)}.l .txt li::marker{color:var(--violet)}
+#ed h2,.card>b{color:var(--violet)}.side{display:grid;gap:2vh;justify-items:center}.qp{max-width:30vw;max-height:44vh;border-radius:20px;display:block;background:#fff}
+.todo{color:#8A5A00;font-weight:600}
 @media(max-width:800px){.row{grid-template-columns:1fr}.pic{max-width:100%}}
 </style><!-- neuron-publish:tracking -->
 <meta name="robots" content="noindex">
@@ -48,7 +58,7 @@ function init(){var c=rd();if(c==='all'){clarity();return}if(c==='necessary')ret
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
 </script>
 </head><body>
-<header><img src="logo.svg" alt="Robotikos akademija"><span id="conn">🟡 jungiamasi</span></header>
+<header><img id="logo" src="logo-white.svg" alt="Robotikos akademija"><span id="conn">🟡 jungiamasi</span></header>
 <div id="stage"></div>
 <nav><button class="b" id="prev">← Atgal</button><button class="b go" id="next">Toliau →</button><span id="where"></span><span class="sp"></span>
 <button class="b" id="edit">✏️ Klausimai</button><button class="b" id="reset">↺ Pradėti iš naujo</button><button class="b" id="full">⛶ Visas ekranas</button></nav>
@@ -62,9 +72,18 @@ var SAMPLE={title:'Produkto komandos viktorina',qs:[
 function id(){return Math.random().toString(36).slice(2,9);}
 function clone(x){return JSON.parse(JSON.stringify(x));}
 function valid(z){return z&&Array.isArray(z.qs)&&z.qs.length&&z.qs.every(function(q){return q&&typeof q.q==='string'&&Array.isArray(q.o)&&q.o.length>1&&q.o.length<7&&q.o.every(function(o){return typeof o==='string';})&&Number.isInteger(q.ok)&&q.ok>=0&&q.ok<q.o.length;});}
-function norm(z){var seen={};return {title:String(z.title||'Viktorina'),qs:z.qs.map(function(q){var i=String(q.id||id());if(seen[i]||i==='__proto__')i=id();seen[i]=1;return {id:i,q:q.q,o:q.o.slice(),ok:q.ok,t:String(q.t||''),x:String(q.x||''),img:/^data:image\//.test(q.img||'')?q.img:''};})};}
-var Z;try{Z=JSON.parse(localStorage.getItem('raq.quiz'));}catch(e){}Z=valid(Z)?norm(Z):clone(SAMPLE);
-function saveZ(){try{localStorage.setItem('raq.quiz',JSON.stringify(Z));return true;}catch(e){return false;}}
+function norm(z){var seen={};return {title:String(z.title||'Viktorina'),qs:z.qs.map(function(q){var i=String(q.id||id());if(seen[i]||i==='__proto__')i=id();seen[i]=1;return {id:i,q:q.q,o:q.o.slice(),ok:q.ok,t:String(q.t||''),x:String(q.x||''),img:pic(q.img),qimg:pic(q.qimg)};})};}
+function pic(d){return /^data:image\//.test(d||'')?d:'';}
+var Z=clone(SAMPLE),DB=null,svT=0;
+function openDB(){return new Promise(function(ok,no){var q=indexedDB.open('raq',1);q.onupgradeneeded=function(){q.result.createObjectStore('k');};q.onsuccess=function(){ok(q.result);};q.onerror=function(){no(q.error);};});}
+function loadZ(){return openDB().then(function(d){DB=d;return new Promise(function(ok,no){var g=d.transaction('k').objectStore('k').get('quiz');g.onsuccess=function(){ok(g.result);};g.onerror=function(){no(g.error);};});}).catch(function(){return null;}).then(function(z){
+  if(!z)try{z=JSON.parse(localStorage.getItem('raq.quiz'));}catch(e){}   /* ankstesnės versijos klausimai */
+  if(valid(z))Z=norm(z);});}
+function saveErr(t){var e=$('err');if(e)e.textContent=t;}
+function writeZ(){clearTimeout(svT);svT=0;if(!DB){saveErr('Ši naršyklė neišsaugo pakeitimų. Prieš uždarydama paspausk „Atsisiųsti kopiją“.');return;}
+  try{var t=DB.transaction('k','readwrite');t.objectStore('k').put(clone(Z),'quiz');t.onabort=t.onerror=function(){saveErr('Neišsaugota: neužtenka vietos. Pašalink vieną nuotrauką.');};}catch(e){saveErr('Neišsaugota. Paspausk „Atsisiųsti kopiją“.');}}
+function saveZ(){clearTimeout(svT);svT=setTimeout(writeZ,250);}
+addEventListener('pagehide',function(){if(svT)writeZ();});document.addEventListener('visibilitychange',function(){if(document.hidden&&svT)writeZ();});
 /* kambarys ir balsai gyvena šiame skirtuke: perkrovus puslapį lieka */
 function newCode(){var a='ABCDEFGHJKLMNPRSTUVXYZ23456789',s='';for(var i=0;i<4;i++)s+=a[Math.floor(Math.random()*a.length)];return s;}
 var S;try{S=JSON.parse(sessionStorage.getItem('raq.s'));}catch(e){}if(!S||!S.code)S={code:newCode(),e:Date.now(),i:0,v:{},r:{}};
@@ -92,12 +111,14 @@ function live(){var e=$('live');if(!e)return;var c=cur();
   if(c.ph==='vote')e.textContent=counts(Z.qs[c.n]).n+' iš '+Math.max(online(),counts(Z.qs[c.n]).n);
   if(c.ph==='end'){var r=Object.keys(S.r).map(function(k){return S.r[k];});e.textContent=r.length?(r.reduce(function(a,b){return a+b;},0)/r.length).toFixed(1).replace('.',',')+' iš 10 (balsavo '+r.length+')':'laukiame';}}
 function draw(){var c=cur(),X=$('stage'),q=c.n!=null&&Z.qs[c.n],k=q&&'Klausimas '+(c.n+1)+' iš '+Z.qs.length;
+  var lt=c.ph==='explain';document.body.className=lt?'l':'v';$('logo').src=lt?'logo.svg':'logo-white.svg';
   if(c.ph==='lobby')X.replaceChildren(h('div',{className:'row'},[h('div',{},[h('h1',{text:Z.title}),h('p',{className:'cnt'},['Prisijungė: ',h('em',{id:'live'})]),h('img',{src:'leo-luna.webp',alt:'Leo ir Luna',style:'max-height:36vh;max-width:100%'})]),qr(Math.round(Math.min(innerHeight*.46,innerWidth*.28,480)))]));
   if(c.ph==='vote'||c.ph==='reveal'){var ct=counts(q),rv=c.ph==='reveal',L=h('div',{className:'opts'});
     q.o.forEach(function(t,i){var p=ct.n?Math.round(ct.a[i]/ct.n*100):0,good=i===q.ok;
       L.appendChild(h('div',{className:'o'+(rv?(good?' ok':' no'):'')},[rv?h('div',{className:'bar','data-w':p}):null,h('i',{text:rv&&good?'✓':ABC[i]}),h('span',{text:t}),rv?h('strong',{text:ct.a[i]+' · '+p+' %'}):null]));});
     var left=h('div',{},[h('p',{className:'k',text:k+(rv?' · teisingas atsakymas':' · balsuojame')}),h('h1',{text:q.q}),L,rv?null:h('p',{className:'cnt'},['Balsavo ',h('em',{id:'live'})])]);
-    X.replaceChildren(rv?left:h('div',{className:'row'},[left,qr(160)]));
+    var pic=q.qimg?h('img',{className:'qp',src:q.qimg,alt:'',on:{load:fit}}):null;
+    X.replaceChildren(rv&&!pic?left:h('div',{className:'row'},[left,h('div',{className:'side'},[pic,rv?null:qr(pic?110:160)])]));
     if(rv)requestAnimationFrame(function(){requestAnimationFrame(function(){X.querySelectorAll('.bar').forEach(function(b){b.style.width=b.dataset.w+'%';});});});}
   if(c.ph==='explain')X.replaceChildren(h('div',{className:'row'},[h('div',{},[h('p',{className:'k',text:k+' · plačiau'}),h('h1',{text:q.t||q.q}),h('div',{className:'ans',text:'✓ '+ABC[q.ok]+'. '+q.o[q.ok]}),text(q.x)]),q.img?h('img',{className:'pic',src:q.img,alt:'',on:{load:fit}}):null]));
   if(c.ph==='end')X.replaceChildren(h('h1',{text:'Ačiū, kad žaidėte!'}),h('p',{className:'cnt',text:'Savo rezultatą matai telefone.'}),h('p',{className:'cnt'},['Viktorinos naudingumas: ',h('em',{id:'live'})]));
@@ -117,31 +138,35 @@ addEventListener('keydown',function(e){if(!$('ed').hidden||/INPUT|TEXTAREA/.test
 /* ---- klausimų redagavimas ---- */
 var before=null;
 function edit(){var E=$('ed').firstElementChild,err=h('p',{id:'err','aria-live':'polite'});
-  function sv(){err.textContent=saveZ()?'':'Neišsaugota: per daug vietos užima nuotraukos. Pašalink vieną.';}
+  function sv(){err.textContent='';saveZ();todo();}
+  var td=h('p',{className:'todo'});function todo(){var m=[];Z.qs.forEach(function(q,n){if(!q.x.trim())m.push(n+1);});td.textContent=m.length?'Dar be paaiškinimo: '+m.join(', '):'✓ Visi klausimai turi paaiškinimą';}
   function inp(o,k,ph){return h('input',{type:'text',value:o[k],placeholder:ph||'','aria-label':ph||k,on:{input:function(e){o[k]=e.target.value;sv();}}});}
   function btn(t,f,d){return h('button',{className:'b',type:'button',text:t,disabled:!!d,on:{click:f}});}
   function re(){sv();var y=$('ed').scrollTop;edit();$('ed').scrollTop=y;}
-  E.replaceChildren(h('h2',{text:'Klausimai'}),h('p',{text:'Viskas išsaugoma savaime, bet tik šiame kompiuteryje ir šioje naršyklėje. Pažymėk rutuliuką prie teisingo atsakymo.'}),err,
+  E.replaceChildren(h('h2',{text:'Klausimai'}),h('p',{text:'Viskas išsaugoma savaime, bet tik šiame kompiuteryje ir šioje naršyklėje. Pažymėk rutuliuką prie teisingo atsakymo.'}),td,err,
     h('div',{className:'tools'},[h('button',{className:'b go',type:'button',text:'Baigti ir grįžti',on:{click:close}}),
       btn('Atsisiųsti kopiją',function(){var a=h('a',{href:URL.createObjectURL(new Blob([JSON.stringify(Z)],{type:'application/json'})),download:'viktorina.json'});a.click();}),
-      btn('Įkelti kopiją',function(){var f=h('input',{type:'file',accept:'.json'});f.onchange=function(){f.files[0].text().then(function(t){var z=null;try{z=JSON.parse(t);}catch(e){}if(valid(z)){Z=norm(z);re();}else err.textContent='Šis failas netinka: reikia viktorinos kopijos.';});};f.click();})]),
+      btn('Įkelti klausimus iš failo',function(){var f=h('input',{type:'file',accept:'.json'});f.onchange=function(){f.files[0].text().then(function(t){var z=null;try{z=JSON.parse(t);}catch(e){}if(valid(z)){Z=norm(z);S.v={};S.i=0;saveS();re();}else err.textContent='Šis failas netinka: reikia viktorinos failo (.json).';});};f.click();})]),
     h('label',{className:'lab',text:'Viktorinos pavadinimas'}),inp(Z,'title','Viktorinos pavadinimas'));
+  todo();
+  function photo(q,k,name){return h('div',{},[q[k]?h('img',{src:q[k],alt:'',style:'max-width:240px;border-radius:10px;margin-top:10px;display:block'}):null,h('div',{className:'tools'},[btn((q[k]?'Keisti: ':'+ ')+name,function(){choose(q,k);}),q[k]?btn('Pašalinti',function(){q[k]='';re();}):null])]);}
+  function choose(q,k){var f=h('input',{type:'file',accept:'image/*'});f.onchange=function(){var im=new Image();im.onload=function(){var s=Math.min(1,1400/Math.max(im.width,im.height)),c=h('canvas',{width:Math.round(im.width*s),height:Math.round(im.height*s)}),g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);q[k]=c.toDataURL('image/jpeg',.82);re();};im.onerror=function(){err.textContent='Nuotraukos atidaryti nepavyko. Naudok JPG arba PNG.';$('ed').scrollTop=0;};im.src=URL.createObjectURL(f.files[0]);};f.click();}
   Z.qs.forEach(function(q,n){var C=h('div',{className:'card'},[h('b',{text:(n+1)+' klausimas'}),h('label',{text:'Klausimas'}),inp(q,'q','Klausimas'),h('label',{text:'Atsakymai'})]);
     q.o.forEach(function(_,i){C.appendChild(h('div',{className:'or'},[h('input',{type:'radio',name:'r'+q.id,checked:q.ok===i,'aria-label':'Teisingas atsakymas '+ABC[i],on:{change:function(){q.ok=i;sv();}}}),inp(q.o,i,'Atsakymas '+ABC[i]),
       btn('✕',function(){q.o.splice(i,1);if(q.ok>i)q.ok--;else if(q.ok===i)q.ok=0;re();},q.o.length<3)]));});
     var del=btn('Ištrinti klausimą',null,Z.qs.length<2);twice(del,'Tikrai? Spausk dar kartą',function(){Z.qs.splice(n,1);re();});
-    [btn('+ Atsakymas',function(){q.o.push('');re();},q.o.length>5),h('label',{text:'Paaiškinimo skaidrė: antraštė'}),inp(q,'t','Paaiškinimo antraštė'),h('label',{text:'Paaiškinimo tekstas (eilutė su „- “ tampa punktu)'}),
-     h('textarea',{value:q.x,'aria-label':'Paaiškinimo tekstas',on:{input:function(e){q.x=e.target.value;sv();}}}),q.img?h('img',{src:q.img,alt:'',style:'max-width:240px;border-radius:10px;margin-top:10px;display:block'}):null,
-     h('div',{className:'tools'},[btn(q.img?'Keisti nuotrauką':'+ Nuotrauka',function(){var f=h('input',{type:'file',accept:'image/*'});f.onchange=function(){var im=new Image();im.onload=function(){var s=Math.min(1,1400/Math.max(im.width,im.height)),c=h('canvas',{width:Math.round(im.width*s),height:Math.round(im.height*s)}),g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);q.img=c.toDataURL('image/jpeg',.82);re();};im.onerror=function(){err.textContent='Nuotraukos atidaryti nepavyko. Naudok JPG arba PNG.';$('ed').scrollTop=0;};im.src=URL.createObjectURL(f.files[0]);};f.click();}),
-       q.img?btn('Pašalinti nuotrauką',function(){q.img='';re();}):null,btn('↑ Aukštyn',function(){Z.qs.splice(n-1,0,Z.qs.splice(n,1)[0]);re();},n===0),btn('↓ Žemyn',function(){Z.qs.splice(n+1,0,Z.qs.splice(n,1)[0]);re();},n===Z.qs.length-1),del])].forEach(function(e){if(e)C.appendChild(e);});
+    [h('div',{className:'tools'},[btn('+ Atsakymas',function(){q.o.push('');re();},q.o.length>5),btn('🔀 Sumaišyti atsakymus',function(){var a=q.o.map(function(t,i){return {t:t,k:i===q.ok};}),i,j,t;for(i=a.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t;}q.o=a.map(function(x){return x.t;});q.ok=a.findIndex(function(x){return x.k;});re();})]),photo(q,'qimg','nuotrauka prie klausimo'),h('label',{text:'Paaiškinimo skaidrė: antraštė'}),inp(q,'t','Paaiškinimo antraštė'),h('label',{text:'Paaiškinimo tekstas (eilutė su „- “ tampa punktu)'}),
+     h('textarea',{value:q.x,placeholder:'Kodėl šis atsakymas teisingas? Kol tuščia, skaidrėje matysis tik antraštė ir teisingas atsakymas.','aria-label':'Paaiškinimo tekstas',on:{input:function(e){q.x=e.target.value;sv();}}}),photo(q,'img','nuotrauka prie paaiškinimo'),
+     h('div',{className:'tools'},[btn('↑ Aukštyn',function(){Z.qs.splice(n-1,0,Z.qs.splice(n,1)[0]);re();},n===0),btn('↓ Žemyn',function(){Z.qs.splice(n+1,0,Z.qs.splice(n,1)[0]);re();},n===Z.qs.length-1),del])].forEach(function(e){if(e)C.appendChild(e);});
     E.appendChild(C);});
-  E.appendChild(h('button',{className:'b go',type:'button',text:'+ Naujas klausimas',on:{click:function(){Z.qs.push({id:id(),q:'',o:['','','',''],ok:0,t:'',x:'',img:''});re();}}}));}
+  E.appendChild(h('button',{className:'b go',type:'button',text:'+ Naujas klausimas',on:{click:function(){Z.qs.push({id:id(),q:'',o:['','','',''],ok:0,t:'Kodėl šis atsakymas?',x:'',img:'',qimg:''});re();}}}));}
 function close(){var bad=Z.qs.findIndex(function(q){return !q.q.trim()||q.o.some(function(o){return !o.trim();});});
   if(bad>=0){$('err').textContent=(bad+1)+' klausimas nebaigtas: užpildyk klausimą ir visus atsakymus arba ištrink tuščius.';$('ed').scrollTop=0;return;}
   /* pakeitus atsakymus seni to klausimo balsai nebetinka: naujas id */
-  Z.qs.forEach(function(q){var b=before[q.id];if(b&&b!==JSON.stringify(q.o)){delete S.v[q.id];q.id=id();}});saveZ();saveS();$('ed').hidden=true;draw();send();}
+  Z.qs.forEach(function(q){var b=before[q.id];if(b&&b!==JSON.stringify(q.o)){delete S.v[q.id];q.id=id();}});writeZ();saveS();$('ed').hidden=true;draw();send();}
 $('edit').onclick=function(){before={};Z.qs.forEach(function(q){before[q.id]=JSON.stringify(q.o);});S.i=0;saveS();draw();send();$('ed').hidden=false;$('ed').scrollTop=0;edit();};
+loadZ().then(function(){
 draw();saveS();
 room=new Room(S.code,ON,function(ok){$('conn').textContent=ok?'🟢 kambarys '+S.code:'🔴 nėra ryšio, jungiamasi iš naujo';if(ok)send();});
-setInterval(function(){send();live();},2500);
+setInterval(function(){send();live();},2500);});
 </script></body></html>
