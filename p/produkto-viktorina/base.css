@@ -1,0 +1,12 @@
+@font-face{font-family:Poppins;font-weight:400;src:url(f/Poppins-Regular.woff2)}
+@font-face{font-family:Poppins;font-weight:600;src:url(f/Poppins-SemiBold.woff2)}
+@font-face{font-family:Poppins;font-weight:700;src:url(f/Poppins-Bold.woff2)}
+@font-face{font-family:Syne;font-weight:400 800;src:url(f/syne-v-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Syne;font-weight:400 800;src:url(f/syne-v-latin-ext.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
+:root{--violet:#6A41D4;--vd:#5130B0;--cyan:#02B7F5;--navy:#152039;--yellow:#FEC403;--bg:#F9F8F8;--tint:#F1ECFD;--line:#E1DFEE;--muted:#566079;--green:#177A43;--gt:#E3F5EA}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:Poppins,"Segoe UI",Arial,sans-serif;color:var(--navy);background:var(--bg);line-height:1.4}
+h1,h2{font-family:Syne,Poppins,sans-serif;font-weight:800;line-height:1.12;margin:0;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+[hidden]{display:none!important}

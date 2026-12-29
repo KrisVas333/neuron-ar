@@ -1,0 +1,81 @@
+<!doctype html><html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RA viktorina</title><link rel="stylesheet" href="base.css"><style>
+main{max-width:520px;margin:0 auto;padding:18px 18px 150px;min-height:100%}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}header img{height:34px}
+#conn{font-size:14px;color:var(--muted)}h1{font-size:28px;margin-bottom:20px}p{font-size:18px;margin:0 0 14px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:12px 16px;margin-bottom:12px;background:#fff;border:2px solid var(--line);border-radius:16px;text-align:left;font-size:18px;font-weight:600;overflow-wrap:anywhere}
+.opt b{flex:none;width:40px;height:40px;border-radius:12px;background:var(--tint);color:var(--violet);display:grid;place-items:center;font-size:20px}
+.opt.sel{border-color:var(--violet);background:var(--tint)}.opt.sel b{background:var(--violet);color:#fff}
+.big{font-size:64px;line-height:1;margin:30px 0 16px}.note{color:var(--muted);font-size:16px}
+input{width:100%;font:inherit;font-size:30px;font-weight:700;text-align:center;letter-spacing:.2em;text-transform:uppercase;padding:14px;border:2px solid var(--line);border-radius:16px;background:#fff;color:var(--navy)}
+.cta{width:100%;min-height:56px;margin-top:14px;border:0;border-radius:999px;background:var(--yellow);font-weight:700;font-size:18px}
+.rate{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.rate button{min-height:52px;border:2px solid var(--line);border-radius:12px;background:#fff;font-weight:700;font-size:18px}.rate .sel{background:var(--violet);color:#fff;border-color:var(--violet)}
+</style><!-- neuron-publish:tracking -->
+<meta name="robots" content="noindex">
+<script defer src="https://krisvas333.github.io/neuron-ar/track.js" data-brand="ra" data-artifact="produkto-viktorina" data-kind="quiz"></script>
+<script>
+/* Sutikimo vartai + Microsoft Clarity (taisyklė 16). Clarity kraunamas TIK po „Leisti". */
+(function(){var ID='zgmv6aljqq',KEY='kv_p_consent';
+function rd(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+function sv(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+function clarity(){if(window.clarity)return;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,'clarity','script',ID)}
+function banner(){var lt=(document.documentElement.lang||'lt').toLowerCase().indexOf('en')!==0;
+var el=document.createElement('div');el.setAttribute('role','dialog');el.setAttribute('aria-label',lt?'Slapukų sutikimas':'Cookie consent');
+el.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0A0A0A;color:#fff;font:14px/1.35 system-ui,-apple-system,Segoe UI,sans-serif';
+var b='min-height:44px;padding:8px 16px;border-radius:4px;font:inherit;font-weight:600;cursor:pointer;';
+el.innerHTML='<span style="max-width:560px">'+(lt?'„Leisti“ įjungia anoniminius šilumos žemėlapius (Microsoft Clarity), kad matytume, kur puslapis neaiškus. Be sutikimo: tik anoniminė statistika be slapukų.':'“Allow” turns on anonymous heatmaps (Microsoft Clarity) so we can see where the page is unclear. Without consent: anonymous cookieless statistics only.')+'</span>'+
+'<button type="button" data-c="all" style="'+b+'background:#fff;color:#0A0A0A;border:0">'+(lt?'Leisti':'Allow')+'</button>'+
+'<button type="button" data-c="necessary" style="'+b+'background:transparent;color:#fff;border:1px solid #777">'+(lt?'Tik būtini':'Necessary only')+'</button>';
+el.addEventListener('click',function(e){var t=e.target.closest('button[data-c]');if(!t)return;var c=t.getAttribute('data-c');sv(c);if(c==='all')clarity();
+if(window.bt)window.bt('engage',{consent:c});el.remove()});document.body.appendChild(el)}
+function init(){var c=rd();if(c==='all'){clarity();return}if(c==='necessary')return;banner()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
+</script>
+</head><body><main><header><img src="logo.svg" alt="Robotikos akademija"><span id="conn"></span></header><section id="v" aria-live="polite"></section></main>
+<script src="supabase.js"></script><script src="room.js"></script><script>
+var V=document.getElementById('v'),conn=document.getElementById('conn'),room=null,st=null,shown='';
+function rnd(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36);}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+var uid=ls('raq.u')||rnd();ls('raq.u',uid);
+var code=(new URLSearchParams(location.search).get('k')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);
+var me={e:0,v:{},a:{},r:{},s:0,sa:0};
+function save(){ls('raq.m.'+code,JSON.stringify(me));}
+function push(){if(!st||!room)return;
+  if(st.ph==='vote'&&me.v[st.qid]!=null&&me.a[st.qid]!==me.v[st.qid])room.send('vote',{u:uid,e:st.e,qid:st.qid,c:me.v[st.qid]});
+  if(st.ph==='end'&&me.s&&me.sa!==me.s)room.send('rate',{u:uid,e:st.e,s:me.s});}
+function draw(){
+  if(!st){V.replaceChildren(h('div',{className:'big',text:'👋'}),h('h1',{text:'Jungiamės prie kambario '+code}),h('p',{className:'note',text:'Jei užtrunka, patikrink kodą ekrane ir internetą.'}),
+    h('button',{className:'cta',text:'Įvesti kitą kodą',on:{click:function(){location.href=location.pathname;}}}));return;}
+  if(st.ph==='lobby'){V.replaceChildren(h('div',{className:'big',text:'✅'}),h('h1',{text:'Prisijungei!'}),h('p',{text:'Klausimas atsiras čia, kai vedėja jį atidarys.'}));return;}
+  if(st.ph==='vote'){var c=me.v[st.qid],done=c!=null&&me.a[st.qid]===c;
+    V.replaceChildren(h('p',{className:'note',text:'Klausimas '+st.i+' iš '+st.n}),h('h1',{text:st.q}));
+    st.o.forEach(function(t,i){V.appendChild(h('button',{className:'opt'+(c===i?' sel':''),type:'button','aria-pressed':String(c===i),on:{click:function(){me.v[st.qid]=i;delete me.a[st.qid];save();push();draw();}}},[h('b',{text:ABC[i]}),h('span',{text:t})]));});
+    V.appendChild(h('p',{className:'note',id:'msg',text:c==null?'Pasirink vieną atsakymą.':done?'✓ Balsas gautas. Gali pakeisti, kol balsuojame.':'Siunčiama…'}));return;}
+  if(st.ph==='reveal'||st.ph==='explain'){var a=me.a[st.qid],r=a==null?null:a===st.ok;
+    V.replaceChildren(h('div',{className:'big',text:r===null?'👀':r?'🎉':'💡'}),h('h1',{text:r===null?'Šį kartą be tavo balso':r?'Teisingai!':'Šį kartą ne'}),
+      h('p',{text:'Teisingas atsakymas: '+ABC[st.ok]+'. '+st.o[st.ok]}),h('p',{className:'note',text:'Daugiau pasakoja vedėja. Žiūrėk į ekraną.'}));return;}
+  var good=Object.keys(me.r).filter(function(k){return me.r[k];}).length,g=h('div',{className:'rate'});
+  for(var i=1;i<=10;i++)(function(i){g.appendChild(h('button',{type:'button',text:String(i),className:me.s===i?'sel':'',on:{click:function(){me.s=i;save();push();draw();}}}));})(i);
+  V.replaceChildren(h('div',{className:'big',text:'🏁'}),h('h1',{text:'Atspėjai '+good+' iš '+st.n}),h('p',{text:'Kiek ši viktorina buvo naudinga? 1 = visai ne, 10 = labai.'}),g,h('p',{className:'note',text:me.s?(me.sa===me.s?'✓ Ačiū, gauta.':'Siunčiama…'):''}));
+}
+function onState(s){
+  if(!s||!s.e||(me.e&&s.e<me.e))return;
+  if(s.e!==me.e)me={e:s.e,v:{},a:{},r:{},s:0,sa:0};
+  st=s;if((s.ph==='reveal'||s.ph==='explain')&&me.a[s.qid]!=null)me.r[s.qid]=me.a[s.qid]===s.ok;
+  save();var k=JSON.stringify(s);if(k!==shown){var np=shown;shown=k;draw();if(np)scrollTo(0,0);}push();
+}
+function onAck(p){if(!st||p.e!==st.e)return;var x=p.v&&p.v[uid];if(x!=null&&me.a[p.qid]!==x){me.a[p.qid]=x;save();draw();}
+  var y=p.s&&p.s[uid];if(y&&me.sa!==y){me.sa=y;save();draw();}}
+function hi(){if(room)room.send('hi',{u:uid});}
+if(code.length===4){
+  try{var m=JSON.parse(ls('raq.m.'+code));if(m&&m.v&&m.a&&m.r)me=m;}catch(e){}
+  draw();conn.textContent='🟡 jungiamasi';
+  room=new Room(code,{state:onState,ack:onAck},function(ok){conn.textContent=ok?'🟢 '+code:'🔴 nėra ryšio';if(ok)hi();});
+  setInterval(function(){hi();},4000);setInterval(push,1500);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){room.check();hi();}});
+}else{
+  var inp=h('input',{maxLength:4,autocomplete:'off','aria-label':'Kambario kodas'});
+  V.replaceChildren(h('h1',{text:'Įvesk kodą iš ekrano'}),h('form',{on:{submit:function(e){e.preventDefault();var c=inp.value.trim().toUpperCase();if(/^[A-Z0-9]{4}$/.test(c))location.search='?k='+c;}}},[inp,h('button',{className:'cta',text:'Prisijungti'})]));
+}
+</script></body></html>

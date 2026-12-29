@@ -1,0 +1,147 @@
+<!doctype html><html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RA viktorina · vedėjos ekranas</title><link rel="stylesheet" href="base.css"><style>
+body{display:flex;flex-direction:column;height:100vh}#stage{--s:1}
+header{display:flex;justify-content:space-between;align-items:center;padding:2.4vh 4vw 0;gap:20px}header img{height:clamp(34px,5vh,60px)}
+#conn{font-size:clamp(14px,1.2vw,22px);color:var(--muted)}
+#stage{flex:1;display:flex;flex-direction:column;justify-content:safe center;padding:2vh 4vw;min-height:0;overflow:auto}
+#stage h1{font-size:calc(clamp(28px,3.1vw,62px)*var(--s))}.k{color:var(--violet);font-weight:700;font-size:clamp(16px,1.4vw,28px);margin:0 0 1.2vh}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4vw;align-items:center}
+.join{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;text-align:center}.join img,.join canvas{margin:auto}
+.join b{display:block;font-family:Syne;font-size:clamp(28px,2.6vw,52px);letter-spacing:.12em;margin-top:8px}.join small{font-size:clamp(14px,1vw,18px);color:var(--muted)}
+.opts{display:grid;gap:1.5vh;margin-top:calc(3.4vh*var(--s))}
+.o{position:relative;overflow:hidden;display:flex;align-items:center;gap:1.4vw;background:#fff;border:2px solid var(--line);border-radius:18px;padding:calc(1.5vh*var(--s)) 1.4vw;font-size:calc(clamp(19px,1.9vw,38px)*var(--s));font-weight:600}
+.o>*{position:relative}.o .bar{position:absolute;left:0;top:0;bottom:0;background:var(--tint);width:0;transition:width .7s}
+.o i{font-style:normal;flex:none;width:1.9em;height:1.9em;border-radius:12px;display:grid;place-items:center;background:var(--violet);color:#fff}
+.o span{flex:1;overflow-wrap:anywhere}.o.ok{border-color:var(--green)}.o.ok i{background:var(--green)}.o.ok .bar{background:var(--gt)}.o.no{color:var(--muted)}.o.no i{background:#8b84a8}
+.cnt{font-size:clamp(20px,1.9vw,38px);font-weight:700;margin-top:3vh}.cnt em{font-style:normal;color:var(--violet)}
+.txt{font-size:calc(clamp(20px,1.8vw,36px)*var(--s));max-width:34em}.txt p{margin:0 0 1.6vh}.txt ul{margin:0 0 1.6vh;padding-left:1.1em}.txt li{margin-bottom:1vh}
+.ans{display:inline-block;background:var(--gt);color:var(--green);font-weight:700;border-radius:12px;padding:.4em .8em;margin:2vh 0 2.6vh;font-size:clamp(18px,1.6vw,32px)}
+.pic{max-width:38vw;max-height:60vh;border-radius:20px;display:block}
+nav{display:flex;gap:10px;align-items:center;padding:12px 4vw 16px;flex-wrap:wrap}nav .sp{flex:1}
+.b{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600}.b.go{background:var(--yellow);border-color:var(--yellow);font-weight:700;padding:0 28px}.b:disabled{opacity:.4;cursor:default}
+#ed{position:fixed;inset:0;background:var(--bg);overflow:auto;padding:28px 20px 160px;z-index:5}#ed .in{max-width:860px;margin:auto}#ed h2{font-size:32px;margin-bottom:8px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0}.card label,.lab{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+input[type=text],textarea{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1px solid #bdb8d3;border-radius:10px;background:#fff;color:var(--navy)}textarea{min-height:110px;resize:vertical}
+.or{display:flex;gap:10px;align-items:center;margin-bottom:8px}.or input[type=radio]{width:24px;height:24px;flex:none;accent-color:var(--green)}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tools .b{min-height:42px;padding:0 14px;font-size:15px}
+#err{color:#A3122B;font-weight:600}
+@media(max-width:800px){.row{grid-template-columns:1fr}.pic{max-width:100%}}
+</style><!-- neuron-publish:tracking -->
+<meta name="robots" content="noindex">
+<script defer src="https://krisvas333.github.io/neuron-ar/track.js" data-brand="ra" data-artifact="produkto-viktorina" data-kind="quiz"></script>
+<script>
+/* Sutikimo vartai + Microsoft Clarity (taisyklė 16). Clarity kraunamas TIK po „Leisti". */
+(function(){var ID='zgmv6aljqq',KEY='kv_p_consent';
+function rd(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+function sv(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+function clarity(){if(window.clarity)return;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,'clarity','script',ID)}
+function banner(){var lt=(document.documentElement.lang||'lt').toLowerCase().indexOf('en')!==0;
+var el=document.createElement('div');el.setAttribute('role','dialog');el.setAttribute('aria-label',lt?'Slapukų sutikimas':'Cookie consent');
+el.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0A0A0A;color:#fff;font:14px/1.35 system-ui,-apple-system,Segoe UI,sans-serif';
+var b='min-height:44px;padding:8px 16px;border-radius:4px;font:inherit;font-weight:600;cursor:pointer;';
+el.innerHTML='<span style="max-width:560px">'+(lt?'„Leisti“ įjungia anoniminius šilumos žemėlapius (Microsoft Clarity), kad matytume, kur puslapis neaiškus. Be sutikimo: tik anoniminė statistika be slapukų.':'“Allow” turns on anonymous heatmaps (Microsoft Clarity) so we can see where the page is unclear. Without consent: anonymous cookieless statistics only.')+'</span>'+
+'<button type="button" data-c="all" style="'+b+'background:#fff;color:#0A0A0A;border:0">'+(lt?'Leisti':'Allow')+'</button>'+
+'<button type="button" data-c="necessary" style="'+b+'background:transparent;color:#fff;border:1px solid #777">'+(lt?'Tik būtini':'Necessary only')+'</button>';
+el.addEventListener('click',function(e){var t=e.target.closest('button[data-c]');if(!t)return;var c=t.getAttribute('data-c');sv(c);if(c==='all')clarity();
+if(window.bt)window.bt('engage',{consent:c});el.remove()});document.body.appendChild(el)}
+function init(){var c=rd();if(c==='all'){clarity();return}if(c==='necessary')return;banner()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
+</script>
+</head><body>
+<header><img src="logo.svg" alt="Robotikos akademija"><span id="conn">🟡 jungiamasi</span></header>
+<div id="stage"></div>
+<nav><button class="b" id="prev">← Atgal</button><button class="b go" id="next">Toliau →</button><span id="where"></span><span class="sp"></span>
+<button class="b" id="edit">✏️ Klausimai</button><button class="b" id="reset">↺ Pradėti iš naujo</button><button class="b" id="full">⛶ Visas ekranas</button></nav>
+<div id="ed" hidden><div class="in"></div></div>
+<script src="supabase.js"></script><script src="qrcode.js"></script><script src="room.js"></script><script>
+var $=function(i){return document.getElementById(i);};
+var SAMPLE={title:'Produkto komandos viktorina',qs:[
+ {id:'s1',q:'Kiek vietų visoje Lietuvoje vyksta Robotikos akademijos veiklos?',o:['250+','450+','650+','900+'],ok:2,t:'650+ vietų visoje Lietuvoje',x:'- Tai skaičius, kurį sakome viešai\n- Čia gali papasakoti, ką jis reiškia produkto komandai\n\nŠaltinis: RA svetainė, 2026-11-24',img:''},
+ {id:'s2',q:'Kiek trunka viena būrelio pamoka 1–4 klasių vaikams?',o:['45 min.','60 min.','90 min.','120 min.'],ok:2,t:'90 minučių, kartą per savaitę',x:'- Darželiuose ir priešmokyklinėje grupėje pamoka trunka 60 min.\n- 1–4 klasėse trunka 90 min.\n\nŠaltinis: RA svetainė, 2026-11-24',img:''},
+ {id:'s3',q:'Kiek daugiausia vaikų būna darželio grupėje?',o:['8','10','12','14'],ok:2,t:'Iki 12 vaikų',x:'- Darželiuose iki 12 vaikų\n- Mokyklose iki 14 vaikų\n\nŠaltinis: RA svetainė, 2026-11-24',img:''}]};
+function id(){return Math.random().toString(36).slice(2,9);}
+function clone(x){return JSON.parse(JSON.stringify(x));}
+function valid(z){return z&&Array.isArray(z.qs)&&z.qs.length&&z.qs.every(function(q){return q&&typeof q.q==='string'&&Array.isArray(q.o)&&q.o.length>1&&q.o.length<7&&q.o.every(function(o){return typeof o==='string';})&&Number.isInteger(q.ok)&&q.ok>=0&&q.ok<q.o.length;});}
+function norm(z){var seen={};return {title:String(z.title||'Viktorina'),qs:z.qs.map(function(q){var i=String(q.id||id());if(seen[i]||i==='__proto__')i=id();seen[i]=1;return {id:i,q:q.q,o:q.o.slice(),ok:q.ok,t:String(q.t||''),x:String(q.x||''),img:/^data:image\//.test(q.img||'')?q.img:''};})};}
+var Z;try{Z=JSON.parse(localStorage.getItem('raq.quiz'));}catch(e){}Z=valid(Z)?norm(Z):clone(SAMPLE);
+function saveZ(){try{localStorage.setItem('raq.quiz',JSON.stringify(Z));return true;}catch(e){return false;}}
+/* kambarys ir balsai gyvena šiame skirtuke: perkrovus puslapį lieka */
+function newCode(){var a='ABCDEFGHJKLMNPRSTUVXYZ23456789',s='';for(var i=0;i<4;i++)s+=a[Math.floor(Math.random()*a.length)];return s;}
+var S;try{S=JSON.parse(sessionStorage.getItem('raq.s'));}catch(e){}if(!S||!S.code)S={code:newCode(),e:Date.now(),i:0,v:{},r:{}};
+function saveS(){try{sessionStorage.setItem('raq.s',JSON.stringify(S));}catch(e){}}
+var seen={},room,lastState=0,ackT=0,ackQ=null;
+function steps(){var a=[{ph:'lobby'}];Z.qs.forEach(function(q,n){a.push({ph:'vote',n:n},{ph:'reveal',n:n});if(q.t||q.x||q.img)a.push({ph:'explain',n:n});});a.push({ph:'end'});return a;}
+function cur(){var a=steps();S.i=Math.max(0,Math.min(S.i,a.length-1));return a[S.i];}
+function online(){var t=Date.now(),n=0;Object.keys(seen).forEach(function(k){if(t-seen[k]<15000)n++;});return n;}
+function state(){var c=cur(),p={e:S.e,ph:c.ph,n:Z.qs.length};if(c.n!=null){var q=Z.qs[c.n];p.i=c.n+1;p.qid=q.id;p.q=q.q;p.o=q.o;if(c.ph!=='vote')p.ok=q.ok;}return p;}
+function send(){lastState=Date.now();if(room)room.send('state',state());}
+function ack(extra){ackQ=ackQ||{e:S.e,v:{},s:{}};if(extra.qid){if(ackQ.qid&&ackQ.qid!==extra.qid)flush();ackQ=ackQ||{e:S.e,v:{},s:{}};ackQ.qid=extra.qid;ackQ.v[extra.u]=extra.c;}else ackQ.s[extra.u]=extra.s;
+  if(Date.now()-ackT>250)flush();else setTimeout(flush,260);}
+function flush(){if(!ackQ)return;var a=ackQ;ackQ=null;ackT=Date.now();room.send('ack',a);}
+function okU(u){return typeof u==='string'&&/^[a-z0-9]{8,30}$/.test(u);}
+var ON={hi:function(p){if(!okU(p.u))return;seen[p.u]=Date.now();if(Date.now()-lastState>1200)send();live();},
+ vote:function(p){var c=cur(),q=c.n!=null&&Z.qs[c.n];if(!okU(p.u)||p.e!==S.e||c.ph!=='vote'||p.qid!==q.id||!Number.isInteger(p.c)||p.c<0||p.c>=q.o.length)return;
+  seen[p.u]=Date.now();(S.v[q.id]=S.v[q.id]||{})[p.u]=p.c;saveS();ack({qid:q.id,u:p.u,c:p.c});live();},
+ rate:function(p){if(!okU(p.u)||p.e!==S.e||!Number.isInteger(p.s)||p.s<1||p.s>10)return;S.r[p.u]=p.s;saveS();ack({u:p.u,s:p.s});live();}};
+var JOIN=new URL('./',location.href).href+'?k='+S.code;
+function qr(size){var d=h('div');new QRCode(d,{text:JOIN,width:size,height:size,correctLevel:QRCode.CorrectLevel.M});return h('div',{className:'join'},[d,h('b',{text:S.code}),h('small',{text:size>200?'Nuskenuok telefonu':'Dar gali prisijungti'})]);}
+function text(x){var box=h('div',{className:'txt'}),ul=null;x.split('\n').forEach(function(l){l=l.trim();if(!l){ul=null;return;}if(/^[-•]\s*/.test(l)){if(!ul){ul=h('ul');box.appendChild(ul);}ul.appendChild(h('li',{text:l.replace(/^[-•]\s*/,'')}));}else{ul=null;box.appendChild(h('p',{text:l}));}});return box;}
+function counts(q){var a=q.o.map(function(){return 0;}),v=S.v[q.id]||{},n=0;Object.keys(v).forEach(function(u){if(v[u]<a.length){a[v[u]]++;n++;}});return {a:a,n:n};}
+function live(){var e=$('live');if(!e)return;var c=cur();
+  if(c.ph==='lobby')e.textContent=online();
+  if(c.ph==='vote')e.textContent=counts(Z.qs[c.n]).n+' iš '+Math.max(online(),counts(Z.qs[c.n]).n);
+  if(c.ph==='end'){var r=Object.keys(S.r).map(function(k){return S.r[k];});e.textContent=r.length?(r.reduce(function(a,b){return a+b;},0)/r.length).toFixed(1).replace('.',',')+' iš 10 (balsavo '+r.length+')':'laukiame';}}
+function draw(){var c=cur(),X=$('stage'),q=c.n!=null&&Z.qs[c.n],k=q&&'Klausimas '+(c.n+1)+' iš '+Z.qs.length;
+  if(c.ph==='lobby')X.replaceChildren(h('div',{className:'row'},[h('div',{},[h('h1',{text:Z.title}),h('p',{className:'cnt'},['Prisijungė: ',h('em',{id:'live'})]),h('img',{src:'leo-luna.webp',alt:'Leo ir Luna',style:'max-height:36vh;max-width:100%'})]),qr(Math.round(Math.min(innerHeight*.46,innerWidth*.28,480)))]));
+  if(c.ph==='vote'||c.ph==='reveal'){var ct=counts(q),rv=c.ph==='reveal',L=h('div',{className:'opts'});
+    q.o.forEach(function(t,i){var p=ct.n?Math.round(ct.a[i]/ct.n*100):0,good=i===q.ok;
+      L.appendChild(h('div',{className:'o'+(rv?(good?' ok':' no'):'')},[rv?h('div',{className:'bar','data-w':p}):null,h('i',{text:rv&&good?'✓':ABC[i]}),h('span',{text:t}),rv?h('strong',{text:ct.a[i]+' · '+p+' %'}):null]));});
+    var left=h('div',{},[h('p',{className:'k',text:k+(rv?' · teisingas atsakymas':' · balsuojame')}),h('h1',{text:q.q}),L,rv?null:h('p',{className:'cnt'},['Balsavo ',h('em',{id:'live'})])]);
+    X.replaceChildren(rv?left:h('div',{className:'row'},[left,qr(160)]));
+    if(rv)requestAnimationFrame(function(){requestAnimationFrame(function(){X.querySelectorAll('.bar').forEach(function(b){b.style.width=b.dataset.w+'%';});});});}
+  if(c.ph==='explain')X.replaceChildren(h('div',{className:'row'},[h('div',{},[h('p',{className:'k',text:k+' · plačiau'}),h('h1',{text:q.t||q.q}),h('div',{className:'ans',text:'✓ '+ABC[q.ok]+'. '+q.o[q.ok]}),text(q.x)]),q.img?h('img',{className:'pic',src:q.img,alt:'',on:{load:fit}}):null]));
+  if(c.ph==='end')X.replaceChildren(h('h1',{text:'Ačiū, kad žaidėte!'}),h('p',{className:'cnt',text:'Savo rezultatą matai telefone.'}),h('p',{className:'cnt'},['Viktorinos naudingumas: ',h('em',{id:'live'})]));
+  $('prev').disabled=S.i===0;$('next').disabled=c.ph==='end';
+  $('next').textContent={lobby:'Pradėti →',vote:'Rodyti atsakymą →',reveal:'Toliau →',explain:'Toliau →',end:'Pabaiga'}[c.ph];
+  $('where').textContent=(S.i+1)+' / '+steps().length;live();fit();}
+function fit(){var X=$('stage'),s=1;X.style.setProperty('--s',1);while(X.scrollHeight>X.clientHeight+1&&s>.5){s-=.04;X.style.setProperty('--s',s);}}
+addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
+function go(d){S.i+=d;cur();saveS();draw();send();}
+function twice(b,txt,fn){var t=0,o=b.textContent;b.onclick=function(){if(Date.now()-t<3000){t=0;b.textContent=o;fn();}else{t=Date.now();b.textContent=txt;setTimeout(function(){b.textContent=o;},3000);}};}
+$('prev').onclick=function(){go(-1);};$('next').onclick=function(){go(1);};
+$('full').onclick=function(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();};
+twice($('reset'),'Išvalyti balsus? Spausk dar kartą',function(){S.e=Date.now();S.i=0;S.v={};S.r={};ackQ=null;saveS();draw();send();});
+addEventListener('keydown',function(e){if(!$('ed').hidden||/INPUT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&e.target.tagName!=='BUTTON')){e.preventDefault();go(1);}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1);}if(e.key==='f'||e.key==='F')$('full').click();});
+/* ---- klausimų redagavimas ---- */
+var before=null;
+function edit(){var E=$('ed').firstElementChild,err=h('p',{id:'err','aria-live':'polite'});
+  function sv(){err.textContent=saveZ()?'':'Neišsaugota: per daug vietos užima nuotraukos. Pašalink vieną.';}
+  function inp(o,k,ph){return h('input',{type:'text',value:o[k],placeholder:ph||'','aria-label':ph||k,on:{input:function(e){o[k]=e.target.value;sv();}}});}
+  function btn(t,f,d){return h('button',{className:'b',type:'button',text:t,disabled:!!d,on:{click:f}});}
+  function re(){sv();var y=$('ed').scrollTop;edit();$('ed').scrollTop=y;}
+  E.replaceChildren(h('h2',{text:'Klausimai'}),h('p',{text:'Viskas išsaugoma savaime, bet tik šiame kompiuteryje ir šioje naršyklėje. Pažymėk rutuliuką prie teisingo atsakymo.'}),err,
+    h('div',{className:'tools'},[h('button',{className:'b go',type:'button',text:'Baigti ir grįžti',on:{click:close}}),
+      btn('Atsisiųsti kopiją',function(){var a=h('a',{href:URL.createObjectURL(new Blob([JSON.stringify(Z)],{type:'application/json'})),download:'viktorina.json'});a.click();}),
+      btn('Įkelti kopiją',function(){var f=h('input',{type:'file',accept:'.json'});f.onchange=function(){f.files[0].text().then(function(t){var z=null;try{z=JSON.parse(t);}catch(e){}if(valid(z)){Z=norm(z);re();}else err.textContent='Šis failas netinka: reikia viktorinos kopijos.';});};f.click();})]),
+    h('label',{className:'lab',text:'Viktorinos pavadinimas'}),inp(Z,'title','Viktorinos pavadinimas'));
+  Z.qs.forEach(function(q,n){var C=h('div',{className:'card'},[h('b',{text:(n+1)+' klausimas'}),h('label',{text:'Klausimas'}),inp(q,'q','Klausimas'),h('label',{text:'Atsakymai'})]);
+    q.o.forEach(function(_,i){C.appendChild(h('div',{className:'or'},[h('input',{type:'radio',name:'r'+q.id,checked:q.ok===i,'aria-label':'Teisingas atsakymas '+ABC[i],on:{change:function(){q.ok=i;sv();}}}),inp(q.o,i,'Atsakymas '+ABC[i]),
+      btn('✕',function(){q.o.splice(i,1);if(q.ok>i)q.ok--;else if(q.ok===i)q.ok=0;re();},q.o.length<3)]));});
+    var del=btn('Ištrinti klausimą',null,Z.qs.length<2);twice(del,'Tikrai? Spausk dar kartą',function(){Z.qs.splice(n,1);re();});
+    [btn('+ Atsakymas',function(){q.o.push('');re();},q.o.length>5),h('label',{text:'Paaiškinimo skaidrė: antraštė'}),inp(q,'t','Paaiškinimo antraštė'),h('label',{text:'Paaiškinimo tekstas (eilutė su „- “ tampa punktu)'}),
+     h('textarea',{value:q.x,'aria-label':'Paaiškinimo tekstas',on:{input:function(e){q.x=e.target.value;sv();}}}),q.img?h('img',{src:q.img,alt:'',style:'max-width:240px;border-radius:10px;margin-top:10px;display:block'}):null,
+     h('div',{className:'tools'},[btn(q.img?'Keisti nuotrauką':'+ Nuotrauka',function(){var f=h('input',{type:'file',accept:'image/*'});f.onchange=function(){var im=new Image();im.onload=function(){var s=Math.min(1,1400/Math.max(im.width,im.height)),c=h('canvas',{width:Math.round(im.width*s),height:Math.round(im.height*s)}),g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);q.img=c.toDataURL('image/jpeg',.82);re();};im.onerror=function(){err.textContent='Nuotraukos atidaryti nepavyko. Naudok JPG arba PNG.';$('ed').scrollTop=0;};im.src=URL.createObjectURL(f.files[0]);};f.click();}),
+       q.img?btn('Pašalinti nuotrauką',function(){q.img='';re();}):null,btn('↑ Aukštyn',function(){Z.qs.splice(n-1,0,Z.qs.splice(n,1)[0]);re();},n===0),btn('↓ Žemyn',function(){Z.qs.splice(n+1,0,Z.qs.splice(n,1)[0]);re();},n===Z.qs.length-1),del])].forEach(function(e){if(e)C.appendChild(e);});
+    E.appendChild(C);});
+  E.appendChild(h('button',{className:'b go',type:'button',text:'+ Naujas klausimas',on:{click:function(){Z.qs.push({id:id(),q:'',o:['','','',''],ok:0,t:'',x:'',img:''});re();}}}));}
+function close(){var bad=Z.qs.findIndex(function(q){return !q.q.trim()||q.o.some(function(o){return !o.trim();});});
+  if(bad>=0){$('err').textContent=(bad+1)+' klausimas nebaigtas: užpildyk klausimą ir visus atsakymus arba ištrink tuščius.';$('ed').scrollTop=0;return;}
+  /* pakeitus atsakymus seni to klausimo balsai nebetinka: naujas id */
+  Z.qs.forEach(function(q){var b=before[q.id];if(b&&b!==JSON.stringify(q.o)){delete S.v[q.id];q.id=id();}});saveZ();saveS();$('ed').hidden=true;draw();send();}
+$('edit').onclick=function(){before={};Z.qs.forEach(function(q){before[q.id]=JSON.stringify(q.o);});S.i=0;saveS();draw();send();$('ed').hidden=false;$('ed').scrollTop=0;edit();};
+draw();saveS();
+room=new Room(S.code,ON,function(ok){$('conn').textContent=ok?'🟢 kambarys '+S.code:'🔴 nėra ryšio, jungiamasi iš naujo';if(ok)send();});
+setInterval(function(){send();live();},2500);
+</script></body></html>
