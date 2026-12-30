@@ -38,7 +38,7 @@ body.v{background:radial-gradient(circle at 104% -8%,#7D57DE 0 24vw,transparent 
 #ed .pl{display:flex;align-items:center;gap:10px;cursor:pointer}#ed .pl input{width:22px;height:22px;flex:none}
 </style><!-- neuron-publish:tracking -->
 <meta name="robots" content="noindex">
-<script defer src="https://krisvas333.github.io/neuron-ar/track.js" data-brand="ra" data-artifact="produkto-viktorina" data-kind="quiz"></script>
+<script defer src="https://krisvas333.github.io/neuron-ar/track.js" data-brand="ra" data-artifact="produkto-viktorina" data-kind="landing"></script>
 <script>
 /* Sutikimo vartai + Microsoft Clarity (taisyklė 16). Clarity kraunamas TIK po „Leisti". */
 (function(){var ID='zgmv6aljqq',KEY='kv_p_consent';
@@ -115,7 +115,10 @@ function live(){var e=$('live');if(!e)return;var c=cur();
   if(c.ph==='lobby')e.textContent=online();
   if(c.ph==='vote')e.textContent=counts(Z.qs[c.n]).n+' iš '+Math.max(online(),counts(Z.qs[c.n]).n);
   if(c.ph==='end'){var r=Object.keys(S.r).map(function(k){return S.r[k];});e.textContent=r.length?(r.reduce(function(a,b){return a+b;},0)/r.length).toFixed(1).replace('.',',')+' iš 10 (balsavo '+r.length+')':'laukiame';}}
-function draw(){var c=cur(),X=$('stage'),q=c.n!=null&&Z.qs[c.n],k=q&&(q.poll?'Komandos balsavimas':'Klausimas '+num(c.n)+' iš '+scored());
+/* QR ir kambario kodas: tik pradzioje ir per pirmus 3 klausimus */
+function joinOn(c){return c.ph==='lobby'||(c.n!=null&&c.n<3);}
+function conn(){var ok=room&&room.ok();$('conn').textContent=ok?(joinOn(cur())?'🟢 kambarys '+S.code:'🟢 prisijungta'):'🔴 nėra ryšio, jungiamasi iš naujo';}
+function draw(){if(room)conn();var c=cur(),X=$('stage'),q=c.n!=null&&Z.qs[c.n],k=q&&(q.poll?'Komandos balsavimas':'Klausimas '+num(c.n)+' iš '+scored());
   var lt=c.ph==='explain';document.body.className=lt?'l':'v';$('logo').src=lt?'logo.svg':'logo-white.svg';
   if(c.ph==='lobby')X.replaceChildren(h('div',{className:'row'},[h('div',{},[h('h1',{text:Z.title}),h('p',{className:'cnt'},['Prisijungė: ',h('em',{id:'live'})]),h('img',{src:'leo-luna.webp',alt:'Leo ir Luna',style:'max-height:36vh;max-width:100%'})]),qr(Math.round(Math.min(innerHeight*.46,innerWidth*.28,480)))]));
   if(c.ph==='vote'||c.ph==='reveal'){var ct=counts(q),mx=Math.max.apply(null,ct.a),rv=c.ph==='reveal',L=h('div',{className:'opts'});
@@ -123,7 +126,8 @@ function draw(){var c=cur(),X=$('stage'),q=c.n!=null&&Z.qs[c.n],k=q&&(q.poll?'Ko
       L.appendChild(h('div',{className:'o'+(rv?(good?' ok':' no'):'')},[rv?h('div',{className:'bar','data-w':p}):null,h('i',{text:rv&&good?(q.poll?'★':'✓'):ABC[i]}),h('span',{text:t}),rv?h('strong',{text:ct.a[i]+' · '+p+' %'}):null]));});
     var left=h('div',{},[h('p',{className:'k',text:k+(q.poll?(rv?' · rezultatai':' · teisingo atsakymo nėra'):rv?' · teisingas atsakymas':' · balsuojame')}),h('h1',{text:q.q}),L,rv?null:h('p',{className:'cnt'},['Balsavo ',h('em',{id:'live'})])]);
     var pic=q.qimg?h('img',{className:'qp',src:q.qimg,alt:'',on:{load:fit}}):null;
-    X.replaceChildren(rv&&!pic?left:h('div',{className:'row'},[left,h('div',{className:'side'},[pic,rv?null:qr(pic?110:160)])]));
+    var jn=!rv&&joinOn(c);
+    X.replaceChildren(!pic&&!jn?left:h('div',{className:'row'},[left,h('div',{className:'side'},[pic,jn?qr(pic?110:160):null])]));
     if(rv)requestAnimationFrame(function(){requestAnimationFrame(function(){X.querySelectorAll('.bar').forEach(function(b){b.style.width=b.dataset.w+'%';});});});}
   if(c.ph==='explain')X.replaceChildren(h('div',{className:'row'},[h('div',{},[h('p',{className:'k',text:k+' · plačiau'}),h('h1',{text:q.t||q.q}),h('div',{className:'ans',text:q.poll?lead(q):'✓ '+ABC[q.ok]+'. '+q.o[q.ok]}),text(q.x)]),q.img?h('img',{className:'pic',src:q.img,alt:'',on:{load:fit}}):null]));
   if(c.ph==='end')X.replaceChildren(h('h1',{text:'Ačiū, kad žaidėte!'}),h('p',{className:'cnt',text:'Savo rezultatą matai telefone.'}),h('p',{className:'cnt'},['Viktorinos naudingumas: ',h('em',{id:'live'})]));
@@ -177,6 +181,6 @@ function close(){var bad=Z.qs.findIndex(function(q){return !q.q.trim()||q.o.some
 $('edit').onclick=function(){before={};Z.qs.forEach(function(q){before[q.id]=sig(q);});S.i=0;saveS();draw();send();$('ed').hidden=false;$('ed').scrollTop=0;edit();};
 loadZ().then(function(){
 draw();saveS();
-room=new Room(S.code,ON,function(ok){$('conn').textContent=ok?'🟢 kambarys '+S.code:'🔴 nėra ryšio, jungiamasi iš naujo';if(ok)send();});
+room=new Room(S.code,ON,function(ok){conn();if(ok)send();});
 setInterval(function(){send();live();},2500);});
 </script></body></html>
