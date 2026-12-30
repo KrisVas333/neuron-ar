@@ -185,7 +185,7 @@ function pdf(){var old=$('pr');if(old)old.remove();var P=h('div',{id:'pr'}),tot=
     pg('v',two([h('p',{className:'k',text:k}),h('h1',{text:q.q}),h('div',{className:'opts'},q.o.map(function(t,i){return h('div',{className:'o'},[h('i',{text:ABC[i]}),h('span',{text:t})]);}))],q.qimg));
     if(!q.poll||q.t||q.x||q.img)pg('l',two([h('p',{className:'k',text:k+(q.poll?' · plačiau':' · atsakymas')}),q.t?h('p',{className:'qq',text:q.q}):null,h('h1',{text:q.t||q.q}),q.poll?null:h('div',{className:'ans',text:'✓ '+ABC[q.ok]+'. '+q.o[q.ok]}),text(q.x)],q.img));});
   document.body.appendChild(P);
-  Promise.all([].map.call(P.querySelectorAll('img'),function(i){return i.decode().catch(function(){});}).concat(document.fonts?document.fonts.ready:[])).then(function(){
+  Promise.all([].map.call(P.querySelectorAll('img'),function(i){return Promise.race([i.decode().catch(function(){}),new Promise(function(k){setTimeout(k,4000);})]);}).concat(document.fonts?document.fonts.ready:[])).then(function(){
     P.querySelectorAll('.pg').forEach(function(g){var b=g.lastChild,z=1;while((b.offsetHeight>576||b.scrollWidth>b.clientWidth+1)&&z>.4){z-=.04;g.style.setProperty('--s',z);}});
     var T=document.title;document.title=Z.title;document.body.classList.add('pdf');
     addEventListener('afterprint',function(){document.title=T;document.body.classList.remove('pdf');P.remove();},{once:true});print();});}
@@ -224,10 +224,11 @@ function close(){var bad=Z.qs.findIndex(function(q){return !q.q.trim()||q.o.some
   /* pakeitus atsakymus seni to klausimo balsai nebetinka: naujas id */
   Z.qs.forEach(function(q){var b=before[q.id];if(b&&b!==sig(q)){delete S.v[q.id];q.id=id();}});writeZ();saveS();$('ed').hidden=true;draw();send();}
 $('edit').onclick=function(){before={};Z.qs.forEach(function(q){before[q.id]=sig(q);});S.i=0;saveS();draw();send();$('ed').hidden=false;$('ed').scrollTop=0;edit();};
+function toPdf(){if(location.hash==='#pdf')location.replace('pdf.html');}
+toPdf();addEventListener('hashchange',toPdf);
 loadZ().then(function(){
 draw();saveS();
 room=new Room(S.code,ON,function(ok){conn();if(ok)send();});
 setInterval(function(){send();live();},2500);
-/* nuoroda vesti.html#pdf: is karto PDF is sios narsykles klausimu */
-if(location.hash==='#pdf'){if(JSON.stringify(norm(Z).qs)===JSON.stringify(norm(SAMPLE).qs))alert('Šioje naršyklėje tavo klausimų nėra, tik 3 pavyzdiniai. Atidaryk šią nuorodą ten, kur pildei klausimus.');else pdf();}});
+});
 </script></body></html>
