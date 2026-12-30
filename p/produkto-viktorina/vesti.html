@@ -227,5 +227,7 @@ $('edit').onclick=function(){before={};Z.qs.forEach(function(q){before[q.id]=sig
 loadZ().then(function(){
 draw();saveS();
 room=new Room(S.code,ON,function(ok){conn();if(ok)send();});
-setInterval(function(){send();live();},2500);});
+setInterval(function(){send();live();},2500);
+/* nuoroda vesti.html#pdf: is karto PDF is sios narsykles klausimu */
+if(location.hash==='#pdf'){if(JSON.stringify(norm(Z).qs)===JSON.stringify(norm(SAMPLE).qs))alert('Šioje naršyklėje tavo klausimų nėra, tik 3 pavyzdiniai. Atidaryk šią nuorodą ten, kur pildei klausimus.');else pdf();}});
 </script></body></html>
