@@ -41,6 +41,21 @@ body.v{background:radial-gradient(circle at 104% -8%,#7D57DE 0 24vw,transparent 
 .lb i{font-style:normal;flex:none;width:1.9em;height:1.9em;border-radius:12px;display:grid;place-items:center;background:var(--cyan)}.lb .p1 i{background:var(--yellow)}
 .lb span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lb strong{flex:none}
 #ed .pl{display:flex;align-items:center;gap:10px;cursor:pointer}#ed .pl input{width:22px;height:22px;flex:none}
+/* PDF: 16:9 skaidres is dabartiniu klausimu */
+#pr{position:absolute;left:-20000px;top:0;width:1280px}
+.pg{position:relative;width:1280px;height:720px;overflow:hidden;padding:104px 64px 40px;display:flex;flex-direction:column;justify-content:center;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-after:page;break-inside:avoid;--s:1}
+.pg:last-child{break-after:auto}.pg *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg.v{color:#fff;background:var(--violet)}.pg.v::before,.pg.v::after{content:'';position:absolute;border-radius:50%}.pg.v::before{width:600px;height:600px;left:1031px;top:-358px;background:#7D57DE}.pg.v::after{width:500px;height:500px;left:-301px;top:528px;background:#5130B0}.pg .in{position:relative;z-index:1}.pg .lg,.pg .no{z-index:1}
+.pg.l{background:var(--bg);border-left:28px solid var(--violet)}
+.pg .lg{position:absolute;left:64px;top:32px;height:44px}.pg .no{position:absolute;right:64px;top:42px;font-size:17px}
+.pg h1{font-size:calc(42px*var(--s))}.pg.l h1{color:var(--violet)}.pg.t h1{font-size:62px}
+.pg .k{font-size:18px;margin:0 0 14px}.pg .row{gap:44px}
+.pg .opts{gap:12px;margin-top:calc(26px*var(--s))}.pg .o{gap:18px;padding:calc(12px*var(--s)) 18px;font-size:calc(25px*var(--s))}
+.pg .qq{font-size:calc(20px*var(--s));color:var(--muted);margin:0 0 10px;font-weight:600}.pg .ans{font-size:calc(23px*var(--s));margin:18px 0 20px}
+.pg .txt{font-size:calc(24px*var(--s))}.pg .txt p,.pg .txt ul{margin-bottom:12px}.pg .txt li{margin-bottom:8px}
+.pg .im{max-width:440px;max-height:500px;border-radius:20px;display:block}
+@page{size:1280px 720px;margin:0}
+@media print{html,body.pdf{height:auto!important}body.pdf{display:block!important;background:none!important;border:0!important}body.pdf>*:not(#pr){display:none!important}body.pdf>#pr{position:static}}
 </style><!-- neuron-publish:tracking -->
 <meta name="robots" content="noindex">
 <script defer src="https://krisvas333.github.io/neuron-ar/track.js" data-brand="ra" data-artifact="produkto-viktorina" data-kind="landing"></script>
@@ -162,6 +177,18 @@ addEventListener('keydown',function(e){if(!$('ed').hidden||/INPUT|TEXTAREA/.test
   if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&e.target.tagName!=='BUTTON')){e.preventDefault();go(1);}
   if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1);}if(e.key==='f'||e.key==='F')$('full').click();});
 /* ---- klausimų redagavimas ---- */
+function pdf(){var old=$('pr');if(old)old.remove();var P=h('div',{id:'pr'}),tot=0;
+  function pg(c,kids,q){tot++;return P.appendChild(h('div',{className:'pg '+c},[h('img',{className:'lg',src:c[0]==='l'?'logo.svg':'logo-white.svg',alt:''}),h('span',{className:'no',text:tot>1?String(tot):''}),h('div',{className:'in'},kids)]));}
+  function two(l,src){return src?[h('div',{className:'row'},[h('div',{},l),h('img',{className:'im',src:src,alt:''})])]:l;}
+  pg('v t',[h('div',{className:'row'},[h('div',{},[h('h1',{text:Z.title}),h('p',{className:'cnt',text:Z.qs.some(function(q){return q.x.trim();})?'Klausimai, atsakymai ir paaiškinimai':'Klausimai ir atsakymai'})]),h('img',{className:'im',src:'leo-luna.webp',alt:''})])]);
+  Z.qs.forEach(function(q,n){var k=q.poll?'Komandos balsavimas':'Klausimas '+num(n)+' iš '+scored();
+    pg('v',two([h('p',{className:'k',text:k}),h('h1',{text:q.q}),h('div',{className:'opts'},q.o.map(function(t,i){return h('div',{className:'o'},[h('i',{text:ABC[i]}),h('span',{text:t})]);}))],q.qimg));
+    if(!q.poll||q.t||q.x||q.img)pg('l',two([h('p',{className:'k',text:k+(q.poll?' · plačiau':' · atsakymas')}),q.t?h('p',{className:'qq',text:q.q}):null,h('h1',{text:q.t||q.q}),q.poll?null:h('div',{className:'ans',text:'✓ '+ABC[q.ok]+'. '+q.o[q.ok]}),text(q.x)],q.img));});
+  document.body.appendChild(P);
+  Promise.all([].map.call(P.querySelectorAll('img'),function(i){return i.decode().catch(function(){});}).concat(document.fonts?document.fonts.ready:[])).then(function(){
+    P.querySelectorAll('.pg').forEach(function(g){var b=g.lastChild,z=1;while((b.offsetHeight>576||b.scrollWidth>b.clientWidth+1)&&z>.4){z-=.04;g.style.setProperty('--s',z);}});
+    var T=document.title;document.title=Z.title;document.body.classList.add('pdf');
+    addEventListener('afterprint',function(){document.title=T;document.body.classList.remove('pdf');P.remove();},{once:true});print();});}
 var before=null,DT='Kodėl šis atsakymas?';function sig(q){return JSON.stringify([q.o,!!q.poll]);}
 function edit(){var E=$('ed').firstElementChild,err=h('p',{id:'err','aria-live':'polite'});
   function sv(){err.textContent='';saveZ();todo();}
@@ -172,6 +199,7 @@ function edit(){var E=$('ed').firstElementChild,err=h('p',{id:'err','aria-live':
   E.replaceChildren(h('h2',{text:'Klausimai'}),h('p',{text:'Viskas išsaugoma savaime, bet tik šiame kompiuteryje ir šioje naršyklėje. Pažymėk rutuliuką prie teisingo atsakymo. Jei teisingo nėra, pažymėk „Balsavimas be teisingo atsakymo“.'}),td,err,
     h('div',{className:'tools'},[h('button',{className:'b go',type:'button',text:'Baigti ir grįžti',on:{click:close}}),
       btn('Atsisiųsti kopiją',function(){var a=h('a',{href:URL.createObjectURL(new Blob([JSON.stringify(Z)],{type:'application/json'})),download:'viktorina.json'});a.click();}),
+      btn('📄 Išsaugoti kaip PDF',pdf),
       btn('Įkelti klausimus iš failo',function(){var f=h('input',{type:'file',accept:'.json'});f.onchange=function(){f.files[0].text().then(function(t){var z=null;try{z=JSON.parse(t);}catch(e){}if(valid(z)){Z=norm(z);S.v={};S.t={};S.o={};S.i=0;saveS();re();}else err.textContent='Šis failas netinka: reikia viktorinos failo (.json).';});};f.click();})]),
     h('label',{className:'lab',text:'Viktorinos pavadinimas'}),inp(Z,'title','Viktorinos pavadinimas'));
   todo();
